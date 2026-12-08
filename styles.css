@@ -427,3 +427,86 @@ html:not(.lite) :is(#tmp,#asmm,#exm,#tfw)[hidden]{opacity:0;transform:translateY
 
 /*! Home intro: the name TKE 8086 at the start, with T K E 86 in orange */
 #home .hpn{display:block;font-weight:800;margin-bottom:2px}#home .hpn i{font-style:normal;color:#ff7a1a}html[data-theme=light] #home .hpn i{color:#ea580c}
+
+/*! Assembly editor on wide screens (landscape tablets, laptops): Code | Hex | Output side by side. asm.js sets data-tab=all with the same media query */
+@media (min-width:1000px) and (orientation:landscape){
+html:root:root:root:root:root:root[data-view=asm] main{max-width:1600px;grid-template-columns:minmax(0,1fr)}
+html:root:root:root:root:root:root[data-view=asm] .card.asm{grid-column:1}
+html:root:root:root:root:root:root[data-view=asm] aside{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+}
+@media (min-width:1560px) and (orientation:landscape){
+html:root:root:root:root:root:root[data-view=asm] main{max-width:1880px;grid-template-columns:minmax(0,2.4fr) minmax(400px,1fr)}
+html:root:root:root:root:root:root[data-view=asm] aside{grid-column:2;grid-template-columns:minmax(0,1fr)}
+}
+/* column headers and the resize handle exist only in the wide layout */
+.card.asm .dc>.ach,.card.asm .dc>.acs{display:none}
+html:root:root:root:root:root:root .card.asm[data-tab=all]{--awH:clamp(320px,calc(100vh - 390px),760px)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>#astabs{display:none!important}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc{position:relative;grid-template-columns:var(--acw,minmax(0,1.2fr)) minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:16px;row-gap:0;align-items:start}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>*{grid-column:1/-1}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ab.ap{grid-row:1;grid-column:1/-1;margin-inline-end:var(--atw,320px)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ab.at{grid-row:1;grid-column:1/-1;justify-self:end;width:max-content}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach{grid-row:2;display:flex;align-items:center;gap:8px;min-width:0;height:34px;box-sizing:border-box;margin:8px 0 0;padding:0 4px;border-bottom:1px solid var(--bd);font:800 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i{font:800 10px/1 var(--mono);font-style:normal;letter-spacing:0;padding:3px 6px;text-transform:none;border-radius:999px;background:#ffffff14;color:var(--fg)}
+html[data-theme=light]:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i{background:#0000000d}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i[data-k=e]{background:#ff3b3030;color:#ff8a80}
+html[data-theme=light]:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i[data-k=e]{color:#c4301f}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i[data-k=k],html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i[data-k=o]{background:color-mix(in srgb,var(--gn) 16%,transparent)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i[data-k=w]{background:#f5a52430;color:#e0a020}
+html[data-theme=light]:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach i[data-k=w]{color:#9a6200}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach[data-k=c]{grid-column:1}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach[data-k=l]{grid-column:2}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach[data-k=o]{grid-column:3}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#xw{grid-row:3;grid-column:1;margin-top:10px}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ed{grid-row:4/7;grid-column:1;align-self:stretch;height:auto!important;min-height:calc(var(--awH) - 36px)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#qb{grid-row:7;grid-column:1}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#asi{grid-row:3;grid-column:2;align-self:center;margin:10px 4px}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#ltw{grid-row:4/8;grid-column:2;margin:10px 0 0;max-height:var(--awH);overflow:auto;overscroll-behavior:contain}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#ltw>.lh{position:sticky;top:0;z-index:2;background:var(--cd);margin:0;padding-bottom:10px}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#ltw>.lf{position:sticky;bottom:0;z-index:2;background:var(--cd);margin:0;padding:10px 2px 2px}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.aoc{grid-row:3;grid-column:3;display:flex!important;margin:10px 0}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.lw{grid-row:4;grid-column:3;margin:10px 0 12px}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.mx{grid-row:5/8;grid-column:3}
+/* drag handle on the edge between Code and Hex */
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs{display:block;grid-row:2/8;grid-column:1;justify-self:end;align-self:stretch;position:relative;z-index:3;width:16px;margin-inline-end:-16px;cursor:col-resize;touch-action:none;outline:none}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs::after{content:"";position:absolute;inset:6px 6px;border-radius:4px;background:var(--bd);opacity:.55;transition:background .15s,opacity .15s}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs::before{content:"";position:absolute;top:50%;left:50%;width:8px;height:38px;margin:-19px 0 0 -4px;border-radius:5px;background:var(--cd);border:1px solid var(--bd-ui);box-shadow:0 2px 6px #0005;z-index:1}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs:hover::after,html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs:focus-visible::after,html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs.on::after{background:var(--accent);opacity:1}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs:hover::before,html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.acs.on::before{border-color:var(--accent)}
+html.acs-drag,html.acs-drag *{cursor:col-resize!important;user-select:none!important}
+
+/*! ===== FIX: Hex column was cut at a fixed max-height when the 8x8 matrix made the row taller. It now fills its whole grid area and scrolls inside. ===== */
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>#ltw{align-self:stretch;max-height:none;contain:size;overscroll-behavior:auto;min-height:calc(var(--awH) - 12px)}
+
+/*! ===== Wide screens: hide Code | Hex | Output (one at a time). The freed column is taken by Registers + Memory. ===== */
+.achb{display:none}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach .achb{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto;height:24px;padding:0 10px 0 8px;border-radius:999px;border:1px solid var(--bd-ui,var(--bd));background:transparent;color:var(--fg2);font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;letter-spacing:.02em;text-transform:none;white-space:nowrap;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach .achb svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach .achb:hover{border-color:var(--accent);color:var(--fg)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach .achb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach .achb[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent);color:var(--fg)}
+html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach[data-off]>span{opacity:.5;text-decoration:line-through}
+@media(pointer:coarse){html:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>.ach .achb{height:30px;padding:0 14px 0 11px;font-size:11.5px}}
+
+/* the hidden column's own content goes away */
+html:root:root:root:root:root:root:root .card.asm[data-tab=all][data-hide=c]>.dc>:is(#xw,.ed,#qb,#alv){display:none!important}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all][data-hide=l]>.dc>:is(#asi,#ltw){display:none!important}
+/* Output: the Stop / Run again row stays, so a running program can always be stopped */
+html:root:root:root:root:root:root:root .card.asm[data-tab=all][data-hide=o]>.dc>:is(.lw,.mx){display:none!important}
+
+/* Registers + Memory docked in the freed column: same height as the neighbours, scrolls inside */
+html:root:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>aside{grid-row:3/8;align-self:stretch;min-width:0;margin:10px 0 0;contain:size;overflow:auto;overscroll-behavior:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;grid-template-columns:none;gap:12px;min-height:max(620px,calc(var(--awH) + 70px));scrollbar-width:thin}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all][data-hide=c]>.dc>aside{grid-column:1}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all][data-hide=l]>.dc>aside{grid-column:2}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all][data-hide=o]>.dc>aside{grid-column:3;grid-row:4/8}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>aside>.card{flex:none;margin:0}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>aside #mem{height:auto;max-height:var(--memh,240px);overscroll-behavior:auto}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>aside>.card.mc{flex:1 1 auto}
+/* nothing is left in the old spot, so the page is a single full-width column */
+html:root:root:root:root:root:root:root:root[data-view=asm][data-aside=in] main{grid-template-columns:minmax(0,1fr);max-width:1600px}
+html:root:root:root:root:root:root:root:root[data-view=asm][data-aside=in] .card.asm{grid-column:1/-1}
+/* narrow docked column: keep the memory text readable and let it scroll sideways (the ruler row follows, see asm.js) */
+html:root:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>aside :is(#mem,#mh){font-size:max(11px,min(12.5px,calc((100cqw - 30px)/33.6)))}
+html:root:root:root:root:root:root:root .card.asm[data-tab=all]>.dc>aside #mem{margin-inline:4px;padding-inline:4px}

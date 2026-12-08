@@ -626,3 +626,118 @@ window.boSt=(tags,kind)=>{const t=tags||[];if((kind==="c"||kind==="e")&&t.indexO
 })();;
 tmS();
 /*lz*/window.__lz&&window.__lz("edu");
+
+/* ===== Level 7 (Experiment 7): logic instructions. NOT, AND, OR, XOR, shifts, rotates, TEST ===== */
+;(function(){
+const R=/[A-Za-z0-9](?:[A-Za-z0-9\-\/+=,\[\] ']*[A-Za-z0-9\]])?/g,w=x=>x.replace(R,"\u2066$&\u2069");
+const S=(e,a,t)=>[e,w(a),t||""];
+/* demo step: put v in register reg (0 AX, 1 BX), execute the bytes, then wait for a tap on that register */
+const D=(e,a,reg,v,b,cf)=>{const s=S(e,a,"r:"+["AX","BX"][reg]);s.d={reg,v,b,cf};return s};
+const C=(en,ar,s)=>({k:"c",t:[en,w(ar)],s});
+LV[7]=[
+C("NOT","الأمر NOT",[
+S("NOT inverts every bit: 0 becomes 1 and 1 becomes 0. It takes one operand and does not affect the flags.","الأمر NOT يعكس كل بت: الصفر يصير واحداً والواحد يصير صفراً. له معامل واحد ولا يؤثر في الـflags."),
+D("AX = 0035 and NOT AL was executed. Tap AX to see which bits flipped: 35 becomes CA.","AX = 0035 وتم تنفيذ NOT AL. اضغط على AX لترى البتات التي انعكست: 35 تصير CA.",0,0x35,[0xF6,0xD0]),
+S("No mask is needed: NOT always flips the whole operand. Shortcut: each hex digit becomes F minus the digit, so 3 gives C and 5 gives A. To flip only some digits use XOR.","لا يحتاج NOT إلى Mask لأنه يعكس المعامل كله. طريقة سريعة: كل digit يصير F ناقص قيمته، فالـ3 تعطي C والـ5 تعطي A. ولعكس أجزاء محددة فقط نستعمل XOR.")
+]),
+C("AND and its mask","الأمر AND وطريقة إيجاد الـMask",[
+S("AND gives 1 only when both bits are 1. The result goes to the destination. It clears CF and OF and updates ZF, SF and PF.","الأمر AND يعطي 1 فقط عندما يكون البتان 1. تُخزن النتيجة في الوجهة، ويصفّر CF وOF ويحدّث ZF وSF وPF."),
+S("Use AND to clear. In the mask, write F over every digit you want to keep and 0 over every digit you want to clear.","نستعمل AND للتصفير. في الـMask اكتب F مقابل كل digit تريد إبقاءه، و0 مقابل كل digit تريد تصفيره."),
+S("Digits are counted from the right. To clear the second digit of AX: keep, keep, clear, keep. So the mask is FF0F.","نعدّ الـdigits من اليمين. لتصفير الـdigit الثاني من AX: إبقاء، إبقاء، تصفير، إبقاء. إذن الـMask هو FF0F."),
+D("AX = 3AF5 and AND AX,FF0F was executed. Tap AX: only the second digit was cleared, giving 3A05.","AX = 3AF5 وتم تنفيذ AND AX,FF0F. اضغط على AX: تصفّر الـdigit الثاني فقط فصارت النتيجة 3A05.",0,0x3AF5,[0x25,0x0F,0xFF]),
+S("For single bits: write 16 ones, put 0 at each bit to clear (bit 0 is on the right), then group by 4. Clearing bit 3 gives 1111 1111 1111 0111 = FFF7.","للبتات المفردة: اكتب 16 واحداً، وضع 0 مكان كل بت تريد تصفيره (البت 0 في أقصى اليمين)، ثم قسّمها أربعات. تصفير البت 3 يعطي 1111 1111 1111 0111 = FFF7.")
+]),
+C("OR and its mask","الأمر OR وطريقة إيجاد الـMask",[
+S("OR gives 1 when either bit is 1. It clears CF and OF and updates ZF, SF and PF.","الأمر OR يعطي 1 إذا كان أحد البتين 1. يصفّر CF وOF ويحدّث ZF وSF وPF."),
+S("Use OR to set bits to 1. In the mask, 0 keeps a digit and F turns all its four bits into 1.","نستعمل OR لجعل البتات 1. في الـMask الصفر يُبقي الـdigit كما هو، وF يجعل بتاته الأربعة كلها 1."),
+S("To make the second digit F: write 0 everywhere and F in the second place from the right: 00F0. For single bits put 1 at each wanted bit: bits 0 and 4 give 0011.","لجعل الـdigit الثاني F: اكتب أصفاراً وضع F في الموضع الثاني من اليمين: 00F0. وللبتات المفردة ضع 1 مكان كل بت مطلوب: البتان 0 و4 يعطيان 0011."),
+D("AX = 1234 and OR AX,00F0 was executed. Tap AX: the result is 12F4.","AX = 1234 وتم تنفيذ OR AX,00F0. اضغط على AX: النتيجة 12F4.",0,0x1234,[0x0D,0xF0,0])
+]),
+C("XOR and its mask","الأمر XOR وطريقة إيجاد الـMask",[
+S("XOR gives 1 when the two bits differ. It clears CF and OF and updates ZF, SF and PF.","الأمر XOR يعطي 1 عندما يختلف البتان. يصفّر CF وOF ويحدّث ZF وSF وPF."),
+S("Use XOR to flip. In the mask, 0 keeps a bit and 1 flips it. To flip the second digit the mask is 00F0.","نستعمل XOR لعكس البتات. في الـMask الصفر يُبقي البت و1 يعكسه. لعكس الـdigit الثاني يكون الـMask هو 00F0."),
+D("AX = 1234 and XOR AX,00F0 was executed. Tap AX: 3 became C, giving 12C4.","AX = 1234 وتم تنفيذ XOR AX,00F0. اضغط على AX: صارت الـ3 تساوي C والنتيجة 12C4.",0,0x1234,[0x35,0xF0,0]),
+D("BX = ABCD and XOR BX,BX was executed. Tap BX: equal bits always give 0, so BX is cleared.","BX = ABCD وتم تنفيذ XOR BX,BX. اضغط على BX: البتات المتساوية تعطي 0 دائماً فيتصفّر BX.",1,0xABCD,[0x31,0xDB])
+]),
+C("SHR","الأمر SHR",[
+S("SHR shifts all bits to the right. A 0 enters from the left and the bit that leaves on the right goes to CF. Each shift divides an unsigned number by 2.","الأمر SHR يزيح كل البتات إلى اليمين. يدخل 0 من اليسار، والبت الخارج من اليمين يذهب إلى CF. كل إزاحة تقسم العدد بدون إشارة على 2."),
+D("AL = 2D and SHR AL,1 was executed. Tap AX: AL becomes 16 and CF = 1.","AL = 2D وتم تنفيذ SHR AL,1. اضغط على AX: صار AL = 16 وCF = 1.",0,0x2D,[0xD0,0xE8]),
+S("To read one digit, clear the others with AND, then shift it to the right. For the second digit: AND AX,00F0 then MOV CL,4 then SHR AX,CL. One hex digit = 4 shifts.","لقراءة digit واحد: صفّر الباقي بـAND ثم أزحه إلى اليمين. للـdigit الثاني: AND AX,00F0 ثم MOV CL,4 ثم SHR AX,CL. كل digit يساوي 4 إزاحات.")
+]),
+C("SHL","الأمر SHL",[
+S("SHL shifts all bits to the left. A 0 enters from the right and the leftmost bit goes to CF. Each shift multiplies by 2. On the 8086 a count above 1 must be put in CL.","الأمر SHL يزيح كل البتات إلى اليسار. يدخل 0 من اليمين، والبت الأيسر يذهب إلى CF. كل إزاحة تضرب في 2. في 8086 إذا كان العدد أكبر من 1 يجب وضعه في CL."),
+D("BL = 0B, then MOV CL,2 and SHL BL,CL were executed. Tap BX: BL becomes 2C (0B times 4).","BL = 0B ثم نُفذ MOV CL,2 وSHL BL,CL. اضغط على BX: صار BL = 2C أي 0B مضروباً في 4.",1,0x0B,[0xB1,2,0xD2,0xE3]),
+S("A shift can build a mask: 1 shifted left n times has only bit n set. Shifting 000F left 4 times gives 00F0, the mask of the second digit.","يمكن بناء الـMask بالإزاحة: الرقم 1 بعد إزاحته n مرة لليسار يكون فيه البت n فقط. وإزاحة 000F أربع مرات تعطي 00F0 وهو Mask الـdigit الثاني.")
+]),
+C("ROR and ROL","الأمران ROR وROL",[
+S("Rotate loses no bits: the bit that leaves one side returns on the other. CF is not part of the loop, but it receives a copy of that bit.","التدوير لا يضيّع أي بت: البت الخارج من جهة يعود من الجهة الأخرى. الـCF ليس جزءاً من الحلقة لكنه يستلم نسخة من ذلك البت."),
+D("AL = 35 and ROR AL,1 was executed. Tap AX: AL becomes 9A and CF = 1.","AL = 35 وتم تنفيذ ROR AL,1. اضغط على AX: صار AL = 9A وCF = 1.",0,0x35,[0xD0,0xC8]),
+D("AL = C3 and ROL AL,1 was executed. Tap AX: the left bit returned on the right, AL = 87 and CF = 1.","AL = C3 وتم تنفيذ ROL AL,1. اضغط على AX: البت الأيسر عاد من اليمين فصار AL = 87 وCF = 1.",0,0xC3,[0xD0,0xC0]),
+S("No mask is needed here, only a count. Rotating a byte 4 times (CL = 4) swaps its two digits.","لا نحتاج Mask هنا بل عدد المرات فقط. تدوير البايت 4 مرات (CL = 4) يبدّل الـdigits مع بعضهما.")
+]),
+C("RCR and RCL","الأمران RCR وRCL",[
+S("RCR and RCL rotate through CF: CF is part of the loop. The old CF enters the register and the bit that leaves becomes the new CF.","الأمران RCR وRCL يدوّران عبر CF فيكون جزءاً من الحلقة: قيمة CF القديمة تدخل الرجستر، والبت الخارج يصير CF الجديد."),
+D("CF = 1, AL = 34 and RCR AL,1 was executed. Tap AX: CF entered from the left, AL = 9A and CF = 0.","CF = 1 وAL = 34 وتم تنفيذ RCR AL,1. اضغط على AX: دخل CF من اليسار فصار AL = 9A وCF = 0.",0,0x34,[0xD0,0xD8],1),
+D("CF = 0, AL = 9A and RCL AL,1 was executed. Tap AX: AL = 34 and CF = 1.","CF = 0 وAL = 9A وتم تنفيذ RCL AL,1. اضغط على AX: صار AL = 34 وCF = 1.",0,0x9A,[0xD0,0xD0],0)
+]),
+C("TEST and its mask","الأمر TEST وطريقة إيجاد الـMask",[
+S("TEST does an AND but does not store the result. Only the flags change.","الأمر TEST يعمل AND لكن لا يخزن النتيجة، فتتغير الـflags فقط."),
+S("In the mask put 1 at each bit you want to check and 0 elsewhere. Bit 2 gives 0000 0100 = 04. The second digit of AX gives 00F0. ZF = 1 means all checked bits are 0.","في الـMask ضع 1 مكان كل بت تريد فحصه و0 في الباقي. البت 2 يعطي 0000 0100 = 04، والـdigit الثاني من AX يعطي 00F0. إذا كان ZF = 1 فكل البتات المفحوصة أصفار."),
+D("AL = 35 and TEST AL,04 was executed. Tap AX: AL is still 35. Bit 2 is 1, so ZF = 0.","AL = 35 وتم تنفيذ TEST AL,04. اضغط على AX: بقي AL = 35. البت 2 يساوي 1 لذلك ZF = 0.",0,0x35,[0xA8,0x04])
+]),
+/* exercises 1-4: enter at 0600, run, answer */
+...(()=>{
+const x=(e,a,tag,he,ha,ck,mc)=>mc?[e,w(a),tag,he,w(ha),"",mc]:[e,w(a),tag,he,w(ha),ck];
+const ex=(n,en,ar,qe,qa,asm,hex,res,mcs)=>{const b=hex.replace(/ /g,""),list=asm.join("\n");return{k:"x",t:["Exercise "+n+": "+en,w("تمرين "+n+": "+ar)],s:[
+x("Question: "+qe+"\nEnter at 0600:\n"+list,"السؤال: "+qa+"\nأدخل عند 0600:\n"+list,"EB","Bytes: "+hex,"البايتات: "+hex,"M0600="+b),
+x("Run it: TTY, GO, 600, TTY. Expected: "+res.replace(/&/g,", "),"شغّله: TTY ثم GO ثم 600 ثم TTY. المتوقع: "+res.replace(/&/g,"، "),"r:AX r:BX","TTY, GO, 6, 0, 0, TTY","TTY ثم GO ثم 6 ثم 0 ثم 0 ثم TTY",res),
+...mcs.map(m=>x(m[0],m[1],"r:FL",m[2],m[3],"",m[4]))]}};
+return[
+ex(1,"NOT","الأمر NOT","load 55 into AL, apply NOT and copy the result to BL.","حمّل 55 في AL ثم طبّق NOT وانسخ النتيجة إلى BL.",["MOV AL,55","NOT AL","MOV BL,AL","HLT"],"B0 55 F6 D0 8A D8 CC","BL=AA",[
+["What is the result of NOT on 55?","ما نتيجة NOT على 55؟","F minus each digit.","اطرح كل digit من F.",["AA","55","AB"]]]),
+ex(2,"AND","الأمر AND","load 3AF5 into AX and apply AND AX,0F0F.","حمّل 3AF5 في AX ثم طبّق AND AX,0F0F.",["MOV AX,3AF5","AND AX,0F0F","HLT"],"B8 F5 3A 25 0F 0F CC","AX=0A05",[
+["Which bits remain set?","أي البتات بقيت 1؟","Write 0A05 in binary.","اكتب 0A05 بالثنائي.",["Bits 0, 2, 9, 11","Bits 0, 2, 8, 10","Bits 1, 3, 9, 11"]]]),
+ex(3,"XOR","الأمر XOR","load 1234 into BX, keep a copy in CX, then clear BX using XOR only.","حمّل 1234 في BX واحفظ نسخة في CX ثم صفّر BX باستعمال XOR فقط.",["MOV BX,1234","MOV CX,BX","XOR BX,BX","HLT"],"BB 34 12 8B CB 31 DB CC","BX=0000&CX=1234",[
+["Why is XOR BX,BX preferred over MOV BX,0?","لماذا نفضل XOR BX,BX على MOV BX,0؟","Compare the number of bytes.","قارن عدد البايتات.",["It is shorter (2 bytes, not 3)","It keeps the flags unchanged","It also clears CX"]]]),
+ex(4,"SHR","الأمر SHR","load 40 into AL and apply SHR AL,1.","حمّل 40 في AL ثم طبّق SHR AL,1.",["MOV AL,40","SHR AL,1","HLT"],"B0 40 D0 E8 CC","AL=20&CF=0",[
+["What is the new value of AL?","ما القيمة الجديدة لـAL؟","One right shift divides by 2.","إزاحة واحدة لليمين تقسم على 2.",["20","80","04"]],
+["What is the value of CF?","ما قيمة CF؟","CF takes the old bit 0.","يأخذ CF قيمة البت 0 القديم.",["0","1","It does not change"]]]),
+ex(5,"SHL","الأمر SHL","load 12 into BL and shift it left twice using CL.","حمّل 12 في BL وأزحه إلى اليسار مرتين باستعمال CL.",["MOV BL,12","MOV CL,2","SHL BL,CL","HLT"],"B3 12 B1 02 D2 E3 CC","BL=48&CF=0",[
+["What is the final value of BL?","ما القيمة النهائية لـBL؟","Multiply 12H by 4.","اضرب 12H في 4.",["48","24","90"]]]),
+ex(6,"ROR","الأمر ROR","load 81 into AL and apply ROR AL,1.","حمّل 81 في AL ثم طبّق ROR AL,1.",["MOV AL,81","ROR AL,1","HLT"],"B0 81 D0 C8 CC","AL=C0&CF=1",[
+["How does the most significant bit change?","كيف يتغير البت الأعلى (MSB)؟","81 = 1000 0001. Bit 0 returns on the left.","81 = 1000 0001، والبت 0 يعود من اليسار.",["It receives the old bit 0, which is 1","It becomes 0","It receives the old CF"]]]),
+ex(7,"ROL","الأمر ROL","load 12 into AL and apply ROL AL,1.","حمّل 12 في AL ثم طبّق ROL AL,1.",["MOV AL,12","ROL AL,1","HLT"],"B0 12 D0 C0 CC","AL=24&CF=0",[
+["What happens to CF?","ماذا يحدث لـCF؟","CF gets a copy of the old bit 7.","يستلم CF نسخة من البت 7 القديم.",["It becomes 0, the old bit 7","It becomes 1","ROL never changes CF"]]]),
+ex(8,"RCR","الأمر RCR","set CF with STC, load 40 into AL and apply RCR AL,1.","اجعل CF = 1 بالأمر STC ثم حمّل 40 في AL وطبّق RCR AL,1.",["STC","MOV AL,40","RCR AL,1","HLT"],"F9 B0 40 D0 D8 CC","AL=A0&CF=0",[
+["How does CF participate in the rotation?","كيف يشارك CF في التدوير؟","40 became A0.","القيمة 40 صارت A0.",["Old CF enters bit 7 and old bit 0 goes to CF","Old CF enters bit 0","CF stays outside the rotation"]]]),
+ex(9,"RCL","الأمر RCL","clear CF with CLC, load 20 into AL and apply RCL AL,1.","صفّر CF بالأمر CLC ثم حمّل 20 في AL وطبّق RCL AL,1.",["CLC","MOV AL,20","RCL AL,1","HLT"],"F8 B0 20 D0 D0 CC","AL=40&CF=0",[
+["How is CF affected?","كيف يتأثر CF؟","Look at the old bit 7 of 20.","انظر إلى البت 7 القديم في 20.",["It takes the old bit 7, so it stays 0","It becomes 1","It enters bit 7"]]]),
+ex(10,"TEST","الأمر TEST","load 0A into AL and execute TEST AL,02.","حمّل 0A في AL ثم نفّذ TEST AL,02.",["MOV AL,0A","TEST AL,02","HLT"],"B0 0A A8 02 CC","AL=0A&ZF=0",[
+["Does the value of AL change?","هل تتغير قيمة AL؟","TEST does not store the result.","الأمر TEST لا يخزن النتيجة.",["No, it stays 0A","Yes, it becomes 02","Yes, it becomes 00"]],
+["Which flag shows the result?","أي flag نفحصه لمعرفة النتيجة؟","It tells whether the result is zero.","يخبرنا هل النتيجة صفر.",["ZF","CF","OF"]]]),
+ex(11,"even or odd","زوجي أم فردي","test the number 07 in AL. BL = 00 means even and BL = 01 means odd.","افحص العدد 07 في AL، حيث BL = 00 تعني زوجي وBL = 01 تعني فردي.",["MOV AL,07","MOV BL,00","TEST AL,01","JZ +2","MOV BL,01","HLT"],"B0 07 B3 00 A8 01 74 02 B3 01 CC","BL=01",[
+["Which mask checks even or odd?","ما الـMask الذي يفحص زوجي أم فردي؟","Only bit 0 decides.","البت 0 هو الذي يحدد.",["01","10","80"]]]),
+ex(12,"bit masking","التحكم بالبتات","starting with AL = AA, set bits 0, 2, 4, clear bits 1, 3 and keep the others.","ابدأ بـAL = AA ثم اجعل البتات 0 و2 و4 تساوي 1 وصفّر البتين 1 و3 وأبقِ الباقي.",["MOV AL,AA","OR AL,15","AND AL,F5","HLT"],"B0 AA 0C 15 24 F5 CC","AL=B5",[
+["Why is the AND mask F5?","لماذا Mask الأمر AND هو F5؟","Put 0 only at bits 1 and 3.","ضع 0 في البتين 1 و3 فقط.",["It has 0 only at bits 1 and 3","It has 1 only at bits 1 and 3","It sets bits 0, 2 and 4"]]])
+]})(),
+{k:"q",t:["Final test",w("الاختبار النهائي")],q:[
+["NOT changes the flags.","الأمر NOT يغيّر الـflags.",false,"NOT affects no flags.","الأمر NOT لا يؤثر في الـflags."],
+["Which mask clears the third digit of AX with AND?","ما الـMask الذي يصفّر الـdigit الثالث من AX باستعمال AND؟",null,"Count from the right: 0 in the third place, F elsewhere.","نعدّ من اليمين: 0 في الموضع الثالث وF في الباقي.",["F0FF","0F00","FF0F"]],
+["Which instruction sets bit 7 of AL without changing the others?","أي أمر يجعل البت 7 في AL يساوي 1 دون تغيير الباقي؟",null,"OR with 80 sets bit 7 only.","الأمر OR مع 80 يضبط البت 7 فقط.",["OR AL,80","AND AL,80","XOR AL,7F"]],
+["Which mask flips only the low digit of AL?","ما الـMask الذي يعكس الـdigit الأدنى من AL فقط؟",null,"XOR flips where the mask has 1.","الأمر XOR يعكس حيث يكون في الـMask واحد.",["0F","F0","FF"]],
+["TEST stores the result in the destination.","الأمر TEST يخزن النتيجة في الوجهة.",false,"Only the flags change.","تتغير الـflags فقط."],
+["RCL rotates through the Carry Flag.","الأمر RCL يدوّر عبر الـCarry Flag.",true],
+["AL = 08. What is AL after SHR AL,1?","إذا كان AL = 08 فما قيمته بعد SHR AL,1؟",null,"A right shift divides by 2.","الإزاحة لليمين تقسم على 2.",["04","10","84"]],
+["Write at 0A00 and run: MOV AX,1234 then AND AX,FF0F then HLT. AX must become 1204.","اكتب عند 0A00 وشغّل: MOV AX,1234 ثم AND AX,FF0F ثم HLT. يجب أن يصبح AX = 1204.",null,"B8 34 12, 25 0F FF, CC.","B8 34 12 ثم 25 0F FF ثم CC.","AX=1204&M0A00=B83412250FFFCC"],
+["Write at 0A00 and run: MOV AL,00 then one OR instruction that sets bits 0 and 7, then HLT.","اكتب عند 0A00 وشغّل: MOV AL,00 ثم أمر OR واحداً يضبط البتين 0 و7 ثم HLT.",null,"B0 00, 0C 81, CC.","B0 00 ثم 0C 81 ثم CC.","AL=81&M0A00=B0000C81CC"]
+].map(r=>{r[1]=w(r[1]);if(r[4])r[4]=w(r[4]);return r})}
+];
+const cur=()=>PL&&PL.lv===7&&PL.it.s&&PL.it.s[PL.i];
+const lock=()=>{const s=cur();if(s&&s.d&&!(PL.tp||{})[PL.i])g("tkn").disabled=true};
+const exec=d=>{if(run)return;const cs=s[1],at=0x3000;d.b.forEach((x,i)=>wb(at+i,x));rset(d.reg,d.v);if(d.cf!=null)F=F&~1|d.cf;s[1]=0;ip=at;for(let i=0;i<4&&ip<at+d.b.length;i++)step();s[1]=cs;ui()};
+const hideBits=d=>{if(d.b[0]===0xA8){const x=document.querySelector(".bfx");if(x)x.click()}};
+const st0=tmSt;tmSt=function(){st0.apply(this,arguments);const c=cur();if(c&&c.d){exec(c.d);hideBits(c.d);lock()}};
+const ul0=tmUl;tmUl=function(){ul0.apply(this,arguments);lock()};
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("#regs>div"),c=cur();if(!el||!c||!c.d)return;if([...el.parentNode.children].indexOf(el)!==c.d.reg)return;(PL.tp=PL.tp||{})[PL.i]=1;setTimeout(()=>hideBits(c.d),0);tmUl(PL)},true);
+try{tmX()}catch(e){}
+})();
