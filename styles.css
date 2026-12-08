@@ -366,8 +366,9 @@ html[lang=ar] .gd summary.rgs #rgr{margin-left:0;margin-right:auto}
 #gh span:last-child{opacity:.4}
 
 /* What's new: version headings */
-#nw .nwv{margin:16px 0 4px;font:800 13px var(--mono);color:var(--accent-text,#fb923c)}
-#nw .nwv:first-child{margin-top:0}
+#nw .nwv{margin:0 0 8px;font:800 13px var(--mono);color:var(--accent-text,#fb923c)}
+#nw .nwl{gap:18px}
+#nw .nwg+.nwg{margin-top:10px}
 
 /* Training: progress summary on top of the levels list */
 #tmv .tpr{margin:0 0 10px;padding:11px 12px 10px;border:1px solid var(--bd-ui);border-radius:14px;background:var(--cd2);display:grid;gap:8px}
