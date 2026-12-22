@@ -256,3 +256,78 @@ if(TM)load("edu").catch(()=>{});
 if(/^#asm=/.test(location.hash))load("asm").catch(()=>{});
 addEventListener("hashchange",()=>{if(/^#asm=/.test(location.hash))load("asm").catch(()=>{})});
 })();
+
+/* ===== Stack view inside the Memory card, with PUSH / POP animation ===== */
+(()=>{const m=$("mem"),mh=$("mh"),card=m&&m.closest("details");if(!card)return;
+const H=document.documentElement,BASE=16382,lab=new Map,N="AX CX DX BX SP BP SI DI".split(" "),SG="ES CS SS DS".split(" ");
+const bar=document.createElement("div");bar.className="stkbar";bar.dir="ltr";
+bar.innerHTML="<button type=button class=on data-v=m>Memory</button><button type=button data-v=s>Stack <b></b></button>";
+const box=document.createElement("div");box.id="stk";box.dir="ltr";box.hidden=true;box.innerHTML="<div class=sx><span class=sh></span><span class=sc></span><button type=button class=sa disabled></button></div><div class=sl></div>";
+mh.before(bar);m.after(box);
+const head=box.querySelector(".sh"),cap=box.querySelector(".sc"),again=box.querySelector(".sa"),list=box.lastChild,badge=bar.querySelector("b");
+const lbl=()=>again.textContent="↻ "+(H.lang=="ar"?"إعادة":"Replay");lbl();new MutationObserver(lbl).observe(H,{attributes:true,attributeFilter:["lang"]});
+let view="m",auto=true,old=null,wasRun=false;
+const show=v=>{view=v;box.hidden=v!="s";card.classList.toggle("stk",v=="s");bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v))};
+bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;auto=b.dataset.v=="s";if(!auto&&playing){stop();stale=true;draw(now)}show(b.dataset.v);if(b.dataset.v=="s"&&stale&&last.length)play()};
+/* reading the stack at any SP (words stay in RAM after POP, so the "before" picture can be rebuilt) */
+const read=(sp=r[4],ss=s[2])=>{const d=BASE-sp,n=d>=0&&d<=128?d>>1:8,it=[];for(let i=0;i<n;i++){const o=sp+2*i&65535,a=A(ss,o);it.push({a,o,v:hx(rw(a),4),l:lab.get(a)||""})}return{sp,ss,it,std:d>=0&&d<=128}};
+let queue=[],last=[],stale=true,playing=false,back=false;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#asq"))back=true},true);
+/* record every PUSH / POP, also during Run and Continue */
+const _step=step;step=function(){let a=A(s[1],ip);const sp=r[4],ss=s[2];while([38,46,54,62,240,242,243].includes(M[a]))a++;const o=M[a],g=(M[a+1]>>3)&7,res=_step.apply(this,arguments),d=(sp-r[4])<<16>>16;
+const isPush=(o>=80&&o<88)||(o<32&&(o&7)==6)||[96,104,106,154,156,204,205,206,232].includes(o)||(o==255&&(g==2||g==3||g==6)),isPop=(o>=88&&o<96)||(o<32&&(o&7)==7)||[97,143,157,194,195,202,203,207].includes(o);
+if(d&&(d>0?isPush:isPop&&!(d&1&&o!=194&&o!=202))&&s[2]==ss){const push=d>0;let k=Math.abs(d)>>1;if(o==194||o==202)k=o==194?1:2;
+if(push){const nm=o>=80&&o<88?[N[o&7]]:o<32&&(o&7)==6?[SG[o>>3]]:o==156?["FL"]:o==232||(o==255&&g==2)?["RET IP"]:o==154||(o==255&&g==3)?["CS","RET IP"]:o>=204&&o<=206?["FL","CS","RET IP"]:o==255&&g==6?["MEM"]:o==96?N:o==104||o==106?["IMM"]:[];
+for(let i=0;i<k;i++)lab.set(A(ss,sp-2-2*i),nm[i]||"")}
+const nm=push?[]:o>=88&&o<96?[N[o&7]]:o<32&&(o&7)==7?[SG[o>>3]]:o==157?["FL"]:o==195||o==194?["IP"]:o==203||o==202?["IP","CS"]:o==207?["IP","CS","FL"]:o==97?"DI SI BP SP BX DX CX AX".split(" "):[];
+const before=read(sp,ss),after=read(r[4],ss);
+queue.push({push,k,before,after,dst:nm});if(queue.length>16)queue.shift()}
+return res};
+const draw=c=>{head.textContent="SS:SP = "+hx(c.ss,4)+":"+hx(c.sp,4);badge.textContent=c.std&&c.it.length?c.it.length:"";
+list.innerHTML=(c.it.length?c.it.map((x,i)=>"<div class=sr><i>"+(i?"":"SP ▶")+"</i><span>"+hx(x.o,4)+"</span><b>"+x.v+"</b><em>"+x.l+"</em></div>").join(""):"<p>"+(LG=="ar"?"المكدّس فارغ — جرّب PUSH AX":"Stack is empty — try PUSH AX")+"</p>")+(c.std?"<u>bottom "+hx(BASE,4)+"</u>":"")};
+/* ---- animation player ---- */
+const DUR=1600,STAG=550;let tok=0,now=null;
+const regEl=n=>{const i=RN.indexOf(n=="RET IP"?"IP":n);return i>=0&&rgE?rgE[i].parentNode:null};
+const spot=()=>{const q=card.getBoundingClientRect();return{left:q.left,top:q.top-30,width:q.width,height:20}};
+const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
+const lite=()=>H.classList.contains("lite");
+/* arc flight: only transform and opacity, so the GPU does the work */
+const fly=(val,tag,from,to,delay)=>new Promise(ok=>{const L=lite(),dur=L?1100:DUR,all=[];
+for(let g=L?0:2;g>=0;g--){const t=document.createElement("div");t.className="stkfly"+(g?" gh":"");t.dir="ltr";t.innerHTML="<small></small><b></b>";t.firstChild.textContent=tag;t.lastChild.textContent=val;document.body.appendChild(t);
+const w=t.offsetWidth,h=t.offsetHeight,vw=H.clientWidth,pt=q=>[Math.max(4,Math.min(vw-w-4,q.left+q.width/2-w/2))+scrollX,Math.max(4,Math.min(innerHeight-h-4,q.top+q.height/2-h/2))+scrollY],[x0,y0]=pt(from),[x1,y1]=pt(to),
+cx=(x0+x1)/2,cy=Math.max(scrollY+4,Math.min(y0,y1)-Math.min(90,40+Math.abs(x1-x0)/6)),K=[];
+for(let i=0;i<=16;i++){const u=i/16,v=1-u,x=v*v*x0+2*v*u*cx+u*u*x1,y=v*v*y0+2*v*u*cy+u*u*y1,k=1+.22*Math.sin(Math.PI*u),o=(g?.34/g:1)*(i==0?0:g&&i>13?0:1);K.push({transform:"translate3d("+x+"px,"+y+"px,0) scale("+k+")",opacity:o})}
+const an=t.animate(K,{duration:dur,delay:delay+g*70,easing:"cubic-bezier(.5,0,.25,1)",fill:"both"});all.push(t);
+an.onfinish=an.oncancel=()=>{t.remove();if(!g)ok()}}});
+/* rows already in the stack glide to their new place */
+const glide=(from,dy)=>[...list.querySelectorAll(".sr")].slice(from).forEach(x=>x.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:550,easing:"cubic-bezier(.3,1.25,.5,1)"}));
+const step_=()=>{const q=list.querySelectorAll(".sr");return q.length>1?q[1].offsetTop-q[0].offsetTop:q.length?q[0].offsetHeight+4:30};
+const stop=()=>{tok++;playing=false;document.querySelectorAll(".stkfly").forEach(t=>t.getAnimations().forEach(a=>a.cancel()));cap.textContent=""};
+const one=async(e,id)=>{const rows=c=>{draw(c);return[...list.querySelectorAll(".sr")].slice(0,e.k)};
+if(e.push){const R=rows(e.after);R.forEach(x=>x.classList.add("wait"));glide(e.k,-e.k*step_());
+await Promise.all(R.slice().reverse().map((row,i)=>{const x=e.after.it[R.length-1-i],src=regEl(x.l);
+return fly(x.v,x.l||"PUSH",src?src.lastElementChild.getBoundingClientRect():spot(),row.querySelector("b").getBoundingClientRect(),i*STAG).then(()=>{if(id==tok){row.classList.remove("wait");row.classList.add("land")}})}))}
+else{const R=rows(e.before);await wait(250);if(id!=tok)return;
+await Promise.all(R.map((row,i)=>{const x=e.before.it[i],dst=regEl(e.dst[i]||x.l),from=row.querySelector("b").getBoundingClientRect();
+setTimeout(()=>row.classList.add("out"),i*STAG+300);
+return fly(x.v,e.dst[i]||x.l||"POP",from,dst?dst.lastElementChild.getBoundingClientRect():spot(),i*STAG).then(()=>{if(id==tok&&dst){dst.classList.remove("stkhit");void dst.offsetWidth;dst.classList.add("stkhit")}})}));
+if(id==tok){const h=step_();draw(e.after);glide(0,e.k*h)}}};
+const play=async()=>{stop();if(!last.length)return;const id=tok,list_=last;stale=false;playing=true;
+for(let i=0;i<list_.length;i++){const e=list_[i];cap.textContent=(e.push?"PUSH ":"POP ")+(i+1)+"/"+list_.length;await one(e,id);if(id!=tok)return;await wait(350);if(id!=tok)return}
+cap.textContent="";playing=false;draw(now)};
+const seen=()=>{if(view!="s"||!box.offsetParent)return false;const q=box.getBoundingClientRect();return q.top<innerHeight-60&&q.bottom>60};
+/* if the card is off screen, the animation waits and starts when you scroll to it */
+new IntersectionObserver(en=>{if(playing&&!en[en.length-1].isIntersecting){stop();stale=true;draw(now)}else if(stale&&last.length&&!run&&seen())play()},{threshold:[0,.25,.5,.75,1]}).observe(box);
+again.onclick=()=>{if(box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:"nearest"});play()};
+uiPost.push(()=>{if(run){if(!wasRun){stop();wasRun=true;queue=[]}return}
+const c=read(),p=old,ran=wasRun;old=c;now=c;wasRun=false;
+let ev=queue;queue=[];
+if(!ev.length&&!ran&&back&&p&&p.ss==c.ss){const d=(p.sp-c.sp)/2;if(d&&Number.isInteger(d)&&Math.abs(d)<=8)ev=[{push:d>0,k:Math.abs(d),before:p,after:c,dst:[]}]}
+if(!ev.length){back=false;if(p&&p.sp==c.sp&&p.ss==c.ss){if(!playing)draw(c);return}stop();last=[];again.disabled=true;draw(c);return}
+back=false;
+stop();last=ev;again.disabled=false;stale=true;draw(c);
+if(!card.open||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+if(auto&&view!="s")show("s");
+if(seen())play()});
+show("m");ui();
+})();
