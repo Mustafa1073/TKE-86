@@ -826,11 +826,21 @@ if(!card||!t||!keys)return;
 const slot=document.createElement("div");slot.id="ed8";keys.before(slot);
 const hl=document.createElement("div");hl.id="ed8hl";t.closest(".ed").appendChild(hl);
 const mark=n=>{if(!n){hl.style.display="none";return}const cs=getComputedStyle(t),h=parseFloat(cs.lineHeight)||20.8,pd=parseFloat(cs.paddingTop)||12;hl.style.cssText="display:block;top:"+(pd+(n-1)*h-t.scrollTop)+"px;height:"+h+"px"};
+/* level 8 has its own dock of four round keycaps, outside the editor card, so no screen layout can move or add buttons */
+const K={asr:["M13 3 5 13h6l-1 8 8-11h-6z","Assemble & Run","تجميع وتشغيل"],asp:["M5 5l10 7-10 7zM19 5v14","Step","خطوة"],ast:["M7 7h10v10H7z","Stop","إيقاف"],asx:["M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5","Clear","مسح"]};
+const bar=document.createElement("div");bar.id="ed8bar";bar.innerHTML=Object.keys(K).map(k=>"<button type=button data-d="+k+"><i><svg viewBox='0 0 24 24' aria-hidden=true><path d='"+K[k][0]+"'/></svg></i><span dir=auto></span></button>").join("");
+const btn=k=>bar.querySelector("[data-d="+k+"]");
+/* Clear asks once: the first press arms it, the second clears through the editor's own button (so Undo history stays) */
+let armed=0;const copy=()=>{const a=H.lang=="ar";for(const k in K){const b=btn(k),o=g(k);b.lastChild.textContent=k=="asx"&&armed?(a?"تأكيد المسح":"Confirm"):K[k][a?2:1];b.disabled=k=="asx"?t.readOnly||!t.value:!o||o.disabled}btn("asx").classList.toggle("arm",!!armed)};
+const disarm=()=>{clearTimeout(armed);armed=0;copy()};
+bar.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.d,x=g(k);if(!x)return;if(k!="asx"){disarm();x.click();setTimeout(copy,80);return}if(!armed){armed=setTimeout(disarm,3000);copy();return}disarm();g("ast")&&g("ast").click();x.click();x.click();copy()};
+t.addEventListener("input",()=>{if(bar.isConnected)disarm()});
+let xo=null;
 let on=0,rd=0,li=null,home=null,stash="",open0=false;
 const tb=k=>{card.dataset.tab=k;document.querySelectorAll("#astabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k==k))};
-const enter=()=>{if(on)return;on=1;home={p:card.parentNode,n:card.nextSibling};open0=card.open;stash=t.value;slot.appendChild(card);card.open=true;H.dataset.ed8=1;t.value="";tb("c")};
-const exit=()=>{if(!on)return;on=0;li=null;mark(0);delete H.dataset.ed8;t.readOnly=false;home.p.insertBefore(card,home.n);card.open=open0;t.value=stash;t.dispatchEvent(new Event("input",{bubbles:true}));card.dataset.tab=matchMedia("(min-width:1000px) and (orientation:landscape)").matches?"all":"c"};
-const put=(c,ro)=>{t.readOnly=ro;if(c!=null){t.value=c;t.dispatchEvent(new Event("input",{bubbles:true}));setTimeout(()=>{if(c)g("asb").click()},60)}};
+const enter=()=>{if(on)return;on=1;home={p:card.parentNode,n:card.nextSibling};open0=card.open;stash=t.value;slot.appendChild(card);slot.prepend(bar);copy();(xo=new MutationObserver(copy)).observe(H,{attributes:true,attributeFilter:["lang"]});["asr","asp","ast"].forEach(k=>g(k)&&xo.observe(g(k),{attributes:true,attributeFilter:["disabled"]}));card.open=true;H.dataset.ed8=1;t.value="";tb("c")};
+const exit=()=>{if(!on)return;on=0;li=null;mark(0);delete H.dataset.ed8;bar.remove();disarm();if(xo){xo.disconnect();xo=null}t.readOnly=false;home.p.insertBefore(card,home.n);card.open=open0;t.value=stash;t.dispatchEvent(new Event("input",{bubbles:true}));card.dataset.tab=matchMedia("(min-width:1000px) and (orientation:landscape)").matches?"all":"c"};
+const put=(c,ro)=>{t.readOnly=ro;copy();if(c!=null){t.value=c;t.dispatchEvent(new Event("input",{bubbles:true}));setTimeout(()=>{if(c)g("asb").click();copy()},60)}};
 const t0=tmSt;tmSt=function(){t0.apply(this,arguments);const p=PL;if(!p)return;if(p.lv!==8){exit();return}const s=(p.it.k=="q"?p.it.q:p.it.s)[p.i],go=()=>{if(PL!==p||p.lv!==8)return;enter();const hid=p.it.k=="q"&&!p.qt;H.dataset.ed8=hid?"q":"1";if(hid){mark(0);return}const fresh=li!==p.it;li=p.it;put(s&&s.c!=null?s.c:fresh?"":null,p.it.k=="c");requestAnimationFrame(()=>mark(on&&PL===p?s&&s.l:0))};if(rd)go();else(window.tkeLoad?tkeLoad("asm"):Promise.resolve()).then(()=>{rd=1;go()}).catch(()=>{})};
 const e0=tmEnd;tmEnd=function(){exit();return e0.apply(this,arguments)};
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("#tklv,#pwr,#ttm,#hmb");if(x&&on)exit()},true);
