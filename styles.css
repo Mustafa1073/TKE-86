@@ -1311,12 +1311,14 @@ html #ahd>i{
   box-shadow:0 6px 16px #3b076677!important;
 }
 
-/* phones: the training board grows with its text, so nothing is cut off */
+/* phones: the training board grows with its text up to a limit, then the text scrolls inside it */
 @media (max-width:600px){
-html[data-mode=training] #tmw.ls{height:auto!important;min-height:180px;max-height:none}
-html[data-mode=training] #tmw.ls .tmb{height:auto!important;min-height:178px!important}
-html[data-mode=training] #tmw.ls #tmt{flex:1 0 auto;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+html[data-mode=training] #tmw.ls{height:auto!important;min-height:180px}
+html[data-mode=training] #tmw.ls .tmb{height:auto!important;min-height:178px!important;max-height:440px;max-height:min(62vh,440px)}
+html[data-mode=training] #tmw.ls #tmt{flex:1 1 auto}
 }
+/* long byte strings wrap inside the board instead of being cut off */
+html[data-mode=training] #tmw #tmt code.w{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* Assembly editor, desktop: the menu opens under its button (left side) */
 @media (min-width:1000px) and (orientation:landscape){
