@@ -1310,3 +1310,29 @@ html #ahd>i{
   color:#fff!important;
   box-shadow:0 6px 16px #3b076677!important;
 }
+
+/* phones: the training board grows with its text, so nothing is cut off */
+@media (max-width:600px){
+html[data-mode=training] #tmw.ls{height:auto!important;min-height:180px;max-height:none}
+html[data-mode=training] #tmw.ls .tmb{height:auto!important;min-height:178px!important}
+html[data-mode=training] #tmw.ls #tmt{flex:1 0 auto;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+}
+
+/* Assembly editor, desktop: the menu opens under its button (left side) */
+@media (min-width:1000px) and (orientation:landscape){
+html:root[data-view=asm] #tmp{right:auto;left:0}
+}
+/* bit animation: replay, skip and speed controls */
+html:root #bfv .bfo{flex-wrap:wrap}
+html:root #bfv .bfo :is(.bfbt button,.bfsp){appearance:none;min-height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:#7c5cff1f;color:inherit;font:700 12px var(--mono);cursor:pointer}
+html:root #bfv .bfo .bfsp{padding-inline:14px;text-align:center}
+html:root #bfv .bfsp option{background:#141d33;color:#eef}
+html:root[data-theme=light] #bfv .bfsp option{background:#fff;color:#1b2150}
+/* Assembly editor, light theme: status bar and help box */
+html:root:root:root:root:root:root:root[data-theme=light][data-view=asm] .card.asm #ides{background:linear-gradient(145deg,#f6f7fd,#e6e9f6);border-color:#d5d9ee;color:#4a5180}
+/* Assembly editor, portrait: hide what the landscape layout does not show (it is duplicated elsewhere) */
+@media not all and (min-width:1000px) and (orientation:landscape){
+html:root:root[data-view=asm] :is(#ltr,#ltx,#lts,#asi,.bt:has(>.ib)){display:none!important}
+}
+/* light theme: soft border for the instruction help box */
+html:root:root:root:root:root:root:root[data-theme=light] .card.asm #xh{border:1px solid #d5d9ee}
