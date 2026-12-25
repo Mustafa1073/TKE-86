@@ -1,0 +1,379 @@
+/* Run button gradient, level completion, last fixes */
+/*! ===== v9: Assemble & Run = dark purple gradient (light + dark, phone + desktop); visible </> badge in the Assembly editor header ===== */
+html:root:root:root .card.asm #asr.t.p,
+html:root:root:root[data-view="asm"] .card.asm #asr.t.p,
+html:root:root:root[data-view="asm"] .card.asm .ab.ap #asr.t.p {
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 45%, #4c1d95 78%, #2e1065 100%) !important;
+  border: 2px solid #c4b5fd66 !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px #1e0a4a88;
+  box-shadow: 0 6px 16px #2e106566 !important;
+}
+html:root:root:root .card.asm #asr.t.p:hover,
+html:root:root:root .card.asm #asr.t.p:focus-visible {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 40%, #5b21b6 75%, #3b0764 100%) !important;
+  filter: brightness(1.08);
+}
+html:root:root:root .card.asm #asr.t.p::before {
+  background: #fff !important;
+}
+html:root:root:root[data-view="asm"] .card.asm > summary::before {
+  content: "</>" !important;
+  display: grid !important;
+  place-items: center;
+  width: 38px !important;
+  height: 38px !important;
+  opacity: 1 !important;
+  border-radius: 11px !important;
+  font: 800 13px/1 var(--mono) !important;
+  letter-spacing: -0.04em;
+  color: #fff !important;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed 55%, #3b0764) !important;
+  border: 1px solid #c4b5fd66;
+  box-shadow:
+    0 6px 16px #3b076677,
+    inset 0 0 0 1px #ffffff2e !important;
+  text-shadow: 0 1px 2px #1e0a4a88;
+}
+html:root:root:root[data-view="asm"][data-theme="light"] .card.asm > summary::before {
+  box-shadow:
+    0 6px 14px #5b21b64d,
+    inset 0 0 0 1px #ffffff40 !important;
+}
+@media (max-width: 420px) {
+  html:root:root:root[data-view="asm"] .card.asm > summary::before {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 12px !important;
+  }
+}
+
+/*! ===== v13: completion celebration — the 8086 chip lights one pin per passed stage ===== */
+#celo {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: none;
+  overflow-y: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: #0c0802eb;
+  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+#celo.go {
+  display: flex;
+  animation: celIn 0.3s ease-out both;
+}
+#celo .cels {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+#celo .cels i {
+  position: absolute;
+  top: -16px;
+  height: 12px;
+  border-radius: 2px;
+  animation-name: celF;
+  animation-timing-function: cubic-bezier(0.3, 0.3, 0.7, 1);
+  animation-fill-mode: both;
+}
+#celo .celc {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  padding: 26px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 24px;
+  text-align: center;
+  background: radial-gradient(120% 60% at 50% 0, #4a2a08, #1a1004 60%, #0f0a03);
+  border: 1px solid #fb923c66;
+  box-shadow: 0 24px 60px #000c;
+  color: #fff3e4;
+  animation: celP 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+#celo .celi {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  margin: 0 auto 18px;
+  direction: ltr;
+}
+#celo .celi text {
+  font:
+    800 12px system-ui,
+    sans-serif;
+  text-anchor: middle;
+  fill: #a8825c;
+}
+#celo .celi .chip {
+  fill: #241604;
+  stroke: #fb923c;
+  stroke-width: 2;
+}
+#celo .celi .notch {
+  fill: none;
+  stroke: #fb923c;
+  stroke-width: 2;
+}
+#celo .celi .nm {
+  font-size: 13px;
+  letter-spacing: 2px;
+  fill: #fdba74;
+}
+#celo .pin path {
+  stroke: #6b4a2a;
+  stroke-width: 4;
+  animation: celW 0.3s var(--d) both;
+}
+#celo .pin circle {
+  fill: #2a1a06;
+  stroke: #6b4a2a;
+  stroke-width: 2;
+  animation: celL 0.3s var(--d) both;
+}
+#celo .pin text {
+  animation: celT 0.3s var(--d) both;
+}
+#celo .celi .ok {
+  fill: none;
+  stroke: #fdba74;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 80;
+  animation: celD 0.5s 1.8s ease-out both;
+}
+#celo p {
+  opacity: 1;
+}
+#celo .celt {
+  font-size: clamp(21px, 6vw, 27px);
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0 0 6px;
+  color: #fdba74;
+  text-wrap: balance;
+}
+#celo .cel8 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: #fff3e4;
+}
+#celo .celm {
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid #fb923c33;
+  color: #f0d5b8;
+  text-wrap: pretty;
+}
+#celo .celn {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 12px 0 18px;
+  color: #fdba74;
+  text-align: end;
+}
+#celo .celb {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid #fdba74;
+  background: linear-gradient(#fdba74, #f97316);
+  color: #2a1500;
+  font:
+    800 15px system-ui,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  cursor: pointer;
+}
+#celo .celb:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+@keyframes celF {
+  to {
+    transform: translate(var(--x), 110vh) rotate(720deg);
+  }
+}
+@keyframes celIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes celP {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes celW {
+  to {
+    stroke: #fb923c;
+  }
+}
+@keyframes celL {
+  to {
+    fill: #fb923c;
+    stroke: #fde68a;
+  }
+}
+@keyframes celT {
+  to {
+    fill: #2a1500;
+  }
+}
+@keyframes celD {
+  from {
+    stroke-dashoffset: 80;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #celo .cels {
+    display: none;
+  }
+  #celo,
+  #celo * {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}
+/*! ===== v11: gradient + </> badge forced on desktop and phone; TKE Bot hidden in normal mode ===== */
+html body #asr,
+html body #asr.t.p {
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 45%, #4c1d95 78%, #2e1065 100%) !important;
+  border: 2px solid #c4b5fd66 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px #2e106566 !important;
+}
+html body #asr::before {
+  background: #fff !important;
+}
+html body #asr:hover,
+html body #asr:focus-visible {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 40%, #5b21b6 75%, #3b0764 100%) !important;
+}
+html[data-view="asm"] .card.asm > summary::before {
+  content: "</>" !important;
+  display: grid !important;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed 55%, #3b0764) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 6px 16px #3b076677 !important;
+}
+/* TKE Bot and its training board only exist in Training Mode */
+html:not([data-mode="training"]) #tmw,
+html:not([data-mode="training"]) .tmc,
+html:not([data-mode="training"]) .tmr {
+  display: none !important;
+}
+
+/*! ===== v12: desktop Assembly editor (#ide run section + #ahd header badge) gets the purple gradient ===== */
+html #ide button[data-p="asr"],
+html #ide button[data-p="asr"]:hover {
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 45%, #4c1d95 78%, #2e1065 100%) !important;
+  border-color: #c4b5fd66 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px #2e106566 !important;
+}
+html #ide button[data-p="asr"]:hover {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 40%, #5b21b6 75%, #3b0764 100%) !important;
+}
+html #ide button[data-p="asr"] svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+html #ahd > i {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed 55%, #3b0764) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px #3b076677 !important;
+}
+
+/* phones: the training board grows with its text up to a limit, then the text scrolls inside it */
+@media (max-width: 600px) {
+  html[data-mode="training"] #tmw.ls {
+    height: auto !important;
+    min-height: 180px;
+  }
+  html[data-mode="training"] #tmw.ls .tmb {
+    height: auto !important;
+    min-height: 178px !important;
+    max-height: min(62vh, 440px);
+  }
+  html[data-mode="training"] #tmw.ls #tmt {
+    flex: 1 1 auto;
+  }
+}
+/* long byte strings wrap inside the board instead of being cut off */
+html[data-mode="training"] #tmw #tmt code.w {
+  white-space: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Assembly editor, desktop: the menu opens under its button (left side) */
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root[data-view="asm"] #tmp {
+    right: auto;
+    left: 0;
+  }
+}
+/* bit animation: replay, skip and speed controls */
+html:root #bfv .bfo {
+  flex-wrap: wrap;
+}
+html:root #bfv .bfo :is(.bfbt button, .bfsp) {
+  appearance: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--bd);
+  border-radius: 9px;
+  background: #7c5cff1f;
+  color: inherit;
+  font: 700 12px var(--mono);
+  cursor: pointer;
+}
+html:root #bfv .bfo .bfsp {
+  padding-inline: 14px;
+  text-align: center;
+}
+html:root #bfv .bfsp option {
+  background: #141d33;
+  color: #eef;
+}
+html:root[data-theme="light"] #bfv .bfsp option {
+  background: #fff;
+  color: #1b2150;
+}
+/* Assembly editor, light theme: status bar and help box */
+html:root:root:root:root:root:root:root[data-theme="light"][data-view="asm"] .card.asm #ides {
+  background: linear-gradient(145deg, #f6f7fd, #e6e9f6);
+  border-color: #d5d9ee;
+  color: #4a5180;
+}
+/* Assembly editor, portrait: hide what the landscape layout does not show (it is duplicated elsewhere) */
+@media not all and (min-width: 1000px) and (orientation: landscape) {
+  html:root:root[data-view="asm"] :is(#ltr, #ltx, #lts, #asi, .bt:has(> .ib)) {
+    display: none !important;
+  }
+}
+/* light theme: soft border for the instruction help box */
+html:root:root:root:root:root:root:root[data-theme="light"] .card.asm #xh {
+  border: 1px solid #d5d9ee;
+}

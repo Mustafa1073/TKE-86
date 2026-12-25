@@ -1,0 +1,432 @@
+/* Light theme */
+/*! ===== Light theme v2: soft indigo neumorphism ===== */
+html:root[data-theme="light"],
+html:root[data-theme="light"] [data-theme="light"] {
+  --bg: #e6eaf5;
+  --cd: #eef1f9;
+  --cd2: #e3e7f4;
+  --bd: #d6dbee;
+  --bd-ui: #bfc6e2;
+  --fg: #1c2350;
+  --fg2: #4f5880;
+  --brand: #4548a8;
+  --brand-ink: #343a8c;
+  --ring: #5a5ec8;
+  --accent: #ee8440;
+  --accent-ink: #2a1405;
+  --accent-text: #b24e16;
+  --am: #b24e16;
+  --gn: #1f7a52;
+  --cy: #3566a8;
+  --pu: #6a4fc0;
+  --bl: #3f63b5;
+  --grad-brand: linear-gradient(135deg, #2f4a9e, #6c55c0);
+  --grad-accent: linear-gradient(135deg, #f7a95f, #e8722c);
+  --nm: -6px -6px 14px #fff, 7px 8px 18px #8e9ac45c;
+  --nm-s: -2px -2px 6px #fff, 3px 4px 9px #8e9ac466;
+  --in: inset 2px 3px 7px #8e9ac455, inset -2px -2px 6px #fff;
+}
+html:root[data-theme="light"] body {
+  background:
+    radial-gradient(700px 420px at 0 0, #d9d6f5aa, transparent),
+    radial-gradient(700px 420px at 100% 100%, #f6ded466, transparent), #e3e8f4;
+}
+html:root[data-theme="light"] #home {
+  background:
+    radial-gradient(760px 480px at 100% 0, #d8d3f6, transparent),
+    radial-gradient(640px 460px at 0 100%, #f7ded0aa, transparent), linear-gradient(170deg, #edf0f9, #dfe5f3);
+}
+html:root[data-theme="light"] .card,
+html:root[data-theme="light"] .kit,
+html:root[data-theme="light"] #home .chip {
+  background: linear-gradient(145deg, #f4f6fc, #e9edf7);
+  border: 1px solid #fff;
+  box-shadow: var(--nm);
+  color: var(--fg);
+}
+html:root[data-theme="light"] #home .chip {
+  background:
+    radial-gradient(240px circle at var(--mx) var(--my), #dcdcf8, transparent 65%),
+    linear-gradient(145deg, #f7f8fd, #e8ecf7);
+}
+html:root[data-theme="light"] #home .chip.sel {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    var(--nm);
+}
+html:root[data-theme="light"] #home .chip[data-go="kit"] .ic {
+  stroke: #3f4bb0;
+}
+html:root[data-theme="light"] #home .chip[data-go="edu"] .ic {
+  stroke: #c4571a;
+}
+html:root[data-theme="light"] #home .chip[data-go="asm"] .ic {
+  stroke: #7046bd;
+}
+html:root[data-theme="light"] #home .chip[data-go="lab"] .ic {
+  stroke: #1f7a57;
+}
+html:root[data-theme="light"] #home .hl,
+html:root[data-theme="light"] #home .nt {
+  background: var(--cd);
+  border-color: #fff;
+  box-shadow: var(--nm-s);
+}
+html:root[data-theme="light"] .kit::before {
+  border-color: #6c70c433;
+}
+html:root[data-theme="light"] .card:hover {
+  border-color: #b9bdf0;
+}
+html:root[data-theme="light"] h1,
+html:root[data-theme="light"] .gd details {
+  border-color: var(--bd);
+}
+html:root[data-theme="light"] h1 .hz {
+  background: #fdeee2;
+  color: #a84a12;
+  border: 1px solid #f5cfae;
+}
+html:root[data-theme="light"] .t {
+  background: linear-gradient(145deg, #f8f9fe, #e6eaf6);
+  border: 1px solid #fff;
+  color: var(--brand-ink);
+  box-shadow: var(--nm-s);
+}
+html:root[data-theme="light"] .t:hover {
+  background: #f7f8ff;
+  border-color: #c4c8f0;
+}
+html:root[data-theme="light"] .t:active {
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] .t.p,
+html:root[data-theme="light"] .t.p:hover {
+  background: var(--grad-accent);
+  border: 2px solid #ffd2ab;
+  color: #2a1405;
+  box-shadow: 0 5px 12px #e8722c4d;
+}
+html:root[data-theme="light"] .keys .b {
+  background: linear-gradient(150deg, #666ac6, #474aa6);
+  border: 1px solid #7f83d6;
+  color: #fff;
+  box-shadow:
+    0 3px 0 #33367e,
+    0 6px 12px #4548a840;
+}
+html:root[data-theme="light"] .keys .k {
+  background: linear-gradient(150deg, #fff, #e7ebf7);
+  border: 1px solid #fff;
+  color: #232b66;
+  box-shadow:
+    0 3px 0 #b7bedd,
+    0 6px 12px #8e9ac455;
+}
+html:root[data-theme="light"] .k small {
+  color: #585cb8;
+}
+html:root[data-theme="light"] .keys button:active {
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] textarea,
+html:root[data-theme="light"] input,
+html:root[data-theme="light"] .ed,
+html:root[data-theme="light"] #alst,
+html:root[data-theme="light"] #mem {
+  background-color: #f6f7fd;
+  color: var(--fg);
+  border: 1px solid var(--bd);
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] #asm {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+html:root[data-theme="light"] #ln {
+  background: #e9ecf8;
+  border-color: var(--bd);
+}
+html:root[data-theme="light"] .ed:focus-within,
+html:root[data-theme="light"] textarea:focus,
+html:root[data-theme="light"] input:focus {
+  border-color: #7a7ed8;
+  box-shadow:
+    var(--in),
+    0 0 0 3px #5a5ec82e;
+}
+html:root[data-theme="light"] #stat {
+  color: var(--fg);
+  border: 1px solid #fff;
+  background:
+    radial-gradient(circle at 16px 19px, #4548a8 0 4px, #4548a833 5px 7px, transparent 8px), #e9ecf8;
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] #stat::first-line {
+  color: #2c2f86;
+}
+html:root[data-theme="light"] #regs > div {
+  background: linear-gradient(145deg, #fbfcff, #e9edf8);
+  border: 1px solid #fff;
+  border-inline-start: 3px solid var(--brand);
+  box-shadow: var(--nm-s);
+  color: var(--fg2);
+}
+html:root[data-theme="light"] #regs b {
+  color: var(--accent-text);
+}
+html:root[data-theme="light"] #fl span {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  color: var(--fg);
+}
+html:root[data-theme="light"] #fl .on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+html:root[data-theme="light"] .card.asm .lw,
+html:root[data-theme="light"] .lw {
+  background: linear-gradient(145deg, #e8ebf7, #f3f5fc);
+  border-color: #fff;
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] .gd kbd {
+  background: #fff;
+  box-shadow: 0 2px 0 var(--bd-ui);
+}
+html:root[data-theme="light"] #tmp {
+  background: #f1f3fc;
+  border-color: #fff;
+  box-shadow: 0 16px 36px #3d478a40;
+}
+html:root[data-theme="light"] .tmb {
+  --b1: #fbfcff;
+  --b2: #eaedf9;
+  --bc: #6266c4;
+  --hl: #6266c433;
+  --tx: #1c2350;
+  --ac: #b24e16;
+  --hb: #4548a810;
+  --sl: #4548a80a;
+  --gl: 0 0 0 3px #6266c41f, var(--nm-s);
+}
+html:root[data-theme="light"] #tmw {
+  border-color: var(--bd);
+}
+html:root[data-theme="light"] #tmv .lv {
+  background: var(--cd);
+  border-color: #fff;
+  box-shadow: var(--nm-s);
+}
+html:root[data-theme="light"] #tmv .lv.cur {
+  background: #fff0e4;
+  border-color: #f0a469;
+}
+html:root[data-theme="light"][data-view="asm"]:not(.hm) main,
+html:root[data-theme="light"][data-view="asm"]:not(.hm) #qb {
+  --accent: #6a4fc0;
+  --accent-text: #5a3db0;
+  --accent-ink: #fff;
+  --grad-accent: linear-gradient(135deg, #8b6fdc, #5b3fb4);
+  --brand: #6a4fc0;
+  --brand-ink: #4c3598;
+  --am: #5a3db0;
+  --bl: #6a4fc0;
+  --cy: #5a3db0;
+  --ring: #7a5fd0;
+  --bd-ui: #c9bfe8;
+}
+html:root[data-theme="light"][data-view="asm"]:not(.hm) .t.p {
+  background: var(--grad-accent);
+  border-color: #b9a6ee;
+  color: #fff;
+  box-shadow: 0 5px 12px #5b3fb44d;
+}
+
+html:root:root[data-theme="light"] #dock {
+  background: linear-gradient(145deg, #f6f7fd, #e6e9f6) !important;
+  border-color: #fff !important;
+  box-shadow: var(--nm) !important;
+}
+html:root:root[data-theme="light"] #dock button {
+  color: #2b3266 !important;
+}
+html:root:root[data-theme="light"] #ln {
+  color: #7a81ad !important;
+}
+html:root:root[data-theme="light"][data-view="asm"] .card > b::before,
+html:root:root[data-theme="light"][data-view="asm"] .gd > summary::before {
+  background: #6a4fc0 !important;
+}
+
+/* Light v2: the same soft depth on the editor panels */
+html:root:root[data-theme="light"] :is(#sheet, #exl9, #ed8bar, #ides) {
+  background: linear-gradient(145deg, #f6f7fd, #e6e9f6);
+  border-color: #fff;
+  box-shadow: var(--nm);
+}
+html:root:root[data-theme="light"] #ur button {
+  background: linear-gradient(145deg, #f8f9fe, #e6eaf6);
+  border-color: #fff;
+  box-shadow: var(--nm-s);
+}
+
+/*! Light v2: sky blue for the kit and training (Assembly editor stays purple) */
+html:root[data-theme="light"]:where(:not([data-view="asm"])),
+html:root[data-theme="light"]:where(:not([data-view="asm"])) [data-theme="light"] {
+  --bg: #e0ecf2;
+  --cd: #e9f3f7;
+  --cd2: #dbeaf1;
+  --bd: #cadfe9;
+  --bd-ui: #aecbda;
+  --fg: #0e2a38;
+  --fg2: #206080;
+  --brand: #1e5977;
+  --brand-ink: #184860;
+  --ring: #267196;
+  --cy: #246c90;
+  --pu: #23698d;
+  --bl: #246d91;
+  --grad-brand: linear-gradient(135deg, #1c5571, #246d92);
+  --nm: -6px -6px 14px #fff, 7px 8px 18px #4aa5d25c;
+  --nm-s: -2px -2px 6px #fff, 3px 4px 9px #4aa5d266;
+  --in: inset 2px 3px 7px #4aa5d255, inset -2px -2px 6px #fff;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) body {
+  background:
+    radial-gradient(700px 420px at 0 0, #bddeefaa, transparent),
+    radial-gradient(700px 420px at 100% 100%, #f6ded466, transparent), #dceaf1;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #home {
+  background:
+    radial-gradient(760px 480px at 100% 0, #b6ddf0, transparent),
+    radial-gradient(640px 460px at 0 100%, #f7ded0aa, transparent), linear-gradient(170deg, #e7f2f7, #d7e8f0);
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .card,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .kit,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #home .chip {
+  background: linear-gradient(145deg, #f0f7fb, #e3eff5);
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #home .chip {
+  background:
+    radial-gradient(240px circle at var(--mx) var(--my), #c3e3f3, transparent 65%),
+    linear-gradient(145deg, #f3f9fc, #e1eef5);
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #home .chip[data-go="kit"] .ic {
+  stroke: #1e5b7a;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #home .chip[data-go="asm"] .ic {
+  stroke: #226587;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .kit::before {
+  border-color: #2b80aa33;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .card:hover {
+  border-color: #8dc9e7;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .t {
+  background: linear-gradient(145deg, #f4fafd, #dfecf3);
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .t:hover {
+  background: #f0faff;
+  border-color: #a4d1e8;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .keys .b {
+  background: linear-gradient(150deg, #297ba4, #1e5a78);
+  border: 1px solid #3193c4;
+  box-shadow:
+    0 3px 0 #164359,
+    0 6px 12px #1e597740;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .keys .k {
+  background: linear-gradient(150deg, #fff, #dfedf4);
+  color: #113446;
+  box-shadow:
+    0 3px 0 #a4c4d4,
+    0 6px 12px #4aa5d255;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .k small {
+  color: #246c90;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) textarea,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) input,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .ed,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #alst,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #mem {
+  background-color: #f1f8fc;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .ed:focus-within,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) textarea:focus,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) input:focus {
+  border-color: #308fbf;
+  box-shadow:
+    var(--in),
+    0 0 0 3px #2671962e;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #stat {
+  background:
+    radial-gradient(circle at 16px 19px, #1e5977 0 4px, #1e597733 5px 7px, transparent 8px), #e1eff5;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #stat::first-line {
+  color: #153f53;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #regs > div {
+  background: linear-gradient(145deg, #f8fdff, #e2eff6);
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .card.asm .lw,
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .lw {
+  background: linear-gradient(145deg, #e0eef4, #eef7fb);
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) #tmp {
+  background: #eaf5fb;
+  box-shadow: 0 16px 36px #1b526d40;
+}
+html:root[data-theme="light"]:where(:not([data-view="asm"])) .tmb {
+  --b1: #f8fdff;
+  --b2: #e2f0f7;
+  --bc: #28779e;
+  --hl: #28779e33;
+  --tx: #0e2a38;
+  --hb: #1e597710;
+  --sl: #1e59770a;
+  --gl: 0 0 0 3px #28779e1f, var(--nm-s);
+}
+
+/*! Lab Guide in Light v2 */
+html:root:root[data-theme="light"][data-view="lab"]:not(.hm) {
+  --brand: #228662;
+  --brand-ink: #1b6c51;
+  --ring: #228662;
+}
+html:root:root[data-theme="light"] .lgx-ed {
+  background: #f6faf8;
+  border-color: #cfe3da;
+  box-shadow: var(--in);
+}
+html:root:root[data-theme="light"] .lgx-ed .lgx-ln {
+  background: #e7f1ec;
+  color: #557568;
+}
+html:root:root[data-theme="light"] .lgx-code {
+  color: var(--fg);
+}
+html:root:root[data-theme="light"] .lgx-sm {
+  background: #eef6f2;
+  color: #143127;
+  border: 1px solid #cfe3da;
+}
+html:root:root[data-theme="light"] :is(.lgx-pill.er, .lgx-tb i.er, .lgx-tr.er, .lgx-tm) {
+  color: #a3332a;
+}
+html:root:root[data-theme="light"] .lgx-tm .hn {
+  color: #825926;
+}
+html:root:root[data-theme="light"][data-view="lab"]:not(.hm) .lgx-hx .a {
+  color: #1b6c51;
+}
+
+#nw .nwgrid > .nwk.sy {
+  grid-column: 1/-1;
+}

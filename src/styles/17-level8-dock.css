@@ -1,0 +1,112 @@
+/* Level 8: round buttons */
+/* Level 8: one dock of round keycaps (Run, Step, Stop, Clear), on every screen size and in both tabs */
+html[data-ed8] #ed8 :is(#ide, #dock, .ab, #xib, #xil, .ur, #aun, #are, #ltx, #ltw .lf, #ltw .bt) {
+  display: none !important;
+}
+#ed8bar {
+  direction: ltr;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 520px;
+  margin: 8px auto 12px;
+  padding: 11px 6px 8px;
+  background: #172036;
+  border: 1px solid #2b3a5c;
+  border-radius: 30px;
+}
+html[data-ed8="q"] #ed8bar {
+  display: none;
+}
+html:root:root:root #ed8bar button {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #e6e9f5;
+  font:
+    600 11px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+#ed8bar i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(#2e3a66, #212a49);
+  border: 1px solid #47548a;
+  box-shadow: 0 4px 0 #0a1022;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+#ed8bar button:active:not(:disabled) i {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0a1022;
+}
+#ed8bar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html:root:root:root #ed8bar button[data-d="asr"] {
+  flex: 1.4;
+}
+#ed8bar [data-d="asr"] i {
+  width: 54px;
+  height: 54px;
+  margin-top: -4px;
+  background: linear-gradient(#b7a0ff, #8f6ff0);
+  border-color: #c9b8ff;
+  color: #160b33;
+  box-shadow: 0 4px 0 #4c2fa8;
+}
+#ed8bar [data-d="asp"] i {
+  color: #fbbf24;
+}
+#ed8bar :is([data-d="ast"], [data-d="asx"]) i {
+  color: #f87171;
+}
+#ed8bar [data-d="asx"].arm i {
+  background: #f87171;
+  border-color: #fca5a5;
+  color: #2a0707;
+}
+html:root:root:root #ed8bar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+html[data-theme="light"] #ed8bar {
+  background: var(--cd);
+  border-color: var(--bd);
+}
+html[data-theme="light"]:root:root:root #ed8bar button {
+  color: var(--fg);
+}
+html[data-theme="light"] #ed8bar :not([data-d="asr"]) > i {
+  background: #f6f7fd;
+  border-color: var(--bd);
+  box-shadow: 0 4px 0 var(--bd-ui);
+}
+html[data-theme="light"] #ed8bar [data-d="asx"].arm i {
+  background: #f0cbcb;
+}
+html:root[data-ed8] #ed8 .card.asm #asi {
+  display: none !important;
+}

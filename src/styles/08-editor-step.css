@@ -1,0 +1,345 @@
+/* Editor: Step, Back, Continue, breakpoints, instruction help */
+/*! asm-step.css */ /*! asm-step.css - Step / Step back / Continue, current-line bar, breakpoints, instruction help */
+#xb {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#xb .xc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #ffc23c26;
+  border-left: 3px solid #ffb020;
+}
+#xb .xc::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  margin-top: -4px;
+  border-left: 7px solid #ffb020;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+#xb .xp {
+  position: absolute;
+  left: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  box-shadow: 0 0 0 2px #0008;
+}
+#ln {
+  cursor: pointer;
+}
+#xh {
+  margin: 8px 0;
+  min-height: 58px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px dashed var(--bd);
+  border-radius: 10px;
+  font:
+    500 12px/1.55 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  color: var(--fg, #e4ecfa);
+  text-align: start;
+}
+#xh[hidden] {
+  display: block;
+  color: var(--fg2, #9ca3af);
+}
+#xh[hidden] > * {
+  display: none;
+}
+#xh[hidden]::before {
+  content: attr(data-idle);
+}
+#xh b {
+  font: 800 12px var(--mono);
+  color: var(--accent-text, #fb923c);
+  margin-inline-end: 6px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#xh small {
+  display: block;
+  margin-top: 2px;
+  color: var(--fg2, #9ca3af);
+  font-size: 11px;
+}
+#xh em {
+  font-style: normal;
+  font-weight: 800;
+  color: #ffb020;
+}
+.ab.as button:disabled {
+  opacity: 0.45;
+} /*! v7-7: themed, categorised Examples dropdown (replaces the native select) */
+html:root:root:root:root .card.asm .ab.at #exs {
+  display: none;
+}
+html:root:root:root:root .card.asm .ab.at #exb {
+  justify-content: space-between;
+  padding: 0 10px;
+  text-align: start;
+}
+html:root:root:root:root .card.asm .ab.at #exb::before {
+  content: none;
+}
+#exb .ch {
+  font-size: 10px;
+  opacity: 0.7;
+  flex: none;
+}
+#exl9 {
+  inset-inline: 0;
+  top: calc(100% - 4px);
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+@media (min-width: 560px) {
+  #exl9 {
+    inset-inline-end: auto;
+    width: 340px;
+  }
+}
+#exl9 .cg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 10.5px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text, #fb923c);
+}
+#exl9 .cg:first-child {
+  margin-top: 2px;
+}
+#exl9 .cg::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--bd);
+}
+#exl9 .cg i {
+  font-style: normal;
+  opacity: 0.65;
+  font-weight: 700;
+}
+#exl9 .it {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: start;
+  padding: 7px 10px;
+  margin: 0 0 3px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  font: inherit;
+  touch-action: manipulation;
+}
+#exl9 .it:hover,
+#exl9 .it:focus-visible {
+  background: var(--cd2);
+  border-color: var(--bd-ui);
+  outline: 0;
+}
+#exl9 .it b {
+  display: block;
+  font:
+    700 13px/1.3 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+}
+#exl9 .it small {
+  display: block;
+  margin-top: 2px;
+  font:
+    11.5px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  color: var(--fg2, #9ca3af);
+} /*! v7-6: menu (...) holds Step / Back / Copy / Save / Clear; editor height follows the number of lines */
+html:root:root:root:root .card.asm .ab.at {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 108px 40px;
+}
+html:root:root:root:root .card.asm .ab.at #exs {
+  grid-column: auto;
+}
+html:root:root:root:root .card.asm .ab.at #asg {
+  padding: 0 8px;
+}
+html:root:root:root:root .card.asm .ab.at #asmo {
+  font-size: 18px;
+  letter-spacing: 1px;
+  padding: 0 0 4px;
+}
+html:root:root:root:root .card.asm .ab.at #asmo::before {
+  content: none;
+}
+@media (min-width: 560px) {
+  html:root:root:root:root .card.asm .ab.at {
+    grid-template-columns: minmax(0, 240px) 112px 40px;
+  }
+}
+#asmm {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% - 4px);
+  z-index: 40;
+  box-sizing: border-box;
+  width: min(100%, 230px);
+  padding: 8px;
+  border: 1px solid var(--bd-ui);
+  border-radius: 12px;
+  background: var(--cd);
+  box-shadow: 0 14px 32px #000b;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#asmm[hidden] {
+  display: none;
+}
+html:root:root:root #asmm .t {
+  box-sizing: border-box;
+  height: 34px;
+  min-width: 0;
+  width: auto;
+  padding: 0 10px;
+  border-width: 1.5px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  font:
+    700 12px/1 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+}
+html:root:root:root #asmm .t::before {
+  font-size: 12px;
+  opacity: 0.85;
+  flex: none;
+  width: 1em;
+  text-align: center;
+}
+html:root:root:root #asmm .wd {
+  grid-column: 1/-1;
+}
+#asmm hr {
+  grid-column: 1/-1;
+  margin: 2px 0;
+  border: 0;
+  border-top: 1px dashed var(--bd);
+} /*! Assembly editor toolbar: small, uniform buttons in tidy 3-column rows (run / step / file) */
+html:root:root:root .card.asm .ab:is(.ap, .as, .at) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 6px;
+}
+html:root:root:root .card.asm .ab.as {
+  margin-bottom: 8px;
+}
+html:root:root:root .card.asm .ab.ap {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 0.85fr);
+}
+html:root:root:root .card.asm .ab.at {
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+html:root:root:root .card.asm .ab:is(.ap, .as, .at) .t {
+  box-sizing: border-box;
+  height: 32px;
+  min-width: 0;
+  width: auto;
+  flex: none;
+  padding: 0 6px;
+  border-width: 1.5px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font:
+    700 12px/1 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: none;
+}
+html:root:root:root .card.asm .ab.at #exs {
+  grid-column: 1/-1;
+  text-align: start;
+  padding: 0 8px;
+}
+html:root:root:root .card.asm .ab:is(.ap, .as, .at) button.t::before {
+  font-size: 11px;
+  opacity: 0.8;
+  flex: none;
+}
+#asr::before {
+  content: "\25B6\FE0E";
+}
+#asb::before {
+  content: "\21E9";
+}
+#ast::before {
+  content: "\25A0";
+}
+#asp::before {
+  content: "\203A";
+}
+#asq::before {
+  content: "\2039";
+}
+#asg::before {
+  content: "\00BB";
+}
+#asc::before {
+  content: "\29C9";
+}
+#ass::before {
+  content: "\2193";
+}
+#asx::before {
+  content: "\2715";
+}
+@media (min-width: 560px) {
+  html:root:root:root .card.asm .ab.ap {
+    grid-template-columns: minmax(0, 190px) minmax(0, 130px) minmax(0, 110px);
+  }
+  html:root:root:root .card.asm .ab.as {
+    grid-template-columns: repeat(3, minmax(0, 150px));
+  }
+  html:root:root:root .card.asm .ab.at {
+    grid-template-columns: minmax(0, 240px) repeat(3, minmax(0, 100px));
+  }
+  html:root:root:root .card.asm .ab.at #exs {
+    grid-column: auto;
+  }
+}

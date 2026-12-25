@@ -1,0 +1,573 @@
+/* What's new window */
+/* What's new (2.7) */
+#nw {
+  --nbg: var(--bg);
+  --ncd: var(--cd);
+  --nln: var(--bd-ui);
+  --nfg: var(--fg);
+  --p: #9d8df2;
+  --o: #fb923c;
+  --bl: #8bb4fa;
+  --g: #9ca3af;
+  --solid: #2563eb;
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #000d;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+}
+[data-theme="light"] #nw {
+  --p: #6a4fc0;
+  --o: #b24e16;
+  --bl: #3566a8;
+  --g: var(--fg2);
+  --solid: #3566a8;
+}
+#nw[hidden] {
+  display: none;
+}
+#nw .nwc {
+  width: min(100%, 920px);
+  height: min(92vh, 800px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--nln);
+  border-radius: 28px;
+  background: var(--nbg);
+  color: var(--nfg);
+  box-shadow: 0 40px 100px #000b;
+}
+#nw .nwh {
+  display: grid;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--nln);
+}
+#nw h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+#nw button {
+  appearance: none;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+#nw button:focus-visible {
+  outline: 2px solid var(--bl);
+  outline-offset: 2px;
+}
+#nw .nwt {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--ncd);
+  border: 1px solid var(--nln);
+}
+#nw .nwt button {
+  min-height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font: 700 13px var(--mono);
+}
+#nw .nwt [aria-selected="true"] {
+  background: var(--solid);
+  color: #fff;
+}
+#nw .nx {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ncd);
+  font-size: 22px;
+  line-height: 1;
+}
+#nw .nwl {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px 20px;
+}
+#nw .nwhero {
+  text-align: center;
+}
+#nw .nwhero b {
+  display: inline-block;
+  font:
+    800 clamp(88px, 19vw, 150px)/1.05 "Sora",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.06em;
+  padding-inline: 0.08em;
+  background: linear-gradient(100deg, var(--p) 45%, var(--o));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 28px color-mix(in srgb, var(--p) 45%, transparent));
+}
+#nw .nwhero p {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.5;
+}
+#nw .nwgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#nw .nwk {
+  --k: var(--p);
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--nln);
+  background:
+    radial-gradient(120% 90% at 100% 0, color-mix(in srgb, var(--k) 22%, transparent), transparent 62%),
+    var(--ncd);
+  animation: nwin 0.5s ease-out backwards;
+}
+#nw .nwk:nth-child(2) {
+  animation-delay: 0.08s;
+}
+#nw .nwk:nth-child(3) {
+  animation-delay: 0.16s;
+}
+#nw .nwk:nth-child(4) {
+  animation-delay: 0.24s;
+}
+#nw .ed {
+  grid-column: 1/-1;
+}
+#nw .st {
+  grid-row: span 2;
+}
+#nw .lv,
+#nw .ed2 {
+  --k: var(--o);
+}
+#nw .as {
+  --k: var(--p);
+}
+#nw .tk {
+  --k: var(--bl);
+}
+#nw .sy {
+  --k: var(--g);
+}
+#nw h3 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--nfg);
+}
+#nw .nwk p {
+  opacity: 0.75;
+}
+#nw .nwstk {
+  display: flex;
+  flex-direction: column;
+  font: 800 16px var(--mono);
+  text-align: center;
+}
+#nw .nwstk code {
+  align-self: center;
+  border-radius: 99px;
+  background: var(--p);
+  color: var(--nbg);
+  font: 800 13px var(--mono);
+}
+#nw .nwstk i {
+  border: 2px solid var(--p);
+  background: color-mix(in srgb, var(--p) 14%, transparent);
+  font-style: normal;
+  animation: nwpush 5s ease-out infinite backwards;
+}
+#nw .nwstk i:nth-of-type(1) {
+  animation-delay: 1.4s;
+}
+#nw .nwstk i:nth-of-type(2) {
+  animation-delay: 0.8s;
+}
+#nw .nwstk i:nth-of-type(3) {
+  animation-delay: 0.2s;
+}
+#nw .nwkeys {
+  display: flex;
+  gap: 10px;
+}
+#nw .nwkeys span {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--nln);
+  border-bottom: 5px solid var(--p);
+  background: var(--nbg);
+  font-weight: 800;
+}
+#nw .nwkeys svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#nw .nwbig {
+  position: absolute;
+  inset-inline-end: 14px;
+  font:
+    800 140px/1 "Sora",
+    system-ui,
+    sans-serif;
+  color: var(--o);
+  opacity: 0.28;
+}
+#nw .lv code {
+  display: inline-block;
+  font: 700 13px/1.8 var(--mono);
+  color: var(--o);
+  text-align: left;
+}
+#nw .old h3 {
+  color: var(--k);
+}
+#nw .old ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#nw .old li {
+  border-top: 1px solid var(--nln);
+  line-height: 1.7;
+}
+#nw .nwf {
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--nln);
+}
+#nw .nwd {
+  display: block;
+  width: min(100%, 320px);
+  min-height: 46px;
+  margin: auto;
+  border: 0;
+  border-radius: 99px;
+  background: var(--solid);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+@keyframes nwin {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes nwpush {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+html.lite #nw .nwk,
+html.lite #nw .nwstk i {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #nw .nwk,
+  #nw .nwstk i {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  #nw {
+    padding: 0;
+  }
+  #nw .nwc {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  #nw .nwh {
+    padding: 10px 14px;
+  }
+  #nw .nwt {
+    justify-content: space-between;
+  }
+  #nw .nwt button {
+    flex: 1;
+  }
+  #nw .nwl {
+    padding: 6px 14px 16px;
+  }
+  #nw .st {
+    grid-row: auto;
+  }
+}
+#nw .nwleg {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#nw .nwleg button {
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 1px solid var(--k);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--k) 16%, transparent);
+  font-size: 13px;
+  font-weight: 700;
+}
+#nw .nwleg .as {
+  --k: var(--p);
+}
+#nw .nwleg .ed2 {
+  --k: var(--o);
+}
+#nw .nwk {
+  border-color: color-mix(in srgb, var(--k) 50%, var(--nln));
+}
+/* compact cards, all versions */
+#nw .nwhero b {
+  font-size: clamp(60px, 12vw, 96px);
+}
+#nw .nwhero p {
+  font-size: clamp(17px, 3vw, 22px);
+}
+#nw .nwleg {
+  margin-top: 8px;
+}
+#nw .nwleg .tk {
+  --k: var(--bl);
+}
+#nw .nwleg .sy {
+  --k: var(--g);
+}
+#nw .nwgrid {
+  gap: 10px;
+}
+#nw .nwk {
+  padding: 13px 15px;
+  border-radius: 16px;
+}
+#nw h3 {
+  font-size: 16px;
+}
+#nw .nwk p {
+  margin: 2px 0 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#nw .nwk p:last-child {
+  margin-bottom: 0;
+}
+#nw .nwstk {
+  gap: 4px;
+  font-size: 13px;
+}
+#nw .nwstk code {
+  margin-bottom: 3px;
+  padding: 2px 10px;
+  font-size: 11px;
+}
+#nw .nwstk i {
+  padding: 6px;
+  border-width: 1.5px;
+  border-radius: 9px;
+}
+#nw .nwkeys span {
+  gap: 1px;
+  padding: 6px;
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+#nw .nwkeys svg {
+  width: 20px;
+  height: 20px;
+}
+#nw .nwbig {
+  font-size: 88px;
+  bottom: -14px;
+}
+#nw .hls {
+  margin-bottom: 10px;
+}
+#nw .hls .nwk > h3 {
+  margin-top: 0;
+}
+#nw .hls > :last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+#nw .rest {
+  grid-template-columns: 1fr;
+}
+#nw .old h3 {
+  margin-bottom: 4px;
+}
+#nw .old li {
+  padding: 6px 0;
+  font-size: 13px;
+}
+#nw .nwchips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+#nw .nwchips code {
+  padding: 2px 9px;
+  border: 1px solid var(--k);
+  border-radius: 7px;
+  color: var(--k);
+  font: 700 12px/1.6 var(--mono);
+}
+#nw .nwdev {
+  display: flex;
+  gap: 4px;
+  width: 74px;
+  height: 38px;
+  margin-bottom: 8px;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 2px solid var(--k);
+  border-radius: 9px;
+}
+#nw .nwdev i {
+  flex: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--k) 40%, transparent);
+}
+@media (max-width: 600px) {
+  #nw .nwgrid {
+    grid-template-columns: 1fr;
+  }
+}
+/* version number beside the title */
+#nw .nwh {
+  grid-template-columns: auto 1fr auto auto;
+  gap: 14px;
+}
+#nw .nwb {
+  grid-row: 1;
+  grid-column: 1;
+  font:
+    800 46px/1 "Sora",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+  -webkit-background-clip: text;
+  padding-inline-end: 0.05em;
+}
+#nw .nwh > div:not(.nwt) {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--p);
+}
+#nw .nwh p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.65;
+}
+#nw .nwt {
+  grid-row: 1;
+  grid-column: 3;
+}
+#nw .nx {
+  grid-row: 1;
+  grid-column: 4;
+}
+#nw .nwhero {
+  padding: 8px 0 12px;
+}
+#nw .nwk .nwchips {
+  justify-content: flex-start;
+  margin: 0;
+}
+#nw .old li {
+  position: relative;
+  padding-inline-start: 16px;
+}
+#nw .old li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 1.15em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--k);
+}
+@media (max-width: 600px) {
+  #nw .nwh {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+  }
+  #nw .nwb {
+    font-size: 34px;
+  }
+  #nw .nwh > div:not(.nwt) {
+    padding-inline-start: 10px;
+  }
+  #nw .nwt {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #nw .nx {
+    grid-column: 3;
+  }
+}
+
+/* What's new: fix .ed clash with the code editor, blue version number, section filter chips */
+#nw .nwk.ed {
+  display: block;
+  height: auto;
+  min-height: 0;
+}
+#nw .nwb {
+  background: none;
+  color: var(--bl);
+}
+#nw .nwh > div:not(.nwt) {
+  border-inline-start-color: var(--bl);
+}
+#nw .nwleg button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--nfg);
+  font-weight: 800;
+}
+#nw .nwl.flt .nwk {
+  grid-column: 1/-1;
+  grid-row: auto;
+}
+#nw .nwl .nwk[hidden] {
+  display: none;
+}

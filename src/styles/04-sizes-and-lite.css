@@ -1,0 +1,492 @@
+/* Text size, and what is switched off on weak devices (html.lite) or with reduced motion */
+#regs {
+  gap: 6px;
+  font-size: 11px;
+}
+#regs > div {
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  min-width: 0;
+  white-space: nowrap;
+}
+#regs > div b {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 0;
+} /*! MEM-BALANCE: memory slightly larger (less side chrome = bigger font, same 56-column row) */
+#mh {
+  margin: 0 4px;
+  padding: 7px 6px 6px;
+}
+#mem {
+  margin: 0 4px 8px;
+  padding: 0 6px 10px;
+  max-height: min(60vh, 440px);
+} /*! HZ-CHIP: calm 5 MHz chip (blue tint + orange text/border) */
+html:root:not([data-theme="light"]) h1 .hz {
+  background: #1d2e52;
+  color: #fdba74;
+  border: 1px solid #fb923caa;
+  font-weight: 700;
+  box-shadow: none;
+}
+html[data-theme="light"] h1 .hz {
+  font-weight: 700;
+  box-shadow: none;
+} /*! REGS-ZOOM: never more than 3 per row, never narrower than 80px -> 2 per row when zoomed (zoom shrinks the inner width) */
+#regs {
+  grid-template-columns: repeat(auto-fill, minmax(max(80px, calc((100% - 12px) / 3)), 1fr));
+} /*! MEM-BIGGER: min ~11px on screen (compensates zoom), scrolls sideways when the row is wider than the card */
+@supports (width: 1cqw) {
+  #mem,
+  #mh {
+    font-size: clamp(calc(11px / var(--fz, 1)), calc((100cqw - 22px) / 33.6), 14px);
+    word-spacing: clamp(0px, calc((100cqw - 22px - 33.6em) / 17), 3.4em);
+  }
+} /*! MERGED-DSP: leftovers of the old 7-segment layers; DSP-SKY below is the final look */
+[data-theme="light"] .pw {
+  border-color: #f4d9d588;
+  background: linear-gradient(#f0c7c2, #a5453d);
+  color: #fff;
+  box-shadow:
+    0 2px 0 #642721,
+    0 4px 8px #a5453d40,
+    inset 0 1px 0 #ffffff55;
+}
+[data-theme="light"] .pw:active {
+  box-shadow:
+    0 0 0 #642721,
+    inset 0 1px 0 #ffffff33;
+}
+[data-theme="light"] .gd summary:focus-visible,
+[data-theme="light"] .pw:focus-visible {
+  outline-color: #a5453d;
+}
+#dsp rect,
+#dsp circle {
+  transition:
+    fill 0.08s,
+    fill-opacity 0.08s;
+}
+#dsp svg {
+  overflow: visible;
+} /*! ===== DSP-SKY: 7-segment display = sky blue in dark AND light mode ===== */
+#dsp,
+[data-theme="light"] #dsp {
+  background: linear-gradient(#030a14, #071626);
+  border-color: #0a2a44;
+  box-shadow:
+    inset 0 2px 10px #000,
+    0 1px 0 #ffffff33,
+    0 0 0 1px #35d5ff22;
+}
+#dsp rect,
+#dsp circle,
+[data-theme="light"] #dsp rect,
+[data-theme="light"] #dsp circle {
+  fill: #35d5ff;
+  fill-opacity: 0.04;
+}
+#dsp rect.on,
+#dsp circle.on,
+[data-theme="light"] #dsp rect.on,
+[data-theme="light"] #dsp circle.on {
+  fill: #35d5ff;
+  fill-opacity: 1;
+  stroke: none;
+  filter: drop-shadow(0 0 2px #35d5ffaa) drop-shadow(0 0 6px #35d5ff55);
+} /*! ===== KIT-SKY-LIGHT: the old orange+sky top strip is replaced by one thin sky-blue light that runs up the left edge, across the top, and down the right edge, then rests ===== */
+@property --kl {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -140deg;
+}
+html:root:root:root .kit::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  animation: kitSky 8.5s linear infinite;
+}
+@keyframes kitSky {
+  0% {
+    --kl: -140deg;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  82% {
+    --kl: 140deg;
+    opacity: 0;
+  }
+  100% {
+    --kl: 140deg;
+    opacity: 0;
+  }
+} /*! reduced motion (merged) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  #tmo.go .tmo-d {
+    animation: tmoR 1.2s linear both;
+    transform: scale(1);
+  }
+  #tmo.go .tmo-c {
+    animation: tmoR 1.2s linear both;
+  }
+  #tmo.go .tmo-i path,
+  #tmo.go .tmo-i circle,
+  #tmo.go .tmo-i rect {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  #tmo.go .tmo-p::after {
+    animation: none;
+    transform: none;
+  }
+  @keyframes tmoR {
+    0% {
+      opacity: 0;
+    }
+    25%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .tmr *,
+  .tmh b {
+    animation: none !important;
+  }
+  .tkhl {
+    animation: none !important;
+  }
+  #tkd.go {
+    animation: tkDr 1.1s linear both;
+  }
+  #tkd.go path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .tmk button.tkg {
+    animation: none;
+    box-shadow:
+      0 0 0 3px #fb923c55,
+      0 0 14px #fb923c;
+  }
+  @keyframes tkDr {
+    0% {
+      opacity: 0;
+    }
+    25%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  #tklv {
+    animation: none;
+    box-shadow:
+      0 0 0 3px #fb923c55,
+      0 0 14px #fb923c;
+  }
+  #tmn.tkw,
+  #tmv.tkw {
+    animation: none;
+    box-shadow:
+      0 0 0 3px #fb923c55,
+      0 0 14px #fb923c;
+  }
+  html #tmw.qz.qn .tmk #tkq {
+    animation: none;
+    box-shadow:
+      0 0 0 3px #fb923c55,
+      0 0 14px #fb923c;
+  }
+  #home *,
+  #home *::before,
+  #home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html:root:root:root .kit::after {
+    animation: none;
+    opacity: 0;
+  }
+} /*! ===== LITE MODE: switched on automatically ONLY on weak/slow devices (class "lite" on <html>); normal devices are untouched =====
+   Removes the continuously repainting glow border and the blur-based drop-shadow glows. ?lite=1 forces it, ?lite=0 disables it. */
+html.lite .kit::after {
+  animation: none !important;
+  opacity: 0 !important;
+  filter: none;
+}
+html.lite #dsp rect.on,
+html.lite #dsp circle.on {
+  filter: none !important;
+}
+html.lite #led i {
+  filter: none !important;
+} /*! ===== TRANSITION OVERLAY - PRO (default): Training / Normal use the original cap + chip animation; Assembly + Lab use the same animation with their own icon and colour ===== */
+#tmo[data-k="asm"] {
+  --a: #c4b5fd;
+  --b: #8b5cf6;
+  --c1: #1e1245;
+  --c2: #07041a;
+}
+#tmo[data-k="lab"] {
+  --a: #86efac;
+  --b: #22c55e;
+  --c1: #0b3320;
+  --c2: #02100a;
+}
+.ic-asm,
+.ic-lab {
+  display: none;
+}
+#tmo[data-k="asm"] .ic-asm,
+#tmo[data-k="lab"] .ic-lab {
+  display: inline;
+}
+#tmo[data-k="asm"] .ic-in,
+#tmo[data-k="asm"] .ic-out,
+#tmo[data-k="lab"] .ic-in,
+#tmo[data-k="lab"] .ic-out {
+  display: none;
+} /*! ===== TRANSITION OVERLAY - LITE (weak devices, html.lite): plain fade, same icon / title / subtitle, no expanding circle, no stroke drawing, no glow filters ===== */
+@keyframes tmoL {
+  0% {
+    opacity: 0;
+  }
+  22%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+html.lite #tmo.go .tmo-d {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  transform: none;
+  will-change: auto;
+  box-shadow: none;
+  background: var(--c2);
+  animation: tmoL 0.9s linear both;
+}
+html.lite #tmo.go .tmo-c {
+  animation: tmoL 0.9s linear both;
+  transform: none;
+}
+html.lite #tmo.go .tmo-i path,
+html.lite #tmo.go .tmo-i circle,
+html.lite #tmo.go .tmo-i rect {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+html.lite #tmo .tmo-i {
+  filter: none;
+}
+html.lite #tmo .tmo-t {
+  text-shadow: none;
+}
+html.lite #tmo.go .tmo-p::after {
+  animation: none;
+  transform: none;
+} /*! ===== PERF PATCH v6 ===== */ /*! 1) sky-light border: the 3 stacked blur drop-shadows were re-rendered every frame -> removed */
+html:root:root:root .kit::after {
+  filter: none;
+} /*! 2) pause every infinite animation the user cannot see (home screen open / transition overlay running) */
+html.hm .kit::after,
+html.hm .tmr *,
+html.hm .tmh b,
+html.hm .tkhl,
+html.hm .tkg,
+html.hm .tkw,
+html.hm #tklv,
+html.hm #tkq {
+  animation-play-state: paused !important;
+}
+html.tmo-on .kit::after,
+html.tmo-on .tmr *,
+html.tmo-on .tmh b,
+html.tmo-on .tkhl,
+html.tmo-on .tkg,
+html.tmo-on .tkw,
+html.tmo-on #tklv,
+html.tmo-on #tkq {
+  animation-play-state: paused !important;
+} /*! 3) home screen: own layer for the animated circuit lines, and stop them while the home fades out */
+#home .tr {
+  contain: strict;
+  transform: translateZ(0);
+}
+#home.off .tr path.c,
+#home.off .tk span {
+  animation-play-state: paused;
+} /*! 4) home appears instantly opaque (no fade over the previous mode = no flash); only its content eases in */
+#home {
+  transition: none;
+}
+#home.off {
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.22s ease-out;
+}
+html.hm body > main {
+  visibility: hidden;
+}
+#home.in .hw {
+  animation: homeIn 0.28s ease-out both;
+}
+@keyframes homeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+} /*! 5) transition overlay: icon stroke-drawing animation is the ORIGINAL one (normal devices); lite devices keep their own plain fade via the html.lite rules above */
+#tmo .tmo-c,
+#tmo .tmo-p::after {
+  will-change: transform, opacity;
+} /*! ===== LITE + TRAINING MODE (weak devices only, html.lite): robot stays still, no pulsing glows - every highlight is a plain static frame ===== */
+html.lite .tmr *,
+html.lite .tmh b {
+  animation: none !important;
+}
+html.lite .tkhl {
+  animation: none !important;
+  box-shadow: 0 0 0 3px #fb923c88 !important;
+}
+html.lite #dsp.tkhl {
+  box-shadow:
+    inset 0 2px 10px #000,
+    0 0 0 3px #fb923c88 !important;
+}
+html.lite .tmk button.tkg,
+html.lite #tklv,
+html.lite #tmn.tkw,
+html.lite #tmv.tkw,
+html.lite #tmw.qz.qn .tmk #tkq {
+  animation: none !important;
+  box-shadow: 0 0 0 3px #fb923c !important;
+}
+html.lite #tmt.ty .tx.lst::after {
+  animation: none !important;
+  box-shadow: none !important;
+}
+@keyframes tkDrL {
+  0% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+html.lite #tkd.go {
+  animation: tkDrL 1.1s linear both !important;
+}
+html.lite #tkd.go path {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+}
+html.lite #tkd svg {
+  filter: none !important;
+} /*! ===== HOME STAGGER v7: header/text first, then the 4 cards one frame later (opacity + translateY only, 40ms apart); cards keep their space so the layout never jumps ===== */
+#home.in:not(.ci) .chip {
+  opacity: 0;
+}
+#home.ci .chip {
+  animation: chipIn 0.26s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes chipInL {
+  from {
+    opacity: 0;
+  }
+}
+#home.cw .chip {
+  will-change: transform, opacity;
+} /*! LITE (weak phones): opacity-only, shorter and tighter; lighter card shadows; no repainting circuit lines; teeth sweep is never started */
+html.lite #home.ci .chip {
+  animation-name: chipInL;
+  animation-duration: 0.18s;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+html.lite #home .tr path.c {
+  opacity: 0.45;
+}
+html.lite #home .chip::before,
+html.lite #home .chip::after,
+html.lite #home .chip:hover::before,
+html.lite #home .chip:hover::after,
+html.lite #home .chip.sel::before,
+html.lite #home .chip.sel::after {
+  animation: none;
+}
+html.lite #home .hh {
+  text-shadow: none;
+}
+html.lite:root:not([data-theme="light"]) #home .chip {
+  box-shadow:
+    inset 0 0 0 1px var(--bd-ui),
+    0 6px 12px #0005;
+}
+html.lite:root:not([data-theme="light"]) #home .chip.sel,
+html.lite[data-theme="light"] #home .chip.sel {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  #home.in:not(.ci) .chip {
+    opacity: 1;
+  }
+  #home.cw .chip {
+    will-change: auto;
+  }
+}

@@ -1,9 +1,9 @@
-const V='m86-v32';
-const CORE=['./','index.html','styles.css','core.js','edu.js','asm.js','lab.js','manifest.webmanifest','splash/splash-title.svg',
-'icons/favicon.ico','icons/favicon-16.png','icons/favicon-32.png',
-'icons/apple-touch-icon.png','icons/apple-touch-icon-120.png','icons/apple-touch-icon-152.png','icons/apple-touch-icon-167.png','icons/apple-touch-icon-180.png',
-...[48,72,96,128,144,152,192,256,384,512].map(n=>'icons/icon-'+n+'.png'),
-'icons/icon-maskable-192.png','icons/icon-maskable-512.png',
+const V='m86-v33';
+/* what the pages need to work offline. The other icons are used only by the system when the app is installed (online), so they are not
+   downloaded for every visitor; the fetch handler below still caches them if they are requested */
+const CORE=['./','index.html','styles.css','core.js','edu.js','asm.js','lab.js','manifest.webmanifest',
+'splash/splash-title.svg','splash/icon-512.webp',
+'icons/favicon.ico','icons/favicon-16.png','icons/favicon-32.png','icons/icon-192.png','icons/apple-touch-icon.png',
 'https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=swap'];
 
 self.addEventListener('install',e=>{

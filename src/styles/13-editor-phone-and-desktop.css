@@ -1,0 +1,1243 @@
+/* Editor: phone layout, then the desktop IDE layout and toolbar */
+/* ===== asm-phone-layout: positions only, colours come from the current theme ===== */
+html:root .card.asm.lay9 > .dc > .ab:is(.ap, .at, .as) {
+  display: none !important;
+}
+html:root .card.asm.lay9 .pn9 {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 10px 0 0;
+  padding: 10px;
+  border: 1px solid var(--bd);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+}
+.card.asm.lay9 .hd9 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 8px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--fg2);
+  font:
+    800 11px/1.3 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .card.asm.lay9 .hd9 {
+  letter-spacing: 0;
+  font-size: 12px;
+  direction: rtl;
+}
+.card.asm.lay9 button.hd9 {
+  cursor: pointer;
+  min-height: 24px;
+}
+.card.asm.lay9 .hd9[aria-expanded="false"] {
+  margin-bottom: 0;
+}
+.card.asm.lay9 .cv9 {
+  width: 7px;
+  height: 7px;
+  margin: 4px 4px 0;
+  border-left: 2px solid;
+  border-top: 2px solid;
+  transform: rotate(45deg);
+}
+.card.asm.lay9 .hd9[aria-expanded="false"] .cv9 {
+  transform: rotate(225deg);
+  margin-top: 0;
+}
+.card.asm.lay9 .r1,
+.card.asm.lay9 .r2,
+.card.asm.lay9 .gr9 {
+  display: grid;
+  gap: 6px;
+}
+.card.asm.lay9 .r1 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card.asm.lay9 .r2 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 8px;
+}
+.card.asm.lay9 .gr9 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card.asm.lay9 .gr9[hidden] {
+  display: none;
+}
+.card.asm.lay9 .exc9 {
+  position: relative;
+  min-width: 0;
+}
+html:root:root:root:root .card.asm.lay9 .pn9 :is(.t, #xib) {
+  box-sizing: border-box;
+  position: static;
+  transform: none;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  margin: 0;
+  padding: 0 6px;
+  border-width: 1.5px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font:
+    700 12px/1 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: none;
+}
+html:root:root:root:root .card.asm.lay9 .pn9 .r1 .t {
+  height: 40px;
+  font-size: 13px;
+}
+html:root:root:root:root .card.asm.lay9 .pn9 #exb {
+  justify-content: space-between;
+  padding: 0 10px;
+}
+html:root:root:root:root .card.asm.lay9 .pn9 .r2 .t {
+  gap: 4px;
+  padding: 0 2px;
+  font-size: 11.5px;
+}
+@media (max-width: 380px) {
+  html:root:root:root:root .card.asm.lay9 .pn9 .r2 .t {
+    font-size: 10.5px;
+  }
+  html:root:root:root:root .card.asm.lay9 .pn9 .r2 .t::before {
+    display: none !important;
+  }
+}
+.card.asm.lay9 #exl9 {
+  inset-inline-end: auto;
+  top: calc(100% + 4px);
+  width: min(320px, calc(100vw - 64px));
+}
+html:root .card.asm.lay9 #xw > #xh {
+  margin: 8px 0 0;
+}
+html:root .card.asm.lay9 #xh[hidden] {
+  padding-inline-end: 10px;
+}
+
+/* editor look: syntax colors, top accent bar, purple current line, hint joined to the editor */
+.card.asm .ed {
+  position: relative;
+}
+html:root:root:root:root #asm.hled {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html:root:root:root:root #asm.hled::placeholder {
+  -webkit-text-fill-color: #8a93a8;
+}
+html:root:root:root:root #hl {
+  position: absolute;
+  margin: 0;
+  border: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre;
+  font: 13px/1.6 var(--mono);
+  letter-spacing: normal;
+  tab-size: 8;
+  text-align: left;
+  background: none;
+  color: #d5d9e8;
+  text-shadow: none;
+}
+/* one line of code (asm.js rebuilds only the lines that changed) */
+#hl > div {
+  width: max-content;
+  min-width: 100%;
+}
+#hl .hm {
+  color: #a78bfa;
+}
+#hl .hr {
+  color: #4fc3d0;
+}
+#hl .hn {
+  color: #f59e42;
+}
+#hl .hb {
+  color: #e8c070;
+}
+#hl .hc {
+  color: #76809a;
+}
+html[data-theme="light"]:root:root:root #hl {
+  color: var(--fg);
+}
+html[data-theme="light"] #hl .hm {
+  color: #6a4fc0;
+}
+html[data-theme="light"] #hl .hr {
+  color: #286576;
+}
+html[data-theme="light"] #hl .hn {
+  color: #b24e16;
+}
+html[data-theme="light"] #hl .hb {
+  color: #775925;
+}
+html:root:root:root:root .card.asm .ed {
+  border-top: 4px solid #8b74d8;
+}
+html:root:root:root:root #xb .xc {
+  background: #8b74d82e;
+  border-left: 0;
+}
+html:root:root:root:root #xb .xc::before {
+  border-left-color: #8b74d8;
+  left: 2px;
+  border-left-width: 11px;
+  border-top-width: 7px;
+  border-bottom-width: 7px;
+  margin-top: -7px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  html:root:root:root:root .card.asm .ed {
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+  }
+  html:root:root:root:root .card.asm #xw {
+    margin-top: -10px;
+  }
+  html:root:root:root:root .card.asm #xh {
+    margin-top: 0;
+    border: 1px solid var(--bd);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* editor header and edges as in the mockup (phones, portrait) */
+html:root:root:root:root:root:root[data-view="asm"] .card.asm {
+  border: 0;
+  border-top: 1px solid #2b3a5c;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm::before {
+  display: none;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm > summary {
+  border: 0;
+  background: none;
+  padding: 24px 10px 10px;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm > summary::before {
+  background: #8b74d826;
+  color: #a78bfa;
+  box-shadow: none;
+  border-radius: 8px;
+  text-shadow: none;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm > summary {
+  font-size: 20px;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm #asst {
+  background: #8b74d81f;
+  border: 1px solid #3d4670;
+  box-shadow: none;
+  color: #e6e9f5;
+  font:
+    500 12px system-ui,
+    sans-serif;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm > .dc {
+  padding-inline: 10px;
+  background: none;
+}
+html:root:root:root:root:root:root[data-view="asm"] #astabs {
+  border-radius: 8px;
+  border: 1px solid #2b3a5c;
+  background: none;
+}
+html:root:root:root:root:root:root[data-view="asm"] #astabs > button {
+  border-radius: 6px;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm .ed {
+  border: 1px solid #2b3a5c;
+  border-top: 4px solid #8b74d8;
+  border-radius: 10px 10px 0 0;
+  box-shadow: none;
+  outline: 0;
+}
+html:root:root:root:root:root:root[data-view="asm"] .card.asm #xh {
+  border: 1px solid #2b3a5c;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: #8b74d80d;
+}
+html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] .card.asm {
+  border-top-color: var(--bd);
+}
+html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] .card.asm #asst {
+  color: var(--fg);
+}
+html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] :is(#astabs, .ed, #xh) {
+  border-inline-color: var(--bd-ui);
+  border-bottom-color: var(--bd-ui);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm {
+    margin-inline: -7px;
+  }
+}
+
+/* tablet: hint joined to the editor */
+@media (min-width: 701px) and (orientation: portrait) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm .ed {
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #xw {
+    margin-top: -8px;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #xh {
+    margin-top: 0;
+    border-radius: 0 0 10px 10px;
+  }
+}
+/* desktop: IDE layout */
+#ide,
+#ides {
+  display: none;
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #xh {
+    border: 1px solid #2b3a5c;
+    border-radius: 8px;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ltw,
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ltw > * {
+    background: #111a2e;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ide {
+    grid-column: 1/-1;
+    grid-row: 1;
+    border-radius: 8px;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm .pn9,
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm .ab:not(.x) {
+    display: none !important;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ides {
+    display: flex;
+    gap: 22px;
+    grid-column: 1/-1;
+    padding: 5px 12px;
+    border: 1px solid #2b3a5c;
+    border-radius: 6px;
+    background: #172036;
+    font: 600 12px var(--mono);
+    color: #98a2bd;
+  }
+  html:root:root:root:root:root:root #ide {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: stretch;
+    gap: 10px;
+    border: 0;
+    background: none;
+  }
+  html:root:root:root:root:root:root #ide section {
+    --c: #a78bfa;
+    border: 1px solid #2b3a5c;
+    border-top: 3px solid var(--c);
+    border-radius: 10px;
+    background: #172036;
+  }
+  html:root:root:root:root:root:root #ide .s2 {
+    --c: #4ade80;
+  }
+  html:root:root:root:root:root:root #ide .s3 {
+    --c: #fbbf24;
+  }
+  html:root:root:root:root:root:root #ide .s4 {
+    --c: #4fc3d0;
+  }
+  html:root:root:root:root:root:root #ide h4 {
+    gap: 8px;
+    align-items: center;
+    margin: 0 2px 6px;
+    font:
+      700 12px system-ui,
+      sans-serif;
+    color: #98a2bd;
+  }
+  html:root:root:root:root:root:root #ide h4 b {
+    font: 800 11px var(--mono);
+    color: var(--c);
+  }
+  html:root:root:root:root:root:root #ide section > div {
+    display: flex;
+    gap: 5px;
+  }
+  html:root:root:root:root:root:root #ide :is(button, select) {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    min-width: 0;
+    border: 1px solid #333f66;
+    border-radius: 8px;
+    background: #202a4a;
+    color: #e6e9f5;
+    font:
+      600 13px system-ui,
+      sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  html:root:root:root:root:root:root #ide svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  html:root:root:root:root:root:root #ide button:hover:not(:disabled) {
+    border-color: var(--c);
+  }
+  html:root:root:root:root:root:root #ide button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  html[data-theme="light"]:root:root:root:root:root #ide section {
+    background: var(--cd);
+    border-inline-color: var(--bd);
+    border-bottom-color: var(--bd);
+  }
+  html[data-theme="light"]:root:root:root:root:root #ide :is(button:not([data-p="asr"]), select) {
+    background: #f6f7fd;
+    color: var(--fg);
+    border-color: var(--bd-ui);
+  }
+  html[data-theme="light"] #ides {
+    background: var(--cd);
+    border-color: var(--bd);
+  }
+  html[data-theme="light"] :is(#ltw, #ltw > *) {
+    background: #f6f7fd !important;
+  }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root #ide .im > details {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1499px) and (orientation: landscape) {
+  html:root:root:root:root:root:root #ide {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ide {
+    border: 0;
+    background: none;
+  }
+  html:root:root:root:root:root:root #ide :is(button, select) {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  html:root:root:root:root:root:root #ide [data-p="asr"] {
+    flex-grow: 2;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1599px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ide {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #xib {
+    display: none !important;
+  }
+}
+
+/* undo / redo on the editor (phones and tablets) */
+#ur {
+  position: absolute;
+  right: 6px;
+  z-index: 3;
+  display: flex;
+  gap: 5px;
+}
+#ur button {
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #333f66;
+  border-radius: 8px;
+  background: #202a4acc;
+  color: #e6e9f5;
+  font:
+    700 17px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+#ur button:disabled {
+  opacity: 0.35;
+}
+html[data-theme="light"] #ur button {
+  color: var(--fg);
+}
+/* desktop: one command strip on top; registers and memory at the bottom (Hide still moves them into the free column) */
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] #ur {
+    display: none;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #ide {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  html:root:root:root:root:root:root #ide section {
+    flex: auto;
+    min-width: 0;
+    padding: 6px;
+  }
+  html:root:root:root:root:root:root #ide h4 {
+    display: none;
+  }
+  html:root:root:root:root:root:root #ide section > div {
+    flex-wrap: nowrap;
+  }
+  html:root:root:root:root:root:root #ide select {
+    width: 105px;
+    flex: 0 1 105px;
+  }
+  html:root:root:root:root:root:root[data-view="asm"]:not([data-aside]) main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html:root:root:root:root:root:root[data-view="asm"]:not([data-aside]) main > .card.asm {
+    width: auto;
+    order: 1;
+  }
+  html:root:root:root:root:root:root[data-view="asm"]:not([data-aside]) main > aside {
+    order: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 14px;
+    align-items: start;
+    position: static;
+    width: auto;
+    height: auto;
+    max-height: none;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1699px) and (orientation: landscape) {
+  html:root:root:root:root:root:root
+    #ide
+    :is(
+      [data-p="asx"],
+      [data-p="aun"],
+      [data-p="are"],
+      [data-p="xib"],
+      [data-p="ass"],
+      [data-p="asc"],
+      [data-p="ash"],
+      [data-p="asq"]
+    )
+    span {
+    display: none;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1199px) and (orientation: landscape) {
+  html:root:root:root:root:root:root #ide button:not([data-p="asr"]) span {
+    display: none;
+  }
+}
+#ur {
+  top: auto;
+  bottom: 6px;
+}
+/* Run is the first group (purple), Write is second (green) */
+html:root:root:root:root:root:root #ide [data-p="asr"] {
+  background: #a78bfa;
+  border-color: #a78bfa;
+  color: #160b33;
+}
+html:root:root:root:root:root:root #ide [data-p="asr"] svg {
+  stroke: #160b33;
+}
+
+/* dock of round keycaps (phones and portrait tablets) */
+#dock,
+#dim,
+#sheet {
+  display: none;
+}
+@media not all and (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm :is(.pn9, .ab, .aoc) {
+    display: none !important;
+  }
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #dock {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 4px;
+    grid-column: 1/-1;
+    padding: 12px 6px 8px;
+    background: #172036;
+    border: 1px solid #2b3a5c;
+    border-radius: 34px;
+  }
+  html:root:root:root #dock button {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #e6e9f5;
+    font:
+      600 11px system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  #dock i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(#2e3a66, #212a49);
+    border: 1px solid #47548a;
+    box-shadow: 0 5px 0 #0a1022;
+    transition:
+      transform 0.08s,
+      box-shadow 0.08s;
+  }
+  #dock button:active:not(:disabled) i {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #0a1022;
+  }
+  #dock svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #dock [data-d="asr"] {
+    flex: 1.5;
+  }
+  #dock [data-d="asr"] i {
+    width: 60px;
+    height: 60px;
+    margin-top: -5px;
+    background: linear-gradient(#b7a0ff, #8f6ff0);
+    border-color: #c9b8ff;
+    color: #160b33;
+    box-shadow: 0 5px 0 #4c2fa8;
+  }
+  #dock [data-d="ast"] i {
+    color: #f87171;
+  }
+  #dock :is([data-d="asq"], [data-d="asg"], [data-d="asp"]) i {
+    color: #fbbf24;
+  }
+  #dock button:disabled {
+    opacity: 0.4;
+  }
+  #dim:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #000a;
+  }
+  #sheet:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    max-width: 600px;
+    z-index: 100001;
+    padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    background: #172036;
+    border: 1px solid #3d4670;
+    border-radius: 22px 22px 0 0;
+  }
+  html:root:root:root #sheet :is(button, select) {
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid #47548a;
+    background: linear-gradient(#2e3a66, #212a49);
+    box-shadow: 0 4px 0 #0a1022;
+    color: #e6e9f5;
+    font:
+      600 14px system-ui,
+      sans-serif;
+    text-align: center;
+    cursor: pointer;
+  }
+  html:root:root:root #sheet [data-s="xib"] {
+    grid-column: 1/-1;
+  }
+  html:root:root:root #sheet [data-s="asx"] {
+    grid-column: 1/-1;
+    margin-top: 8px;
+    color: #f87171;
+    border-color: #f87171;
+  }
+  html[data-theme="light"]:root:root:root[data-view="asm"] .card.asm #dock,
+  html[data-theme="light"] #sheet {
+    background: var(--cd);
+    border-color: var(--bd);
+  }
+  html[data-theme="light"]:root:root:root #dock button {
+    color: var(--fg);
+  }
+  html[data-theme="light"]:root:root:root #dock :not([data-d="asr"]) > i,
+  html[data-theme="light"]:root:root:root #sheet :is(button, select) {
+    background: #f6f7fd;
+    border-color: var(--bd-ui);
+    box-shadow: 0 4px 0 #b9c3da;
+    color: var(--fg);
+  }
+  html[data-theme="light"]:root:root:root #sheet [data-s="asx"] {
+    color: #b84a4a;
+    border-color: #b84a4a;
+  }
+}
+
+/* examples menu + soft opening animations */
+#exl9[hidden] {
+  display: none;
+}
+#exl9 {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  max-width: 600px;
+  max-height: 60vh;
+  overflow: auto;
+  z-index: 100002;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: #172036;
+  border: 1px solid #3d4670;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 40px #000a;
+}
+#exl9.wide {
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px #000a;
+}
+html:root:root:root #exl9 button {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  box-shadow: none;
+  color: #e6e9f5;
+  font:
+    600 13px system-ui,
+    sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+html:root:root:root #exl9 button:hover {
+  background: #2b2d63;
+}
+html[data-theme="light"] #exl9 {
+  background: var(--cd);
+  border-color: var(--bd);
+}
+html[data-theme="light"]:root:root:root #exl9 button {
+  color: var(--fg);
+}
+html[data-theme="light"]:root:root:root #exl9 button:hover {
+  background: var(--cd2);
+}
+@keyframes tkeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tkeDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tkeFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#sheet:not([hidden]),
+#exl9:not([hidden]) {
+  animation: tkeUp 0.24s ease-out;
+}
+#exl9.wide:not([hidden]) {
+  animation: tkeDrop 0.18s ease-out;
+  transform-origin: top;
+}
+#dim:not([hidden]) {
+  animation: tkeFade 0.2s ease-out;
+}
+html:root:root:root main > aside details[open] > :not(summary),
+html:root:root:root .card.asm > .dc > aside details[open] > :not(summary) {
+  animation: tkeDrop 0.24s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  #sheet,
+  #exl9,
+  #dim,
+  aside details > * {
+    animation: none !important;
+  }
+}
+
+/* v10: run buttons above the editor (phones / portrait) + soft open animations */
+@media not all and (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root[data-view="asm"] .card.asm #dock {
+    order: -1;
+    margin: 0 0 14px;
+  }
+}
+@keyframes tkeOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html:root:root:root:root main > aside details[open] > :not(summary),
+html:root:root:root:root .card.asm > .dc > aside details[open] > :not(summary),
+.card.asm .mx[open] > .mxb,
+.lgx-ls.open > .lgx-bd,
+#tmp:not([hidden]),
+#asmm:not([hidden]),
+#tbl:not([hidden]) {
+  animation: tkeOpen 0.28s ease-out;
+}
+#xil:not([hidden]) {
+  animation: tkeFade 0.2s ease-out;
+}
+#xil:not([hidden]) .xic,
+#nw:not([hidden]) .nwc {
+  animation: tkeUp 0.28s ease-out;
+}
+#exl9:not([hidden]) button,
+#sheet:not([hidden]) button,
+#xil .xid:not([hidden]) {
+  animation: tkeOpen 0.26s ease-out backwards;
+}
+#exl9 button:nth-child(2),
+#sheet button:nth-child(2) {
+  animation-delay: 0.03s;
+}
+#exl9 button:nth-child(3),
+#sheet button:nth-child(3) {
+  animation-delay: 0.06s;
+}
+#exl9 button:nth-child(4),
+#sheet button:nth-child(4) {
+  animation-delay: 0.09s;
+}
+#exl9 button:nth-child(n + 5),
+#sheet button:nth-child(n + 5) {
+  animation-delay: 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root:root main > aside details[open] > :not(summary),
+  html:root:root:root:root .card.asm > .dc > aside details[open] > :not(summary),
+  .card.asm .mx[open] > .mxb,
+  .lgx-ls.open > .lgx-bd,
+  #tmp,
+  #asmm,
+  #tbl,
+  #xil,
+  #xil .xic,
+  #xil .xid,
+  #nw .nwc,
+  #exl9 button,
+  #sheet button {
+    animation: none !important;
+  }
+}
+
+/* v11: examples sheet starts from its content (not below the screen); calmer registers/memory opening */
+#exl9:not(.wide) {
+  top: auto;
+  width: auto;
+  max-height: 70vh;
+}
+@keyframes tkeSoft {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html:root:root:root:root:root main > aside details[open] > :not(summary),
+html:root:root:root:root:root .card.asm > .dc > aside details[open] > :not(summary) {
+  animation: tkeSoft 0.5s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root:root:root main > aside details[open] > :not(summary),
+  html:root:root:root:root:root .card.asm > .dc > aside details[open] > :not(summary) {
+    animation: none !important;
+  }
+}
+
+/* v13: PC toolbar, one row, icon above name */
+@media (min-width: 1000px) and (orientation: landscape) {
+  html:root:root:root:root:root:root:root[data-view="asm"] .card.asm #ide {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 6px;
+    background: var(--cd2);
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+  }
+  html:root:root:root:root:root:root:root #ide section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+  }
+  html:root:root:root:root:root:root:root #ide section + section {
+    border-inline-start: 1px solid var(--bd-ui);
+  }
+  html:root:root:root:root:root:root:root #ide h4 {
+    display: block;
+    order: 2;
+    margin: 5px 0 0;
+    text-align: center;
+    font:
+      700 11px system-ui,
+      sans-serif;
+    color: #9d8df2;
+  }
+  html:root:root:root:root:root:root:root #ide h4 b {
+    display: none;
+  }
+  html:root:root:root:root:root:root:root #ide .s2 h4 {
+    color: #22a85a;
+  }
+  html:root:root:root:root:root:root:root #ide .s3 h4 {
+    color: #d69312;
+  }
+  html:root:root:root:root:root:root:root #ide .s4 h4 {
+    color: #1c94c9;
+  }
+  html:root:root:root:root:root:root:root #ide section > div {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > :is(button, select) {
+    flex: 0 1 auto;
+    width: auto;
+    padding: 4px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+    color: var(--fg);
+    font:
+      700 11px/1.15 system-ui,
+      sans-serif;
+    white-space: normal;
+    text-align: center;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > button span {
+    display: block;
+    max-width: 74px;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > button svg {
+    width: 21px;
+    height: 21px;
+    flex: none;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > button:hover:not(:disabled) {
+    background: var(--cd);
+  }
+  html:root:root:root:root:root:root:root #ide section > div > button:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  html:root:root:root:root:root:root:root #ide section > div > button:disabled {
+    opacity: 0.4;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > button[data-exm]::before {
+    content: "";
+    width: 21px;
+    height: 21px;
+    flex: none;
+    -webkit-mask: var(--exi) center/contain no-repeat;
+    mask: var(--exi) center/contain no-repeat;
+    --exi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E");
+  }
+  html:root:root:root:root:root:root:root #ide section > div > [data-p="asr"] {
+    background: #8f6ff0;
+    color: #fff;
+    min-width: 66px;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > [data-p="asr"]:hover:not(:disabled) {
+    background: #7d5be6;
+  }
+  html:root:root:root:root:root:root:root #ide [data-p="ast"] svg {
+    color: #ef4444;
+  }
+  html:root:root:root:root:root:root:root #ide :is([data-p="asq"], [data-p="asp"], [data-p="asg"]) svg {
+    color: #e8a317;
+  }
+}
+
+/* toolbar A2 + A3: light shading, coloured line, shortcuts, trace progress */
+html:root:root:root:root:root:root:root #ide section {
+  --k: #9d8df2;
+}
+html:root:root:root:root:root:root:root #ide .s2 {
+  --k: #22c55e;
+}
+html:root:root:root:root:root:root:root #ide .s3 {
+  --k: #f59e0b;
+}
+html:root:root:root:root:root:root:root #ide .s4 {
+  --k: #0ea5e9;
+}
+html:root:root:root:root:root:root:root #ide section {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--k) 10%, transparent), transparent 65%);
+  border-radius: 0 0 8px 8px;
+}
+html:root:root:root:root:root:root:root #ide h4 {
+  padding: 9px 0 3px;
+  background: linear-gradient(var(--k), var(--k)) top/100% 3px no-repeat;
+}
+html:root:root:root:root:root:root:root #ide .s3.on h4 {
+  background:
+    linear-gradient(var(--k), var(--k)) left top/var(--p) 3px no-repeat,
+    linear-gradient(
+        color-mix(in srgb, var(--k) 25%, transparent),
+        color-mix(in srgb, var(--k) 25%, transparent)
+      )
+      top/100% 3px no-repeat;
+}
+html[dir="rtl"]:root:root:root:root:root:root #ide .s3.on h4 {
+  background-position:
+    right top,
+    top;
+}
+html:root:root:root:root:root:root:root #ide h4[data-at]::after {
+  content: attr(data-at);
+}
+html:root:root:root:root:root:root:root #ide section > div > button.lit {
+  background: color-mix(in srgb, #f59e0b 18%, transparent) !important;
+  box-shadow: inset 0 0 0 1px #f59e0b !important;
+}
+html:root:root:root:root:root:root:root #ide section > div > :is(button, select) {
+  height: 68px;
+}
+@media (hover: hover) {
+  html:root:root:root:root:root:root:root #ide [data-p]::after {
+    font:
+      400 9.5px system-ui,
+      sans-serif;
+    opacity: 0.65;
+    line-height: 11px;
+    min-height: 11px;
+    content: "";
+    margin-top: -3px;
+    direction: ltr;
+  }
+  html:root:root:root:root:root:root:root #ide [data-p="asr"]::after {
+    content: "Ctrl+Enter";
+  }
+  html:root:root:root:root:root:root:root #ide [data-p="aun"]::after {
+    content: "Ctrl+Z";
+  }
+  html:root:root:root:root:root:root:root #ide [data-p="are"]::after {
+    content: "Ctrl+Y";
+  }
+  html:root:root:root:root:root:root:root #ide [data-p="asq"]::after {
+    content: "Shift+F10";
+  }
+  html:root:root:root:root:root:root:root #ide [data-p="asp"]::after {
+    content: "F10";
+  }
+}
+html:root:root:root:root:root:root:root #ide section > div > button[data-exm]::before {
+  background: #4ade80 !important;
+}
+/* equal minimum click area, buttons stay grouped */
+html:root:root:root:root:root:root:root #ide section > div {
+  gap: 4px;
+}
+html:root:root:root:root:root:root:root #ide section > div > :is(button, select) {
+  min-width: 68px;
+}
+@media (max-width: 1279px) {
+  html:root:root:root:root:root:root:root #ide section > div {
+    gap: 2px;
+  }
+  html:root:root:root:root:root:root:root #ide section > div > :is(button, select) {
+    min-width: 0;
+  }
+}
+
+/* Clear: trash icon + armed state */
+html:root:root:root:root:root:root:root:root .card.asm #asx {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4%207h16M9%207V4h6v3M6%207l1%2013h10l1-13M10%2011v5M14%2011v5'/%3E%3C/svg%3E");
+}
+html:root:root:root:root:root:root:root:root #ide section > div > button.arm,
+html:root:root:root:root:root:root:root:root .card.asm #asx.arm {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #fff !important;
+}
+html:root:root:root:root:root:root:root:root #ide button.arm svg {
+  stroke: #fff;
+  color: #fff;
+}
+html:root:root:root:root:root:root:root:root #ide section > div > button.arm::after {
+  content: attr(data-confirm);
+  opacity: 1;
+  font:
+    700 9.5px system-ui,
+    sans-serif;
+}
+html:root:root:root:root:root:root:root:root .card.asm #asx.arm::after {
+  content: " — " attr(data-confirm);
+}
+
+/* phone sheet: Clear sits beside Share, solid red once armed */
+html:root:root:root:root:root:root:root:root body #sheet > button[data-s="asx"] {
+  grid-column: auto !important;
+  margin: 0 !important;
+  width: auto !important;
+}
+html:root:root:root:root:root:root:root:root body #sheet > button[data-s="asx"].arm {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 0 #7f1d1d !important;
+}
+
+/* light theme: stronger icon and label colours on the toolbar */
+html[data-theme="light"]:root:root:root:root:root:root:root
+  #ide
+  .s1
+  button:not(.arm):not([data-p="asr"])
+  svg {
+  stroke: #6a4fc0;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s2 button:not(.arm) svg {
+  stroke: #2a6b42;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s2 button[data-exm]::before {
+  background: #2a6b42 !important;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s3 button svg {
+  stroke: #b24e16;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s4 button svg {
+  stroke: #3566a8;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s1 h4 {
+  color: #6a4fc0;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s2 h4 {
+  color: #2a6b42;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s3 h4 {
+  color: #b24e16;
+}
+html[data-theme="light"]:root:root:root:root:root:root:root #ide .s4 h4 {
+  color: #3566a8;
+}

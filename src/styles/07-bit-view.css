@@ -1,0 +1,363 @@
+/* Bit animation (#bfv) */
+/*! bitflow-view.css - lamp-style bit view. Animates transform + opacity only. Uses the app's theme variables. */
+#regs > div:nth-child(-n + 14) {
+  cursor: pointer;
+}
+#bfv {
+  --bd1: #3d2c21;
+  --bd2: #160e0a;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--bd);
+  font: 600 10px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg2, #9ca3af);
+}
+[data-theme="light"] #bfv {
+  --bd1: #f1f4f9;
+  --bd2: #dde3f0;
+}
+#bfv[hidden] {
+  display: none;
+}
+#bfv .bfh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+#bfv .bft {
+  color: var(--accent-text, #fb923c);
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#bfv button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--fg, #e4ecfa);
+  background: none;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+#bfv button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#bfv .bfrow {
+  direction: ltr;
+  position: relative;
+  margin: 8px 0 2px;
+}
+#bfv .bfso,
+#bfv .bfb,
+#bfv .bfc {
+  position: absolute;
+  left: 0;
+  border-radius: 22%;
+}
+#bfv .bfso {
+  border: 1px dashed var(--bd);
+}
+#bfv .bfb,
+#bfv .bfc {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  font: 800 calc(var(--d) * 0.5) var(--mono);
+  color: #7c6a5a;
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.2s ease-in-out;
+}
+#bfv .bfb::before,
+#bfv .bfc::before,
+#bfv .bfb::after,
+#bfv .bfc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22%;
+  z-index: -1;
+}
+#bfv .bfb::before,
+#bfv .bfc::before {
+  background: linear-gradient(160deg, var(--bd1) 0, var(--bd2) 100%);
+  box-shadow:
+    inset 0 1px 2px #000a,
+    0 0 0 1.5px var(--bd);
+}
+#bfv .bfb::after {
+  background: linear-gradient(145deg, #ffd9a0 0, #ff9a3c 40%, #ff7a1a 70%, #c2410c 100%);
+  box-shadow: 0 0 8px #ff7a1acc;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#bfv .bfc::after {
+  background: linear-gradient(145deg, #ffc0cc 0, #ff6b86 35%, #ff2d55 70%, #9f1239 100%);
+  box-shadow: 0 0 12px #ff2d55cc;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#bfv .on::after {
+  opacity: 1;
+}
+#bfv .on {
+  color: #2a1305;
+}
+#bfv .bfl {
+  position: absolute;
+  left: 0;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+#bfv.nt *,
+#bfv.rm * {
+  transition: none !important;
+}
+#bfv .bfn {
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+#bfv .bff {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#bfv .bff i {
+  width: 9px;
+  height: 9px;
+  border-radius: 22%;
+  background: var(--bd1);
+  box-shadow: 0 0 0 1.5px var(--bd);
+}
+#bfv .bff.on i {
+  background: #ff7a1a;
+  box-shadow: 0 0 6px #ff7a1a;
+}
+#bfv .bfrd {
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 6px;
+  color: var(--fg, #e4ecfa);
+}
+#bfv .bfrd span {
+  white-space: nowrap;
+}
+#bfv .bfe {
+  margin-top: 6px;
+  min-height: 2.6em;
+  text-transform: none;
+  letter-spacing: 0;
+  font:
+    500 12px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  color: var(--fg, #e4ecfa);
+  text-align: start;
+}
+#bfv .bfk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+#bfv .bfk .bfct {
+  margin-inline-end: auto;
+}
+#bfv .bfa {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+} /*! ---- 2B full profile ---- */
+#bfv.fullp .bfb,
+#bfv.fullp .bfc,
+#bfv.fullp .bfb::after,
+#bfv.fullp .bfc::after {
+  transition: none;
+}
+#bfv .bfgh,
+#bfv .bfgl,
+#bfv .bfrp {
+  position: absolute;
+  left: 0;
+  border-radius: 22%;
+  pointer-events: none;
+  opacity: 0;
+}
+#bfv .bfgh {
+  background: linear-gradient(145deg, #ffb15a, #ff7a1a 70%);
+}
+#bfv .bfgl {
+  box-shadow:
+    0 0 0 2px #ffd9a0,
+    0 0 10px 2px #ff7a1a;
+}
+#bfv .bfrp {
+  border: 2px solid #ff2d55;
+} /*! ---- 2C lite profile: flat colours, no shadows, no extra nodes ---- */
+#bfv.litep .bfb::before,
+#bfv.litep .bfc::before {
+  box-shadow: none;
+  background: var(--bd1);
+  border: 1.5px solid var(--bd);
+}
+#bfv.litep .bfb::after {
+  background: #ff7a1a;
+  box-shadow: none;
+}
+#bfv.litep .bfc::after {
+  background: #ff2d55;
+  box-shadow: none;
+}
+#bfv.litep .bff.on i {
+  box-shadow: none;
+}
+#bfv .bfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+#bfv .bfsl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bfv select {
+  font: inherit;
+  color: var(--fg, #e4ecfa);
+  background: transparent;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  padding: 2px 6px;
+} /*! Assembly view: Registers card (regs, flags, bit view) sits above Load a program */
+html[data-view="asm"] aside > .card:nth-child(1) {
+  order: -2;
+} /*! ---- discoverability cues: calm, short-lived pulses (opacity/transform only) ---- */
+#regs > div {
+  position: relative;
+}
+#regs > div.bfnew::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -3px;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--cd, #16223a);
+  background: linear-gradient(145deg, #ffd9a0, #ff7a1a);
+  pointer-events: none;
+}
+#regs > div.bfnow::after {
+  animation: bfn 1.6s ease-in-out 3;
+}
+@keyframes bfn {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+#bfhint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 8px;
+  border: 1px dashed var(--bd);
+  border-radius: 10px;
+  font:
+    500 12px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  color: var(--fg2, #9ca3af);
+  animation: bfin 0.6s ease-out;
+}
+#bfhint[hidden],
+#bfv:not([hidden]) + #bfhint,
+html[data-mode="training"] #bfhint {
+  display: none;
+}
+#bfhint .bfht {
+  flex: 1;
+  min-width: 0;
+}
+#bfhint .bfhx {
+  flex: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  cursor: pointer;
+}
+#bfhint .bfg {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  gap: 2px;
+  direction: ltr;
+}
+#bfhint .bfg i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--bd1, #3d2c21);
+  box-shadow: 0 0 0 1px var(--bd);
+}
+#bfhint .bfg i:nth-child(1),
+#bfhint .bfg i:nth-child(4) {
+  background: linear-gradient(145deg, #ffd9a0, #ff7a1a);
+  box-shadow: none;
+}
+#bfhint .bfg i:nth-child(4) {
+  animation: bfn 1.6s ease-in-out 3;
+}
+@keyframes bfin {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html.lite #regs > div.bfnow::after,
+html.lite #bfhint,
+html.lite #bfhint .bfg i {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #regs > div.bfnow::after,
+  #bfhint,
+  #bfhint .bfg i {
+    animation: none;
+  }
+}
