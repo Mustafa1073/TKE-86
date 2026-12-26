@@ -329,8 +329,6 @@
   padding: 0 12px;
   overflow: hidden;
   direction: ltr;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--k) 13%, var(--bg));
 }
 #nw .na :is(i, s, u, em) {
   font-style: normal;
@@ -421,6 +419,8 @@
 #nw .nday {
   gap: 0;
   padding: 0;
+  border: 1px solid var(--bd-ui);
+  border-radius: 12px;
 }
 #nw .nday > div {
   flex: 1;
@@ -471,7 +471,7 @@
   padding: 0 3px;
   border: 1px solid var(--bd-ui);
   border-radius: 10px;
-  background: var(--cd);
+  background: var(--bg);
   color: var(--fg);
   font-size: 12px;
   font-weight: 700;
@@ -507,7 +507,7 @@
   padding: 6px 12px;
   border: 1px solid var(--bd-ui);
   border-radius: 8px;
-  background: var(--cd);
+  background: var(--bg);
 }
 #nw .ntwo svg {
   color: var(--ns);
@@ -515,7 +515,9 @@
 /* lesson screen on a phone */
 #nw .nph {
   align-items: flex-start;
-  padding-top: 12px;
+  padding-top: 6px;
+  -webkit-mask: linear-gradient(#000 62%, transparent);
+  mask: linear-gradient(#000 62%, transparent);
 }
 #nw .nph > div {
   --mk: #3a7ced;
@@ -526,7 +528,7 @@
   padding: 10px 0 20px;
   border: 2px solid var(--bd-ui);
   border-radius: 14px;
-  background: var(--cd);
+  background: var(--bg);
 }
 #nw .nph .ms {
   height: 12px;
@@ -546,7 +548,7 @@
   padding: 6px 12px;
   border: 1px solid var(--bd-ui);
   border-radius: 8px;
-  background: var(--cd);
+  background: var(--bg);
 }
 #nw .nsave svg {
   width: 26px;
@@ -612,7 +614,7 @@
   padding: 8px 2px 6px;
   border-bottom: 3px solid var(--c);
   border-radius: 7px;
-  background: var(--cd);
+  background: var(--bg);
   font-size: 13px;
 }
 #nw .ner svg {
@@ -639,7 +641,7 @@
 #nw :is(.neb, .nland) pre {
   padding: 6px 10px;
   border-radius: 7px;
-  background: var(--cd);
+  background: var(--bg);
 }
 #nw .nbtn b {
   --c: var(--k);
@@ -673,7 +675,7 @@
 #nw .nstk i {
   border: 1.5px solid var(--bd-ui);
   border-radius: 6px;
-  background: var(--cd);
+  background: var(--bg);
   text-align: center;
 }
 #nw .nstk .in i {
@@ -712,14 +714,14 @@
   width: 24px;
   border: 1px solid var(--bd-ui);
   border-radius: 5px;
-  background: var(--cd);
+  background: var(--bg);
   color: var(--fg2);
   font: 700 14px/26px var(--mono);
   text-align: center;
 }
 #nw .nbits .b1 {
   border-color: var(--k);
-  background: color-mix(in srgb, var(--k) 24%, var(--cd));
+  background: color-mix(in srgb, var(--k) 24%, var(--bg));
   color: var(--fg);
 }
 #nw .nlogic > div {
@@ -764,7 +766,7 @@
   padding: 6px 16px;
   border: 1px solid var(--bd-ui);
   border-radius: 8px;
-  background: var(--cd);
+  background: var(--bg);
 }
 #nw .nline i {
   color: var(--fg2);
@@ -790,7 +792,7 @@
   padding: 5px 14px;
   border: 1px solid var(--k);
   border-radius: 9px;
-  background: color-mix(in srgb, var(--k) 18%, var(--cd));
+  background: color-mix(in srgb, var(--k) 18%, var(--bg));
   font-size: 13px;
   font-weight: 700;
 }
@@ -835,7 +837,7 @@
   width: 38px;
   border: 1px solid var(--bd-ui);
   border-radius: 6px;
-  background: var(--cd);
+  background: var(--bg);
   text-align: center;
 }
 #nw .nstr .to i {
@@ -854,7 +856,7 @@
   box-sizing: border-box;
   padding: 3px 12px;
   border-radius: 7px;
-  background: var(--cd);
+  background: var(--bg);
   font-size: 13px;
 }
 #nw[dir="rtl"] .nlist p {
@@ -868,7 +870,7 @@
   padding: 5px 12px;
   border: 1px solid var(--bd-ui);
   border-radius: 8px;
-  background: var(--cd);
+  background: var(--bg);
 }
 #nw .n186 b {
   margin-left: 6px;
