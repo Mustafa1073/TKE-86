@@ -3178,9 +3178,43 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const V = "2.7.5" /* a new value here lights the dot on the "!" button again */,
     K = "m86new";
   const svg = (d) => "<svg viewBox='0 0 24 24' aria-hidden=true><path d='" + d + "'/></svg>",
-    chips = (...x) => "<div class='na nchips'>" + x.map((y) => "<code>" + y + "</code>").join("") + "</div>",
-    level = (n, ...x) => "<div class='na nlevel'><b>" + n + "</b>" + chips(...x) + "</div>",
-    icon = (d) => "<div class='na nicon'>" + svg(d) + "</div>";
+    pic = (c, h) => "<div class='na " + c + "' aria-hidden=true>" + h + "</div>",
+    chips = (...x) => "<p class=nchips>" + x.map((y) => "<code>" + y + "</code>").join("") + "</p>",
+    /* a level: its number, its place among the 8 levels, its instructions and one example */
+    level = (n, ex, ...x) =>
+      pic(
+        "nlevel",
+        "<div class=nln><b>" +
+          n +
+          "</b><i>" +
+          "<s></s>".repeat(n) +
+          "<u></u>".repeat(8 - n) +
+          "</i></div><div>" +
+          chips(...x) +
+          (ex ? "<p class=nex>" + ex + "</p>" : "") +
+          "</div>",
+      ),
+    /* lines of code in the colours of the editor */
+    code = (...l) =>
+      "<pre>" +
+      l
+        .map((x) =>
+          x.replace(
+            /\b([A-Z]+:)|\b(ORG|MOV|ADD|LOOP|DEC|JNZ|PUSH|INT)\b|\b(AX|BX|CX|AL)\b|\b(\d[0-9A-F]*h?)\b/g,
+            (w, a, o, r) => "<b class=" + (a ? "cl" : o ? "co" : r ? "cr" : "cn") + ">" + w + "</b>",
+          ),
+        )
+        .join("\n") +
+      "</pre>",
+    bits = (v, c) =>
+      "<p class='nbits " +
+      (c || "") +
+      "'>" +
+      [...v].map((x) => "<i class=b" + x + ">" + x + "</i>").join("") +
+      "</p>",
+    bar = (t, w, v, c) =>
+      "<p class='" + (c || "") + "'><span>" + t + "</span><i style='--w:" + w + "%'></i><b>" + v + "</b></p>",
+    kit = "<i class=ms></i><i class=mk></i>";
   /* a version number on the kit's 7-segment display */
   const SEG = [
       "M3 1h10l-2 2H5z",
@@ -3239,8 +3273,14 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       )
       .join("") +
     "</div>";
-  const mini = "<i class=ms></i><i class=mk></i>";
-  /* cards: [section, picture, [title en, ar], [text en, ar]]; more: section -> lines */
+  /* buttons of the wide cards: open a section, or change the theme in place */
+  const ACT = {
+    theme: ["Switch day / night", "بدّل بين النهاري والليلي"],
+    kit: ["Open the Trainer Kit", "افتح جهاز التدريب"],
+    edu: ["Open Educational Mode", "افتح الوضع التعليمي"],
+    asm: ["Open the Assembly Editor", "افتح محرر Assembly"],
+  };
+  /* cards: [section, picture, [title en, ar], [text en, ar], button]; more: section -> lines */
   const REL = [
     {
       v: "2.7.5",
@@ -3248,12 +3288,13 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "s",
-          "<div class='na nday'><div class=dk>" + mini + "</div><div class=lt>" + mini + "</div></div>",
+          pic("nday", "<div class=dk>" + kit + "</div><div class=lt>" + kit + "</div>"),
           ["A new day mode", "وضع نهاري جديد"],
           [
             "Calm grey instead of bright white, with clearer text. On your first visit the site follows your device: day or night.",
             "رمادي هادئ بدل الأبيض الساطع، ونصوص أوضح. وفي أول زيارة يتبع الموقع وضع جهازك: نهاري أو ليلي.",
           ],
+          "theme",
         ],
         [
           "k",
@@ -3266,11 +3307,12 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
-          "<div class='na ntwo'><p><code>ADD AX,AX</code>" +
-            svg("M5 13l4 4L19 7") +
-            "</p><p><code>SHL AX,1</code>" +
-            svg("M5 13l4 4L19 7") +
-            "</p></div>",
+          pic(
+            "ntwo",
+            ["ADD AX,AX", "SHL AX,1"]
+              .map((x) => "<p><code>" + x + "</code>" + svg("M5 13l4 4L19 7") + "</p>")
+              .join(""),
+          ),
           ["Your own solution counts", "حلّك أنت مقبول"],
           [
             "Program exercises accept any program that does the required work, even if it is written in another way.",
@@ -3279,7 +3321,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
-          "<div class='na nph'><div><i class=ms></i><i class=mt></i><i class=mk></i></div></div>",
+          pic("nph", "<div><i class=ms></i><i class=mt></i><i class=mk></i></div>"),
           ["A steady lesson screen", "شاشة شرح ثابتة"],
           [
             "On phones the lesson screen keeps one height, so the keys no longer move while you read.",
@@ -3288,9 +3330,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "k",
-          "<div class='na nsave'><code>02000: B8 34 12 CC</code>" +
-            svg("M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5") +
-            "</div>",
+          pic("nsave", "<code>02000: B8 34 12 CC</code>" + svg("M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5")),
           ["Your work stays", "عملك لا يضيع"],
           [
             "The kit keeps your program, registers and ports after a page refresh. A site update waits for your tap and saves your work first.",
@@ -3300,11 +3340,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         [
           "s",
           (a) =>
-            "<div class='na nfast'><p><span>" +
-            (a ? "قبل" : "Before") +
-            "</span><i style='--w:100%'></i><b>1.7s</b></p><p class=now><span>" +
-            (a ? "الآن" : "Now") +
-            "</span><i style='--w:53%'></i><b>0.9s</b></p></div>",
+            pic("nbars", bar(a ? "قبل" : "Before", 100, "1.7s") + bar(a ? "الآن" : "Now", 53, "0.9s", "now")),
           ["A faster site", "موقع أسرع"],
           [
             "Opening a section takes about half the time, and typing in the editor and stepping through a program are lighter.",
@@ -3384,61 +3420,129 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         [
           "a",
           (a) =>
-            "<div class='na ngrp'>" +
-            (a ? ["شغّل", "اكتب", "تتبّع", "احفظ"] : ["Run", "Write", "Trace", "Keep"])
-              .map((x) => "<b>" + x + "</b>")
-              .join("") +
-            "</div>",
+            pic(
+              "ned",
+              "<div class=ner>" +
+                [
+                  ["Run", "شغّل", "M13 2 4 14h7l-1 8 9-12h-7z"],
+                  ["Write", "اكتب", "M4 6h16M4 12h16M4 18h10"],
+                  ["Trace", "تتبّع", "M5 5l10 7-10 7zM19 5v14"],
+                  ["Keep", "احفظ", "M12 4v12M7 11l5 5 5-5M5 20h14"],
+                ]
+                  .map((x) => "<b>" + svg(x[2]) + x[a ? 1 : 0] + "</b>")
+                  .join("") +
+                "</div><div class=neb>" +
+                code("       MOV  AX, 0", "       MOV  CX, 10", "AGAIN: ADD  AX, CX", "       LOOP AGAIN") +
+                "<pre class=nhx>B8 00 00\nB9 0A 00\n03 C1\nE2 FC</pre></div>",
+            ),
           ["A new interface", "واجهة بتصميم جديد"],
           [
-            "Assembly Editor redesigned for tablets and computers, with improvements for phones too.",
-            "أُعيد تصميم المحرر للأجهزة اللوحية والحواسيب، مع تحسينات للجوال أيضاً.",
+            "The editor is redesigned for tablets and computers: the buttons are in four clear groups, with the code and its hex side by side. Phones have improvements too.",
+            "أُعيد تصميم المحرر للأجهزة اللوحية والحواسيب: الأزرار في أربع مجموعات واضحة، والكود بجانب الـHex. وللجوال تحسينات أيضاً.",
           ],
+          "asm",
         ],
         [
           "a",
-          "<div class='na nstk'><i>1234h</i><i>00FFh</i><i>B800h</i></div>",
+          pic(
+            "nstk",
+            "<code>PUSH BX</code><div><p class=in><s>3FFA</s><i>5678</i><b>SP</b></p><p><s>3FFC</s><i>1234</i></p></div>",
+          ),
           ["Stack view", "عرض الـStack"],
           ["See how data is pushed and where it is stored.", "شاهد كيف تُدفع البيانات وأين تُخزَّن."],
         ],
         [
           "e",
-          level(8, "JMP", "JZ", "JNZ", "JC", "JNC"),
+          level(
+            8,
+            "JNZ AGAIN " + svg("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"),
+            "JMP",
+            "JZ",
+            "JNZ",
+            "JC",
+            "JNC",
+          ),
           ["Level 8", "المستوى 8"],
           ["Jump instructions and loops.", "أوامر القفز والحلقات."],
         ],
         [
           "a",
-          icon("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"),
-          ["Back and Undo", "زرّا «رجوع» و«تراجع»"],
-          ["Two new buttons in the editor.", "زرّان جديدان في المحرر."],
+          (a) =>
+            pic(
+              "nbtn",
+              "<b>" +
+                svg("M19 5 9 12l10 7zM5 5v14") +
+                (a ? "للخلف" : "Back") +
+                "</b><b>" +
+                svg("M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6") +
+                (a ? "رجوع" : "Undo") +
+                "</b>",
+            ),
+          ["Back and Undo", "زرّا «للخلف» و«رجوع»"],
+          [
+            "Back undoes the last executed step, and Undo cancels your last change to the code.",
+            "«للخلف» يتراجع عن آخر خطوة نُفّذت، و«رجوع» يلغي آخر تعديل كتبته في الكود.",
+          ],
+        ],
+        [
+          "s",
+          (a) => pic("ntone", "<i></i><i></i><i></i><i></i><b>" + (a ? "أبجد" : "Aa") + "</b>"),
+          ["Light mode redesigned", "تصميم جديد للوضع النهاري"],
+          [
+            "Softer colors and clearer text. Version 2.7.5 made it calmer still.",
+            "ألوان ألطف ونصوص أوضح، ثم صار أهدأ في الإصدار 2.7.5.",
+          ],
         ],
       ],
-      more: { s: [["A light mode with softer colors", "وضع نهاري بألوان أهدأ"]] },
     },
     {
       v: "2.6",
-      line: ["Level 7 and a better landscape view", "المستوى 7 ووضع أفقي أفضل"],
+      line: ["Work with single bits", "تعامل مع الـbits مباشرة"],
       cards: [
         [
           "e",
-          level(7, "AND", "OR", "XOR", "NOT", "TEST", "SHL", "ROL"),
-          ["Level 7", "المستوى 7"],
+          pic(
+            "nlogic",
+            "<div><span>AL</span>" +
+              bits("10110110") +
+              "<span>AND</span>" +
+              bits("00001111") +
+              "<span>=</span>" +
+              bits("00000110", "res") +
+              "</div>",
+          ),
+          ["Level 7: logic instructions", "المستوى 7: الأوامر المنطقية"],
           [
-            "Logic instructions, shifts and rotates. TEST checks bits without changing the value.",
-            "الأوامر المنطقية وأوامر الإزاحة والتدوير. والأمر TEST يفحص الـbits دون تغيير القيمة.",
+            "AND, OR, XOR and NOT change the bits you choose, and TEST checks them without changing the value.",
+            "الأوامر AND وOR وXOR وNOT تغيّر الـbits التي تختارها، والأمر TEST يفحصها دون تغيير القيمة.",
+          ],
+          "edu",
+        ],
+        [
+          "e",
+          pic("nshift", "<code>SHL AL,1</code>" + bits("00000110") + bits("00001100", "res")),
+          ["Shifts and rotates", "الإزاحة والتدوير"],
+          [
+            "Also in Level 7: move the bits to the left or right, and see where the last bit goes.",
+            "في المستوى 7 أيضاً: حرّك الـbits يميناً أو يساراً، وشاهد أين يذهب آخر bit.",
           ],
         ],
         [
           "a",
-          icon("M3 6h18v12H3zM12 6v12"),
+          pic(
+            "nland",
+            "<div>" +
+              code("MOV AX, 5", "MOV BX, 3", "ADD AX, BX") +
+              "<pre class=nhx>B8 05 00\nBB 03 00\n03 C3</pre></div>",
+          ),
           ["Landscape mode", "الوضع الأفقي"],
           [
-            "Use a computer, or turn your tablet sideways, to work with the improved layout.",
-            "استخدم الحاسوب، أو أدر الجهاز اللوحي أفقياً، لتعمل بالواجهة المحسّنة.",
+            "Turn your tablet sideways, or use a computer, to work with the improved layout.",
+            "أدر الجهاز اللوحي أفقياً، أو استخدم الحاسوب، لتعمل بالواجهة المحسّنة.",
           ],
         ],
       ],
+      more: { s: [["Bug fixes", "إصلاح أخطاء"]] },
     },
     {
       v: "2.5",
@@ -3446,7 +3550,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "s",
-          icon("M13 2 4 14h7l-1 8 9-12h-7z"),
+          (a) =>
+            pic(
+              "nbars",
+              bar("2.4", 100, "") +
+                bar("2.5", 67, "", "now") +
+                "<em>" +
+                svg("M5 13l4 4L19 7") +
+                (a ? "يعمل دون إنترنت" : "Works offline") +
+                "</em>",
+            ),
           ["Faster opening", "فتح أسرع"],
           [
             "Each section loads only when you open it: about a third faster. After the first visit the site also works offline.",
@@ -3455,7 +3568,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
-          level(6, "PUSH", "POP", "XCHG", "LEA"),
+          level(6, "AX 1234 " + svg("M4 9h15l-4-4M20 15H5l4 4") + " BX 5678", "PUSH", "POP", "XCHG", "LEA"),
           ["Level 6", "المستوى 6"],
           [
             "Using the stack, exchanging values and loading addresses.",
@@ -3464,7 +3577,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
-          chips("MOV destination, source"),
+          pic("nline", "<pre><b class=co>MOV</b> <u></u><i>destination, source</i></pre>"),
           ["Operand hint", "تلميح المعاملات"],
           [
             "A faint hint shows which operand is still missing while you type.",
@@ -3473,9 +3586,36 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
-          icon("M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"),
+          (a) =>
+            pic(
+              "nline",
+              "<pre><b class=er>MVO</b>  <b class=cr>AX</b>, <b class=cn>5</b></pre><em>" +
+                (a ? "هل تقصد \u2066MOV\u2069؟" : "Did you mean MOV?") +
+                "</em>",
+            ),
+          ["Live error check", "فحص حي للأخطاء"],
+          [
+            "Mistakes are marked while you write, and one tap corrects the instruction.",
+            "تظهر الأخطاء أثناء الكتابة، وبنقرة واحدة يُصحَّح الأمر.",
+          ],
+        ],
+        [
+          "a",
+          (a) =>
+            pic(
+              "nshare",
+              "<p>" +
+                svg("M14 4h6v6M20 4l-9 9M18 14v6H4V6h6") +
+                "<span dir=auto>" +
+                (a ? "برنامجي في TKE 8086" : "My TKE 8086 program") +
+                "</span>" +
+                "</p>",
+            ),
           ["Share your code", "شارك برنامجك"],
-          ["Send a link that opens your program in the editor.", "أرسل رابطاً يفتح برنامجك جاهزاً في المحرر."],
+          [
+            "Send a link that opens your program in a friend's editor.",
+            "أرسل رابطاً يفتح برنامجك جاهزاً في محرر صديقك.",
+          ],
         ],
       ],
       more: {
@@ -3492,7 +3632,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
             "بعد الاختبار تظهر الأسئلة التي أخطأت فيها مع الإجابة وشرح مختصر",
           ],
         ],
-        a: [["Live error check with tap-to-fix", "فحص حي للأخطاء مع تصحيح بنقرة"]],
+        a: [
+          [
+            "The instruction list has equal buttons, four in each row",
+            "أزرار قائمة الأوامر متساوية، أربعة في كل صف",
+          ],
+        ],
+        s: [
+          ["Programs run more smoothly", "تشغيل البرامج أكثر سلاسة"],
+          ["Menus open and close with a short movement", "القوائم تُفتح وتُغلق بحركة قصيرة"],
+        ],
       },
     },
     {
@@ -3501,38 +3650,66 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "k",
-          chips("LODS", "STOS", "MOVS"),
-          ["8086 instructions", "أوامر 8086"],
+          pic(
+            "nstr",
+            chips("LODS", "STOS", "MOVS") +
+              "<div><p><span>SI</span><i>41</i><i>42</i><i>43</i></p>" +
+              svg("M12 4v15M6 13l6 6 6-6") +
+              "<p class=to><span>DI</span><i>41</i><i>42</i><i>43</i></p></div>",
+          ),
+          ["String instructions", "أوامر السلاسل"],
           [
-            "String instructions that load, store and copy data in the memory.",
-            "أوامر السلاسل التي تحمّل البيانات وتخزّنها وتنسخها في الذاكرة.",
+            "LODS loads data from the memory, STOS stores it, and MOVS copies it from one place to another.",
+            "الأمر LODS يحمّل البيانات من الذاكرة، وSTOS يخزّنها، وMOVS ينسخها من مكان إلى آخر.",
           ],
+          "kit",
         ],
         [
           "e",
-          level(4, "ADD", "ADC", "SUB", "SBB"),
+          level(4, "05h + 03h = 08h", "ADD", "ADC", "SUB", "SBB"),
           ["Level 4", "المستوى 4"],
           ["Addition, subtraction and the flags register.", "الجمع والطرح ومسجل الـflags."],
         ],
         [
           "e",
-          level(5, "MUL", "IMUL", "DIV", "IDIV", "INC", "DEC"),
+          level(5, "06h × 07h = 2Ah", "MUL", "DIV", "INC", "DEC"),
           ["Level 5", "المستوى 5"],
           ["Multiplication, division, increment and decrement.", "الضرب والقسمة والزيادة والنقصان."],
         ],
         [
           "a",
-          icon("M4 4h16v16H4zM12 4v16"),
+          (a) =>
+            pic(
+              "nlist",
+              [
+                ["MOV", "Copy a value", "ينسخ قيمة"],
+                ["ADD", "Add two values", "يجمع قيمتين"],
+                ["INC", "Add 1", "يزيد 1"],
+              ]
+                .map((x) => "<p><code>" + x[0] + "</code><span>" + x[a ? 2 : 1] + "</span></p>")
+                .join(""),
+            ),
           ["Instruction list", "قائمة الأوامر"],
           ["Read what an instruction does without leaving the editor.", "اقرأ عمل أي أمر دون مغادرة المحرر."],
+        ],
+        [
+          "a",
+          pic("n186", "<code>INS</code><code>OUTS</code><b>80186</b>"),
+          ["Intel 80186 badge", "شارة Intel 80186"],
+          [
+            "Instructions that the 8086 does not have carry a purple badge, with 4 new examples.",
+            "الأوامر غير الموجودة في 8086 تحمل شارة بنفسجية، مع 4 أمثلة جديدة.",
+          ],
         ],
       ],
       more: {
         a: [
+          ["New sounds for the editor buttons", "أصوات جديدة لأزرار المحرر"],
           [
-            "Intel 80186 instructions (INS, OUTS) carry a purple badge, with 4 new examples",
-            "أوامر Intel 80186 (مثل INS وOUTS) تحمل شارة بنفسجية، مع 4 أمثلة جديدة",
+            "Corrected Arabic wording and order in the instruction help",
+            "تصحيح لغة شرح الأوامر بالعربية وترتيبه",
           ],
+          ["The language changes at once", "تتغير اللغة فوراً"],
         ],
       },
     },
@@ -3563,33 +3740,40 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     cl = q(".nx");
   let cur = 0;
   const vn = (v) => "\u2066" + v + "\u2069";
-  const page = (r, n) => {
+  const card = ([s, art, t, p, act], n, w) =>
+    "<article class='nk s-" +
+    s +
+    (w ? " wide" : "") +
+    "'>" +
+    (typeof art == "function" ? art(n == 1) : art) +
+    "<div class=nkt><small>" +
+    SECS[s][n] +
+    "</small><h4>" +
+    t[n] +
+    "</h4><p>" +
+    p[n] +
+    "</p>" +
+    (act ? "<button type=button class=nact data-act=" + act + ">" + ACT[act][n] + "</button>" : "") +
+    "</div></article>";
+  const step = (i, t) =>
+    REL[i]
+      ? "<button type=button data-i=" + i + "><small>" + t + "</small><b>" + vn(REL[i].v) + "</b></button>"
+      : "";
+  const page = (i, n) => {
     const a = n == 1,
-      more = r.more || {};
+      r = REL[i],
+      more = r.more || {},
+      k = r.cards.length;
     return (
       "<div class=nhero><div class=nled>" +
       seg(r.v) +
       "</div><div><p class=nst>" +
-      (r == REL[0] ? (a ? "أحدث إصدار" : "Latest version") : a ? "إصدار سابق" : "Earlier version") +
+      (i ? (a ? "إصدار سابق" : "Earlier version") : a ? "أحدث إصدار" : "Latest version") +
       "</p><h3>" +
       r.line[n] +
       "</h3></div></div><div class=ngrid>" +
-      r.cards
-        .map(
-          ([s, art, t, p]) =>
-            "<article class='nk s-" +
-            s +
-            "'>" +
-            (typeof art == "function" ? art(a) : art) +
-            "<small>" +
-            SECS[s][n] +
-            "</small><h4>" +
-            t[n] +
-            "</h4><p>" +
-            p[n] +
-            "</p></article>",
-        )
-        .join("") +
+      /* the first card is wide, and so is the last one when it would stay alone in its row */
+      r.cards.map((c, j) => card(c, n, !j || (j == k - 1 && k % 2 == 0))).join("") +
       "</div>" +
       (r.more
         ? "<h3 class=nmh>" +
@@ -3609,7 +3793,11 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
             )
             .join("") +
           "</div>"
-        : "")
+        : "") +
+      "<div class=nstep>" +
+      step(i + 1, a ? "الإصدار الأقدم" : "Older version") +
+      step(i - 1, a ? "الإصدار الأحدث" : "Newer version") +
+      "</div>"
     );
   };
   const render = () => {
@@ -3637,7 +3825,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         "</span></button>",
     ).join("");
     ul.setAttribute("aria-label", (a ? "الإصدار " : "Version ") + vn(REL[cur].v));
-    ul.innerHTML = page(REL[cur], n);
+    ul.innerHTML = page(cur, n);
     ul.scrollTop = 0;
   };
   const pick = (i) => {
@@ -3659,8 +3847,15 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     pick(cur + d);
   });
   ul.addEventListener("click", (e) => {
-    const x = e.target.closest("[data-z]");
-    if (x) endZ(x.dataset.z);
+    const x = e.target.closest("button");
+    if (!x) return;
+    if (x.dataset.z !== undefined) endZ(x.dataset.z);
+    else if (x.dataset.i) pick(+x.dataset.i);
+    else if (x.dataset.act == "theme") th.click();
+    else if (x.dataset.act) {
+      m.hidden = true;
+      document.querySelector('#home .chip[data-go="' + x.dataset.act + '"]').click();
+    }
   });
   const open = () => {
     cur = 0;
