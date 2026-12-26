@@ -3861,6 +3861,14 @@ g("tmv").onclick = (e) => {
   scrollTo({ top: 0, behavior: "smooth" });
 });
 g("tklv").addEventListener("click", tmK);
+/* the items of a level appear one after the other */
+g("tmv").addEventListener("click", (e) => {
+  if (e.target.closest(".lv"))
+    setTimeout(
+      () => tkeMv.list(g("tmv").querySelectorAll(".lv"), { opacity: 0, transform: "translateY(8px)" }),
+      1,
+    );
+});
 g("tmv").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b && !b.disabled) tmK();

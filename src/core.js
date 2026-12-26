@@ -996,7 +996,11 @@ function power(q) {
     const d = $("dsp");
     d.classList.add("pof");
     clearTimeout(power.t);
-    power.t = setTimeout(() => d.classList.remove("pof"), 450);
+    power.t = setTimeout(() => {
+      d.classList.remove("pof");
+      /* the digits light up one after the other */
+      mvList(d.querySelectorAll("svg"), { opacity: 0 }, 55);
+    }, 450);
   }
 }
 window.m86run = () => run;
@@ -1812,6 +1816,11 @@ $("pwr").onclick = () => power();
     (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() =>
       document.execCommand("copy"),
     );
+    document.querySelectorAll('#asc, #dock [data-d="copy"]').forEach((b) => {
+      b.classList.add("done");
+      mv(b, [{ transform: "scale(.9)" }, { transform: "scale(1.06)" }, { transform: "none" }]);
+      setTimeout(() => b.classList.remove("done"), 1200);
+    });
   };
   g("ass").onclick = () => {
     const a = document.createElement("a");
@@ -1886,11 +1895,59 @@ const dayQ = matchMedia("(prefers-color-scheme: light)"),
   thAuto = () => th(LS("m86t") || (dayQ.matches ? "light" : "dark"));
 thAuto();
 dayQ.addEventListener && dayQ.addEventListener("change", thAuto);
+/* ---- movement: one helper for every short movement started from a script. Nothing moves on weak devices or with reduced motion ---- */
+const calmQ = matchMedia("(prefers-reduced-motion: reduce)"),
+  calm = () => calmQ.matches || D.classList.contains("lite") || document.hidden,
+  mv = (el, from, o) => {
+    if (!el || !el.animate || calm()) return;
+    const kf = Array.isArray(from) ? from : [from, {}];
+    return el.animate(kf, { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards", ...o });
+  },
+  /* a list appears one item after the other; long lists do not wait longer than short ones */
+  mvList = (els, from, gap) =>
+    [...els]
+      .filter((x) => x.getClientRects().length)
+      .forEach((x, i) => mv(x, from, { delay: Math.min(i, 14) * (gap || 24) })),
+  SHAKE = [0, -5, 5, -3, 3, 0].map((x) => ({ transform: "translateX(" + x + "px)" })),
+  POP = [{ transform: "scale(.4)" }, { transform: "scale(1.18)", offset: 0.6 }, { transform: "none" }];
+window.tkeMv = { one: mv, list: mvList, SHAKE, POP, calm };
+/* a card that the user opens grows to its height; cards that are open from the start do not move */
+document.addEventListener("click", (e) => {
+  const m = e.target.closest && e.target.closest("summary"),
+    c = m && m.parentNode;
+  if (!c || c.open || e.defaultPrevented || calm()) return;
+  c.classList.add("dop");
+  setTimeout(() => c.classList.remove("dop"), 320);
+});
+/* the end of a run is also visible: the display and the status take the colour of the result */
+const endV = (k) => {
+  const c = { ok: "#34d399", err: "#ef4444", pause: "#fb923c" }[k];
+  if (!c) return;
+  [g("dsp"), g("stat"), g("asst")].forEach((e) => {
+    if (!e || !e.offsetParent) return;
+    mv(
+      e,
+      [
+        { boxShadow: "0 0 0 2px " + c + ", 0 0 18px " + c + "88" },
+        { boxShadow: "0 0 0 2px " + c + "00, 0 0 18px " + c + "00" },
+      ],
+      {
+        duration: 900,
+        easing: "ease-out",
+      },
+    );
+    if (k == "err") mv(e, SHAKE, { duration: 320 });
+  });
+};
 var tmW = 0;
 const tb = g("tb"),
   mp = g("tmp"),
   mn = g("tmn"),
   mo = (o) => {
+    if (o && mp.hidden)
+      requestAnimationFrame(() =>
+        mvList(mp.querySelectorAll(".lv, .t"), { opacity: 0, transform: "translateY(8px)" }),
+      );
     mp.hidden = !o;
     mn.setAttribute("aria-expanded", o);
     tmWg();
@@ -1903,10 +1960,31 @@ document.addEventListener("click", (e) => {
   if (e.target.isConnected && !tb.contains(e.target)) mo(false);
 });
 g("tth").onclick = () => {
-  const d = D.dataset.theme != "light";
-  th(d ? "light" : "dark");
-  LS("m86t", D.dataset.theme);
+  const d = D.dataset.theme != "light",
+    set = () => {
+      th(d ? "light" : "dark");
+      LS("m86t", D.dataset.theme);
+    };
   thZ(d);
+  if (calm() || !document.startViewTransition) return set();
+  /* the new theme opens as a circle from the button that was pressed */
+  const b = [document.activeElement, g("hth"), g("tth")].find(
+      (e) => e && e != document.body && e.offsetParent,
+    ),
+    r = b ? b.getBoundingClientRect() : { left: innerWidth / 2, top: 0, width: 0, height: 0 },
+    x = r.left + r.width / 2,
+    y = r.top + r.height / 2,
+    R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)),
+    at = " at " + x + "px " + y + "px)";
+  document
+    .startViewTransition(set)
+    .ready.then(() =>
+      D.animate(
+        { clipPath: ["circle(0px" + at, "circle(" + R + "px" + at] },
+        { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
+      ),
+    )
+    .catch(() => {});
 };
 g("tfz").onclick = () => {
   g("tfw").hidden = !g("tfw").hidden;
@@ -1965,7 +2043,11 @@ const tones = (list) => {
 const beep = (d) => tones([[1500, 1500, 0, d + 0.02, "triangle", 0.05]]);
 /* end of a program: two rising notes = finished, two low falling notes = error, two equal short notes = breakpoint,
    one soft falling note = stopped by the user */
-const endZ = (k) =>
+const endZ = (k) => {
+  endV(k);
+  return endT(k);
+};
+const endT = (k) =>
   tones(
     {
       ok: [
@@ -3402,6 +3484,10 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         s: [
           [
+            "Smoother movement everywhere: windows, cards, the day / night switch and the result of a run",
+            "حركة أنعم في كل مكان: النوافذ والبطاقات والتبديل بين النهاري والليلي ونتيجة التشغيل",
+          ],
+          [
             "The phone's Back button returns to the home page",
             "زر الرجوع في الجوال يعيدك إلى الصفحة الرئيسية",
           ],
@@ -3879,8 +3965,13 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     else if (x.dataset.i) pick(+x.dataset.i);
     else if (x.dataset.act == "theme") th.click();
     else if (x.dataset.act) {
-      m.hidden = true;
-      document.querySelector('#home .chip[data-go="' + x.dataset.act + '"]').click();
+      /* the files of a section load only when it is opened */
+      const k = x.dataset.act,
+        enter = () => {
+          m.hidden = true;
+          document.querySelector('#home .chip[data-go="' + k + '"]').click();
+        };
+      k == "kit" ? enter() : tkeLoad(k).then(enter, () => {});
     }
   });
   const open = () => {

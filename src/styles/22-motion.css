@@ -1,0 +1,148 @@
+/* Movement of the whole site, in one place. Two rules:
+   - only opacity and transform move, so weak phones stay smooth (the height of an opened card is the one exception);
+   - nothing here runs on weak devices (html.lite) or when the device asks for reduced motion.
+   Movements that need a script use tkeMv in src/core.js. */
+
+/* the theme changes as a growing circle (see #tth in core.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* windows also close softly, not only open */
+  html:not(.lite) :is(#nw, #xil, #sheet, #dim) {
+    transition:
+      opacity 0.18s ease,
+      display 0.18s allow-discrete;
+  }
+  html:not(.lite) :is(#nw, #xil, #sheet, #dim)[hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  html:not(.lite) :is(#nw .nwc, #xil .xic) {
+    transition: transform 0.18s ease-in;
+  }
+  html:not(.lite) :is(#nw[hidden] .nwc, #xil[hidden] .xic) {
+    transform: translateY(16px) scale(0.98);
+  }
+
+  /* cards of registers, memory and LEDs open and close with their real height */
+  @supports (interpolate-size: allow-keywords) {
+    html:not(.lite):not([data-aside]) :is(main > aside > details, .card.asm .mx) {
+      interpolate-size: allow-keywords;
+    }
+    html:not(.lite):not([data-aside])
+      :is(main > aside > details, .card.asm .mx):not([open])::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+        content-visibility 0.24s allow-discrete;
+    }
+    /* .dop: set for a moment when the user opens the card */
+    html:not(.lite):not([data-aside]) :is(main > aside > details, .card.asm .mx).dop[open]::details-content {
+      overflow: clip;
+      animation: moOpen 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  /* What's new: the version lights up, the cards come one after the other */
+  html:not(.lite) #nw .nseg .on {
+    animation: moLed 0.45s steps(3) backwards;
+  }
+  html:not(.lite) #nw :is(.nk, .nmore section) {
+    animation: moRise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  html:not(.lite) #nw .nk:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  html:not(.lite) #nw .nk:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  html:not(.lite) #nw .nk:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  html:not(.lite) #nw .nk:nth-child(n + 5) {
+    animation-delay: 0.2s;
+  }
+  html:not(.lite) #nw .nmk {
+    animation: moMark 0.6s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  /* questions: the right answer answers back; the stage result arrives */
+  html:not(.lite) .tkch button.ok {
+    animation: moOk 0.5s ease-out;
+  }
+  html:not(.lite) #tmw.fin #tkfin {
+    animation: moRise 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  /* every button gives a little under the finger */
+  html:not(.lite)
+    :is(#nw button, .tkch button, .lgx-ctl button, .lgx-hd, #xil button, #exl9 .it, #astabs button) {
+    transition:
+      transform 0.12s ease,
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+  html:not(.lite)
+    :is(
+      #nw button,
+      .tkch button,
+      .lgx-ctl button,
+      .lgx-hd,
+      #xil button,
+      #exl9 .it,
+      #astabs button
+    ):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/* the copy button says that it worked */
+:is(#asc, #dock [data-d="copy"]).done {
+  border-color: #34d399 !important;
+  color: #34d399 !important;
+}
+[data-theme="light"] :is(#asc, #dock [data-d="copy"]).done {
+  border-color: #125a3f !important;
+  color: #125a3f !important;
+}
+
+@keyframes moOpen {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+}
+@keyframes moRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes moLed {
+  from {
+    opacity: 0.1;
+  }
+}
+@keyframes moMark {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.85);
+  }
+}
+@keyframes moOk {
+  0% {
+    box-shadow: 0 0 0 0 #34d39999;
+  }
+  35% {
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 12px #34d39900;
+  }
+}

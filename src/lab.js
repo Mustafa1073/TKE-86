@@ -1076,7 +1076,12 @@
         hxk(k) +
         "</p>" +
         (rg
-          ? "<p><i>" + (a ? "بعد REG: " : "After REG: ") + "</i>" + (a ? "المسجل " : "register ") + rg + "</p>"
+          ? "<p><i>" +
+            (a ? "بعد REG: " : "After REG: ") +
+            "</i>" +
+            (a ? "المسجل " : "register ") +
+            rg +
+            "</p>"
           : "");
     }
     let g = "";
@@ -1148,7 +1153,10 @@
       prog[id] = 1;
       save();
       const sec = root.querySelector('.lgx-ls[data-id="' + id + '"]');
-      if (sec) sec.classList.add("done");
+      if (sec) {
+        sec.classList.add("done");
+        tkeMv.one(sec.querySelector(".lgx-ck"), tkeMv.POP, { duration: 420 });
+      }
       const n = count(),
         pg = root.querySelector(".lgx-pg");
       if (pg) {
@@ -1219,8 +1227,12 @@
     const s = st(id);
     stopP(s);
     s.pr = [];
+    const d = (to > s.i ? 1 : -1) * (ar() ? -1 : 1);
     s.i = to;
     paint(id);
+    root
+      .querySelectorAll("#lgb-" + id + " .lgx-scr > *, #lgb-" + id + " .lgx-row")
+      .forEach((e) => tkeMv.one(e, { opacity: 0, transform: "translateX(" + d * 16 + "px)" }));
   }
   root.addEventListener("input", (e) => {
     if (e.target.classList.contains("lgx-q")) {

@@ -1064,8 +1064,30 @@
       go();
     }
   };
-  g("asb").onclick = () => doAsm(0);
-  g("asr").onclick = () => doAsm(1);
+  /* after assembling, the machine code appears line by line; a wrong line shakes */
+  const show = () => {
+    const bad = () => document.querySelectorAll("#pHex .lt tr.bad, #alst .e");
+    requestAnimationFrame(() => {
+      if (bad().length) return;
+      tkeMv.list(
+        document.querySelectorAll("#pHex .lt tr.lr"),
+        { opacity: 0, transform: "translateX(-10px)" },
+        30,
+      );
+      tkeMv.one(g("asst"), [
+        { transform: "scale(.94)" },
+        { transform: "scale(1.06)" },
+        { transform: "none" },
+      ]);
+    });
+    /* the table shows the message a moment later */
+    setTimeout(
+      () => bad().forEach((e) => e.getClientRects().length && tkeMv.one(e, tkeMv.SHAKE, { duration: 340 })),
+      90,
+    );
+  };
+  g("asb").onclick = () => (doAsm(0), show());
+  g("asr").onclick = () => (doAsm(1), show());
   g("alst").addEventListener("click", (e) => {
     const b = e.target.closest(".hn[data-r]");
     if (!b) return;
@@ -1787,7 +1809,8 @@ new MutationObserver(exRel).observe(document.documentElement, {
     prevM = null,
     mode = "caret",
     lastIp = -1,
-    lastO = "";
+    lastO = "",
+    lastC = -1;
   /* ---- DOM ---- */ const xb = document.createElement("div");
   xb.id = "xb";
   t.parentNode.appendChild(xb);
@@ -2056,6 +2079,7 @@ new MutationObserver(exRel).observe(document.documentElement, {
     const c = cur();
     if (c < 0 && !bps.size) {
       if (lastO) xb.innerHTML = lastO = "";
+      lastC = -1;
       return;
     }
     if (c >= 0) o += '<i class=xc style="top:' + (p + c * h - t.scrollTop) + "px;height:" + h + 'px"></i>';
@@ -2066,15 +2090,25 @@ new MutationObserver(exRel).observe(document.documentElement, {
       xb.innerHTML = o;
       lastO = o;
     }
+    /* the marker of the current line slides from the line before */
+    if (c != lastC && c >= 0 && lastC >= 0)
+      tkeMv.one(
+        xb.querySelector(".xc"),
+        { transform: "translateY(" + (lastC - c) * h + "px)" },
+        { duration: 160 },
+      );
+    lastC = c;
   }
   ln.addEventListener("click", (e) => {
     const R = ln.getBoundingClientRect(),
       n = Math.floor((e.clientY - R.top + t.scrollTop - pd()) / lh());
     if (n < 0 || n >= t.value.split("\n").length) return;
-    if (bps.has(n)) bps.delete(n);
-    else bps.add(n);
+    const add = !bps.has(n);
+    if (add) bps.add(n);
+    else bps.delete(n);
     remap();
     draw();
+    if (add) tkeMv.one(xb.querySelectorAll(".xp")[[...bps].indexOf(n)], tkeMv.POP);
     e.preventDefault();
   });
   t.addEventListener("scroll", draw);
@@ -2706,11 +2740,19 @@ new MutationObserver(exRel).observe(document.documentElement, {
     matchMedia("(min-width:1000px) and (orientation:landscape)");
   let want = "c";
   function setTab(k) {
+    const o = "clo",
+      d = (o.indexOf(k) > o.indexOf(want) ? 1 : -1) * (H.lang == "ar" ? -1 : 1);
     want = k;
     if (WQ.matches) return;
     if (card.dataset.tab == k) return;
     card.dataset.tab = k;
     drawTabs();
+    /* the new panel comes from the side of its tab */
+    dc.querySelectorAll(':scope > [data-p="' + k + '"]').forEach(
+      (e) =>
+        e.offsetParent &&
+        tkeMv.one(e, { opacity: 0, transform: "translateX(" + d * 18 + "px)" }, { duration: 200 }),
+    );
     if (k == "c") requestAnimationFrame(() => t.dispatchEvent(new Event("scroll")));
   }
   const applyW = () => {
@@ -4358,6 +4400,11 @@ ORG:address`
     if (!b) return;
     const k = b.closest(".ach").dataset.k;
     hid = hid == k ? "" : k;
+    requestAnimationFrame(() =>
+      dc
+        .querySelectorAll(":scope > [data-p], :scope > .ach, :scope > aside")
+        .forEach((e) => e.offsetParent && tkeMv.one(e, { opacity: 0 }, { duration: 260 })),
+    );
     try {
       hid ? localStorage.setItem(KEY, hid) : localStorage.removeItem(KEY);
     } catch (x) {}
