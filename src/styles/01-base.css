@@ -924,18 +924,18 @@ main > :not(.kit):not(.tb) {
   transform-origin: left;
 }
 #tmo.go .tmo-d {
-  animation: tmoD 1.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: tmoD 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 #tmo.go .tmo-c {
-  animation: tmoC 1.7s ease both;
+  animation: tmoC 0.9s ease both;
 }
 #tmo.go .tmo-i path,
 #tmo.go .tmo-i circle,
 #tmo.go .tmo-i rect {
-  animation: tmoW 0.8s ease 0.3s both;
+  animation: tmoW 0.4s ease 0.16s both;
 }
 #tmo.go .tmo-p::after {
-  animation: tmoP 0.9s ease 0.35s both;
+  animation: tmoP 0.45s ease 0.18s both;
 }
 @keyframes tmoD {
   0% {

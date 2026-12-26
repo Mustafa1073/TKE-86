@@ -1008,6 +1008,7 @@
       r = asm(g("asm").value);
     window.hlErr && hlErr(r.err.map((x) => x.n));
     if (r.err.length) {
+      m86end("err");
       o.innerHTML = r.err.map(errHtml).join("\n");
       return;
     }
@@ -1056,6 +1057,7 @@
       "h" +
       (se ? " · start " + H(start, 4) + "h" : "") +
       "</span>";
+    if (!fl) window.m86asmZ && m86asmZ();
     if (fl) {
       led = 0;
       io.fill(0, 160, 168);
@@ -2356,6 +2358,7 @@ new MutationObserver(exRel).observe(document.documentElement, {
       const a = ip & 65535;
       if (bpAddr.has(a) && bpSkip !== a) {
         run = 0;
+        endBy = "pause";
         mode = "ip";
         bpSkip = -1;
         return true;
@@ -3811,11 +3814,6 @@ new MutationObserver(exRel).observe(document.documentElement, {
             [587, 0],
             [880, 0.08],
           ],
-          stop: [
-            [660, 0],
-            [440, 0.09],
-            [330, 0.18],
-          ],
           util: [
             [784, 0],
             [988, 0.06],
@@ -3857,13 +3855,15 @@ new MutationObserver(exRel).observe(document.documentElement, {
       });
     } catch (e) {}
   };
-  const M = { asb: "asm", ast: "stop", asc: "util", ass: "util" };
+  /* Stop has no sound of its own: the end of the program is heard */
+  const M = { asc: "util", ass: "util" };
+  window.m86asmZ = () => snd("asm");
   document.addEventListener(
     "click",
     (e) => {
       const x = e.target.closest;
       if (!x) return;
-      const b = e.target.closest("#asb,#ast,#asc,#ass,#asx,#exb,#asmo");
+      const b = e.target.closest("#asc,#ass,#asx,#exb,#asmo");
       if (b) {
         if (b.id === "asx") {
           if (b.classList.contains("arm")) snd("clr2");

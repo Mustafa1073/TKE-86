@@ -268,7 +268,7 @@
 .lgx-nk {
   font-size: 13px;
   color: var(--fg2);
-  direction: inherit;
+  unicode-bidi: plaintext; /* keeps the full stop at the end of the Arabic sentence */
 }
 .kc {
   position: relative;
@@ -1331,7 +1331,7 @@ html:root:root:root[data-view="lab"]:not(.hm):not([data-theme="light"]) {
   --am: #3ee6a0;
 }
 html:root:root:root[data-view="lab"]:not(.hm)[data-theme="light"] {
-  --gg: linear-gradient(135deg, #228662, #4faf89 55%, #8fb769);
+  --gg: linear-gradient(135deg, #125c40, #1c7a57);
   --gm: #228662;
   --ga: #1b6c51;
   --gs: #22866244;
@@ -1763,6 +1763,12 @@ html[lang="ar"] #tbtn::after {
   direction: ltr;
   text-align: start;
   border: 1px solid #5aa0ff66;
+  /* flags board: status, control, selected flag, title, unused bit */
+  --fst: #6cabff;
+  --fct: #cb97ff;
+  --fon: #fb923c;
+  --ffl: #fbbf24;
+  --fno: #8a99b3;
 }
 #bo.on {
   display: block;
@@ -1808,7 +1814,7 @@ html[lang="ar"] #tbtn::after {
 #bo .bt b {
   font-size: 10px;
   letter-spacing: 0;
-  color: #fbbf24;
+  color: var(--ffl);
 }
 #bo .bg {
   display: flex;
@@ -1904,7 +1910,7 @@ html[lang="ar"] #tbtn::after {
   margin-inline-start: auto;
   font-weight: 800;
   font-size: 11px;
-  color: #fbbf24;
+  color: var(--ffl);
   white-space: nowrap;
 }
 #dsp.bx svg {
@@ -1930,7 +1936,7 @@ html[lang="ar"] #tbtn::after {
 }
 #bo .br b {
   font-size: 10px;
-  color: #fbbf24;
+  color: var(--ffl);
   margin-inline-start: auto;
 }
 #bo .bf .br {
@@ -1949,10 +1955,10 @@ html[lang="ar"] #tbtn::after {
   color: inherit;
 }
 #bo .bd span {
-  color: #fbbf24;
+  color: var(--ffl);
 }
 #bo .bd .bdv {
-  color: #fbbf24;
+  color: var(--ffl);
 }
 html.lite #bo .sd .l {
   filter: none !important;

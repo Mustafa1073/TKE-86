@@ -194,8 +194,11 @@ const gE = (w) => (ea < 0 ? (w ? r[rm] : gb(rm)) : (w ? rw : rb)(A(sg, ea)));
 const pE = (w, x) => (ea < 0 ? (w ? (r[rm] = x) : sb(rm, x)) : (w ? ww : wb)(A(sg, ea), x));
 const gR = (w) => (w ? r[rg] : gb(rg)),
   pR = (w, x) => (w ? (r[rg] = x) : sb(rg, x));
+/* why the program stopped, for the sound: "ok" finished, "err" error, "pause" breakpoint, "" stopped by the user */
+let endBy = "";
 const stop = (m, e) => {
   run = 0;
+  endBy = /^Program finished/.test(m) ? "ok" : "err";
   ex = e || "HALt";
   note = m;
   pq = 1;
@@ -401,6 +404,7 @@ function int(n) {
   if (!vi && !vc) {
     if (n == 3) {
       run = 0;
+      endBy = "ok";
       st = "i";
       cmd = "";
       buf = "";
@@ -435,6 +439,7 @@ function cpuStep() {
     if (bpk) bpk = 0;
     else if (bp >= 0 && A(s[1], ip) == bp) {
       run = 0;
+      endBy = "pause";
       ex = hx(ip, 4) + "BrEA";
       pq = 1;
       note = "Stopped at breakpoint " + hx(bp, 4) + "\nST: step | GO: continue\nF1: change the breakpoint";
@@ -969,6 +974,7 @@ function uiBase() {
 }
 function power(q) {
   run = 0;
+  endBy = "power";
   _fs = 1;
   M.fill(0);
   r.fill(0);
@@ -1856,7 +1862,6 @@ const g = (i) => document.getElementById(i),
   an = (d) => "flash 1.4s ease-out " + -d + "ms";
 const th = (v) => {
     D.dataset.theme = v;
-    LS("m86t", v);
   } /* text size: the slider's top end follows the screen width, so the zoom never squeezes the page below ~240px of content (360px phone: up to 135%, 412px+: 160%) */,
   fzA = (v) => {
     const m = Math.max(100, Math.min(160, Math.floor(((innerWidth - 28) / 240) * 20) * 5)),
@@ -1876,7 +1881,11 @@ const th = (v) => {
 let fzR = 100,
   fzT = 0;
 let LG = "en";
-th(LS("m86t") == "light" ? "light" : "dark");
+/* the theme follows the device until the user chooses one with the button */
+const dayQ = matchMedia("(prefers-color-scheme: light)"),
+  thAuto = () => th(LS("m86t") || (dayQ.matches ? "light" : "dark"));
+thAuto();
+dayQ.addEventListener && dayQ.addEventListener("change", thAuto);
 var tmW = 0;
 const tb = g("tb"),
   mp = g("tmp"),
@@ -1896,6 +1905,7 @@ document.addEventListener("click", (e) => {
 g("tth").onclick = () => {
   const d = D.dataset.theme != "light";
   th(d ? "light" : "dark");
+  LS("m86t", D.dataset.theme);
   thZ(d);
 };
 g("tfz").onclick = () => {
@@ -1929,44 +1939,52 @@ const SV = (p) => '<svg class=ic viewBox="0 0 24 24" aria-hidden=true>' + p + "<
     '%">' +
     v +
     "%</span></span>";
-const beep = (d) => {
+/* plays short notes: [from Hz, to Hz, start, length, wave, loudness] */
+const tones = (list) => {
   if (!sn) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === "suspended") ac.resume();
-    const t = ac.currentTime;
-    if (d >= 0.1) {
-      [
-        [659, 0],
-        [988, 0.09],
-      ].forEach(([q, s]) => {
-        const o = ac.createOscillator(),
-          v = ac.createGain();
-        o.frequency.value = q;
-        v.gain.setValueAtTime(1e-4, t + s);
-        v.gain.linearRampToValueAtTime(0.08, t + s + 0.005);
-        v.gain.exponentialRampToValueAtTime(1e-4, t + s + 0.3);
-        o.connect(v);
-        v.connect(ac.destination);
-        o.start(t + s);
-        o.stop(t + s + 0.32);
-      });
-      return;
-    }
-    const o = ac.createOscillator(),
-      v = ac.createGain(),
-      u = t + d + 0.02;
-    o.type = "triangle";
-    o.frequency.value = 1500;
-    v.gain.setValueAtTime(1e-4, t);
-    v.gain.linearRampToValueAtTime(0.05, t + 0.004);
-    v.gain.exponentialRampToValueAtTime(1e-4, u);
-    o.connect(v);
-    v.connect(ac.destination);
-    o.start(t);
-    o.stop(u + 0.01);
+    const t = ac.currentTime + 0.005;
+    list.forEach(([a, b, s, d, ty, vl]) => {
+      const o = ac.createOscillator(),
+        v = ac.createGain();
+      o.type = ty;
+      o.frequency.setValueAtTime(a, t + s);
+      if (a != b) o.frequency.exponentialRampToValueAtTime(b, t + s + d);
+      v.gain.setValueAtTime(1e-4, t + s);
+      v.gain.linearRampToValueAtTime(vl, t + s + 0.006);
+      v.gain.exponentialRampToValueAtTime(1e-4, t + s + d);
+      o.connect(v);
+      v.connect(ac.destination);
+      o.start(t + s);
+      o.stop(t + s + d + 0.02);
+    });
   } catch (e) {}
 };
+const beep = (d) => tones([[1500, 1500, 0, d + 0.02, "triangle", 0.05]]);
+/* end of a program: two rising notes = finished, two low falling notes = error, two equal short notes = breakpoint,
+   one soft falling note = stopped by the user */
+const endZ = (k) =>
+  tones(
+    {
+      ok: [
+        [659, 659, 0, 0.26, "sine", 0.08],
+        [988, 988, 0.09, 0.3, "sine", 0.08],
+      ],
+      err: [
+        [349, 349, 0, 0.17, "triangle", 0.1],
+        [698, 698, 0, 0.12, "sine", 0.03],
+        [220, 220, 0.15, 0.32, "triangle", 0.11],
+        [440, 440, 0.15, 0.22, "sine", 0.035],
+      ],
+      pause: [
+        [880, 880, 0, 0.08, "triangle", 0.06],
+        [880, 880, 0.13, 0.1, "triangle", 0.06],
+      ],
+    }[k] || [[587, 440, 0, 0.14, "sine", 0.06]],
+  );
+window.m86end = endZ;
 g("tsn").onclick = () => {
   sn = !sn;
   LS("m86s", sn ? "1" : "0");
@@ -2251,7 +2269,9 @@ uiPost.push(function () {
     const bb = m.querySelector("b");
     if (bb) m.scrollTop = Math.max(0, bb.offsetTop - m.clientHeight / 2);
   }
-  if (pr && !run) beep(0.15);
+  /* one sound for the end of a run (POWER has its own sound) */
+  if (!run && (endBy || pr) && endBy != "power") endZ(endBy);
+  if (!run) endBy = "";
   pr = run;
 });
 /*I30*/ const t = g("asm");
@@ -2634,7 +2654,7 @@ window.tmoView = function (k, x, y, flip) {
       f = 1;
       flip();
     },
-    t1 = setTimeout(run, 620),
+    t1 = setTimeout(run, 330),
     end = () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -2647,7 +2667,7 @@ window.tmoView = function (k, x, y, flip) {
   void tmo.offsetWidth;
   tmoGo(true);
   tmd.addEventListener("animationend", end);
-  t2 = setTimeout(end, 2400);
+  t2 = setTimeout(end, 1400);
   return true;
 };
 g("tq1").onclick = () => g("tlg").click();
@@ -2716,44 +2736,29 @@ function lgZ(l) {
     }
   } catch (e) {}
 }
+/* change of section: a quarter of a second, a different ending for each section */
 function tmZ(up, k) {
-  if (!sn) return;
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    if (ac.state === "suspended") ac.resume();
-    const t = ac.currentTime,
-      n = (a, b, s, d, ty, vl) => {
-        const o = ac.createOscillator(),
-          v = ac.createGain();
-        o.type = ty;
-        o.frequency.setValueAtTime(a, t + s);
-        o.frequency.exponentialRampToValueAtTime(b, t + s + d);
-        v.gain.setValueAtTime(1e-4, t + s);
-        v.gain.linearRampToValueAtTime(vl, t + s + 0.03);
-        v.gain.exponentialRampToValueAtTime(1e-4, t + s + d);
-        o.connect(v);
-        v.connect(ac.destination);
-        o.start(t + s);
-        o.stop(t + s + d + 0.02);
-      };
-    if (k == "asm") {
-      n(90, 520, 0, 0.4, "sawtooth", 0.03);
-      n(240, 1500, 0, 0.4, "sine", 0.045);
-      [440, 660, 880, 1320].forEach((q, i) =>
-        n(q, q, 0.4 + i * 0.07, i == 3 ? 0.45 : 0.16, "triangle", 0.07),
-      );
-    } else if (k == "lab") {
-      n(350, 780, 0, 0.45, "sine", 0.06);
-      n(1200, 400, 0.14, 0.1, "triangle", 0.03);
-      n(1200, 400, 0.3, 0.1, "triangle", 0.03);
-      [523, 784, 1047].forEach((q, i) => n(q, q, 0.48 + i * 0.14, 0.4, "sine", 0.065));
-    } else {
-      up ? n(200, 900, 0, 0.55, "triangle", 0.06) : n(900, 200, 0, 0.55, "triangle", 0.06);
-      (up ? [659, 880, 1319] : [1319, 880, 523]).forEach((q, i) =>
-        n(q, q, 0.5 + i * 0.12, 0.32, "sine", 0.07),
-      );
-    }
-  } catch (e) {}
+  tones(
+    k == "asm"
+      ? [
+          [440, 880, 0, 0.13, "triangle", 0.05],
+          [1175, 1175, 0.1, 0.15, "sine", 0.06],
+        ]
+      : k == "lab"
+        ? [
+            [392, 587, 0, 0.13, "sine", 0.06],
+            [784, 784, 0.1, 0.15, "sine", 0.06],
+          ]
+        : up
+          ? [
+              [330, 660, 0, 0.13, "triangle", 0.05],
+              [988, 988, 0.1, 0.15, "sine", 0.06],
+            ]
+          : [
+              [660, 330, 0, 0.13, "triangle", 0.05],
+              [523, 523, 0.1, 0.15, "sine", 0.06],
+            ],
+  );
 }
 /* soft click: menu button, levels button, and the levels list */ function tmK() {
   if (!sn) return;

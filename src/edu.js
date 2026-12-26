@@ -72,7 +72,7 @@ ttm.onclick = () => {
       }
       document.dispatchEvent(new CustomEvent("m86:mode", { detail: { training: TM } }));
     },
-    t1 = setTimeout(flip, 620),
+    t1 = setTimeout(flip, 330),
     end = () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -89,7 +89,7 @@ ttm.onclick = () => {
   void tmo.offsetWidth;
   tmoGo(true);
   tmd.addEventListener("animationend", end);
-  t2 = setTimeout(end, 2400);
+  t2 = setTimeout(end, 1400);
 };
 function tmX() {
   const a = LG == "ar",
@@ -2835,7 +2835,7 @@ function tmProg(c) {
       r: r.slice(),
       s: s.slice(),
       io: io.slice(),
-      v: [ip, F, led, run, ex, st, cmd, buf, note, pq, vw],
+      v: [ip, F, led, run, ex, st, cmd, buf, note, pq, vw, endBy],
     },
     bf = self.bitFlow,
     on = bf && bf.on;
@@ -2873,7 +2873,7 @@ function tmProg(c) {
     r.set(keep.r);
     s.set(keep.s);
     io.set(keep.io);
-    [ip, F, led, run, ex, st, cmd, buf, note, pq, vw] = keep.v;
+    [ip, F, led, run, ex, st, cmd, buf, note, pq, vw, endBy] = keep.v;
     if (bf) bf.on = on;
   }
 }
@@ -6735,20 +6735,20 @@ g("tmv").addEventListener("click", (e) => {
     const s = document.createElement("style");
     s.id = "tke-fx-css";
     s.textContent =
-      "#bo .fxh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:8px;letter-spacing:.06em;font-weight:800}" +
-      "#bo .fxh b{font-size:10px;color:#fbbf24;letter-spacing:0}#bo .fxh span{opacity:.85}" +
-      "#bo .fxl{display:flex;gap:8px;font-size:7px;font-weight:700;opacity:.9}#bo .fxl i{font-style:normal}#bo .fxl .st{color:#5aa0ff}#bo .fxl .ct{color:#c084fc}" +
+      "#bo .fxh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:10px;letter-spacing:.02em;font-weight:800}" +
+      "#bo .fxh b{font-size:12px;color:var(--ffl);letter-spacing:0}#bo .fxh span{opacity:.85}" +
+      "#bo .fxl{display:flex;gap:8px;font-size:9px;letter-spacing:0;font-weight:700;opacity:.9}#bo .fxl i{font-style:normal}#bo .fxl .st{color:var(--fst)}#bo .fxl .ct{color:var(--fct)}" +
       "#bo .fxr{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}" +
-      "#bo .fxc{--c:#64748b;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 0;border-radius:3px;border:1px solid #ffffff1f;background:#ffffff0a;opacity:.55}" +
+      "#bo .fxc{--c:var(--fno);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 0;border-radius:3px;border:1px solid #ffffff1f;background:#ffffff0a}" +
       "[data-theme=light] #bo .fxc{border-color:#16233d26;background:#16233d0a}" +
-      "#bo .fxc i{font-style:normal;font-weight:800;font-size:8px;line-height:1.1;color:var(--c)}#bo .fxc b{font-size:6px;font-weight:600;opacity:.7;line-height:1.2}" +
-      "#bo .fxc.st{--c:#5aa0ff;opacity:.8}#bo .fxc.ct{--c:#c084fc;opacity:.8}" +
-      "#bo .fxc.on{opacity:1;border-color:#fb923c;background:#fb923c33;box-shadow:0 0 5px #fb923c99}#bo .fxc.on i{color:#fb923c}" +
+      "#bo .fxc i{font-style:normal;font-weight:800;font-size:10px;line-height:1.15;color:var(--c)}#bo .fxc b{font-size:9px;font-weight:600;color:var(--fno);line-height:1.2}" +
+      "#bo .fxc.st{--c:var(--fst)}#bo .fxc.ct{--c:var(--fct)}" +
+      "#bo .fxc.on{opacity:1;border-color:#fb923c;background:#fb923c33;box-shadow:0 0 5px #fb923c99}#bo .fxc.on i{color:var(--fon)}#bo .fxc.on b{color:inherit}" +
       "#bo .fxd{display:flex;gap:4px;min-width:0}" +
       "#bo .fxf{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;padding:2px 4px;border-radius:5px;background:#ffffff0a;border-inline-start:2px solid #fb923c}" +
       "[data-theme=light] #bo .fxf{background:#16233d0a}" +
-      "#bo .fxf b{font-size:10px;color:#fb923c}#bo .fxf span{font-size:8px;font-weight:800;opacity:.9}#bo .fxf em{font-style:normal;font-size:8px;opacity:.85;line-height:1.2}" +
-      "#bo .fxn{display:flex;flex-wrap:wrap;gap:3px 6px;font-size:8px}#bo .fxn span{padding:1px 5px;border-radius:4px;border:1px solid #fb923c;white-space:nowrap}#bo .fxn b{color:#fb923c;margin-inline-end:3px}";
+      "#bo .fxf b{font-size:11px;color:var(--fon)}#bo .fxf span{font-size:10px;font-weight:800}#bo .fxf em{font-style:normal;font-size:10px;opacity:.85;line-height:1.2}" +
+      "#bo .fxn{display:flex;flex-wrap:wrap;gap:3px 6px;font-size:10px}#bo .fxn span{padding:1px 5px;border-radius:4px;border:1px solid #fb923c;white-space:nowrap}#bo .fxn b{color:var(--fon);margin-inline-end:3px}";
     document.head.appendChild(s);
   }
   const N = { 11: "OF", 10: "DF", 9: "IF", 8: "TF", 7: "SF", 6: "ZF", 4: "AF", 2: "PF", 0: "CF" },
@@ -6798,7 +6798,9 @@ g("tmv").addEventListener("click", (e) => {
     const a = H.lang == "ar" ? 1 : 0,
       all = !fl.length,
       box = document.createElement("div"),
-      T = (x) => (a ? x.replace(/[A-Za-z0-9][A-Za-z0-9\-\/+]*/g, "\u2066$&\u2069") : x);
+      /* a name of several words, such as "Auxiliary carry", stays in one piece */
+      T = (x) =>
+        a ? x.replace(/[A-Za-z0-9][A-Za-z0-9\-\/+]*(?: [A-Za-z0-9\-\/+]+)*/g, "\u2066$&\u2069") : x;
     box.className = "fx";
     let h =
       "<div class=fxh><b>FL</b><span" +
