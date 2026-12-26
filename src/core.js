@@ -2026,7 +2026,7 @@ const AT = [
   ["handler (empty = unhook)", "المعالج (فارغ = فك الربط)"],
   [" at ", " عند "],
   ["EB/EW: edit memory | GO: run", "EB/EW: تعديل الذاكرة | GO: تشغيل"],
-  ["ST: step | REG: registers", "ST: خطوة | REG: السجلات"],
+  ["ST: step | REG: registers", "ST: خطوة | REG: المسجلات"],
   ["Press RESET to stop", "اضغط RESET للإيقاف"],
   [": enter the address", ": أدخل العنوان"],
   ["Type it (hex), then press NEXT", "اكتبه (hex) ثم اضغط NEXT"],
@@ -2037,12 +2037,12 @@ const AT = [
   [": type a word", ": اكتب كلمة (4 أرقام)"],
   [": type a byte", ": اكتب بايت (رقمان)"],
   ["\nNEXT: save, next address", "\nNEXT: حفظ والعنوان التالي"],
-  ["\nNEXT: save, next register", "\nNEXT: حفظ والسجل التالي"],
+  ["\nNEXT: save, next register", "\nNEXT: حفظ والمسجل التالي"],
   ["\nPRV: save+back | TTY: save+exit", "\nPRV: حفظ+رجوع | TTY: حفظ+خروج"],
   [": type a hex value", ": اكتب قيمة hex"],
   [
     "REG: pick a register\nPress the key with its name\n(after the / on the key)",
-    "REG: اختر سجلاً\nاضغط المفتاح الذي يحمل اسمه\n(بعد علامة / على المفتاح)",
+    "REG: اختر مسجلاً\nاضغط المفتاح الذي يحمل اسمه\n(بعد علامة / على المفتاح)",
   ],
   [
     "\nNEXT/PRV: next / previous port\nOr type another port | TTY exit",
@@ -2059,7 +2059,7 @@ const AT = [
   [" bytes match", " بايت متطابقة"],
   [
     "Step done\nDisplay: next IP + its opcode\nST: step again | REG: registers",
-    "تمت الخطوة\nالشاشة: IP التالي + الأوبكود\nST: خطوة أخرى | REG: السجلات",
+    "تمت الخطوة\nالشاشة: IP التالي + الأوبكود\nST: خطوة أخرى | REG: المسجلات",
   ],
   [
     " has no function here.\nStart with EB/EW, GO, ST or REG.",
@@ -2067,7 +2067,7 @@ const AT = [
   ],
   ["Program finished (CC)", "انتهى البرنامج (CC)"],
   ["Program finished (HLT)", "انتهى البرنامج (HLT)"],
-  ["\nREG: view the registers\nGO: run it again", "\nREG: عرض السجلات\nGO: تشغيل من جديد"],
+  ["\nREG: view the registers\nGO: run it again", "\nREG: عرض المسجلات\nGO: تشغيل من جديد"],
   [" has no handler\nProgram stopped. Hook one: F3", " بلا معالج\nتوقف البرنامج. اربط واحداً بـ F3"],
   ["Stopped at breakpoint ", "توقف عند نقطة التوقف "],
   ["\nST: step | GO: continue\nF1: change the breakpoint", "\nST: خطوة | GO: متابعة\nF1: تغيير نقطة التوقف"],
@@ -2454,7 +2454,7 @@ function tl() {
   });
   g("tsn").innerHTML = (sn ? IV : IX) + (sn ? (a ? "الصوت" : "Sound") : a ? "صامت" : "Muted");
   g("tlg").innerHTML = IT + (a ? "English" : "العربية");
-  g("pwr").title = a ? "Power: مسح الذاكرة والسجلات" : "Power: clears memory and registers";
+  g("pwr").title = a ? "Power: مسح الذاكرة والمسجلات" : "Power: clears memory and registers";
   g("pwr").setAttribute("aria-label", g("pwr").title);
   g("tfz").innerHTML = FZ(g("tfr").value);
   g("tfz").title = (a ? "حجم الخط " : "Text size ") + g("tfr").value + "%";
@@ -2469,7 +2469,7 @@ function tl() {
   ["#ld", "تحميل"],
   ["#lc", "مسح"],
 ].forEach(([q, a]) => (document.querySelector(q).dataset.ar = a));
-["السجلات", "الذاكرة (RAM 00000–3FFFF)", "تحميل برنامج", "محرر Assembly", "دليل المختبر"].forEach(
+["المسجلات", "الذاكرة (RAM 00000–3FFFF)", "تحميل برنامج", "محرر Assembly", "دليل المختبر"].forEach(
   (a, i) => (document.querySelectorAll(".card.gd>summary")[i].dataset.ar = a),
 );
 /* Training Mode: top-centre toggle with a switch animation (state is saved; no animation on page load) */ const FLM =
@@ -4101,7 +4101,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
     q(".bfsl span").textContent = T("Speed", "السرعة");
     HN.querySelector(".bfht").textContent = T(
       "Tap any register to see its bits and how they change",
-      "اضغط على أي سجل لترى بتاته وكيف تتغير",
+      "اضغط على أي مسجل لترى بتاته وكيف تتغير",
     );
   };
   const hint = (e, a) => {
@@ -4606,7 +4606,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
       hasAny
         ? "This register has not changed yet. Press Replay for the last change."
         : "Run an instruction that changes a register, then tap it.",
-      hasAny ? "لم يتغير هذا السجل بعد. اضغط إعادة لآخر تغيير." : "نفّذ أمر يغيّر سجلاً ثم اضغط عليه.",
+      hasAny ? "لم يتغير هذا المسجل بعد. اضغط إعادة لآخر تغيير." : "نفّذ أمراً يغيّر مسجلاً ثم اضغط عليه.",
     );
   }
   /* ---- any other instruction that changes a register: only the changed bits flip (0 fades into 1, 1 fades into 0) ---- */ const TRACK_RUN = true;
@@ -4944,7 +4944,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
   sm.classList.add("rgs");
   const sp = document.createElement("span");
   sp.dataset.en = "Registers";
-  sp.dataset.ar = "\u0627\u0644\u0633\u062C\u0644\u0627\u062A";
+  sp.dataset.ar = "المسجلات";
   sp.textContent = ar() ? sp.dataset.ar : sp.dataset.en;
   const b = document.createElement("button");
   b.type = "button";

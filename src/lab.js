@@ -153,7 +153,7 @@
           "0503",
           " CC ",
           "Type 500, then TTY runs it and it stops at CC. The Registers card now shows AX = AA00.",
-          "اكتب 500 ثم TTY فيعمل البرنامج ويتوقف عند CC. تعرض بطاقة السجلات الآن AX = AA00.",
+          "اكتب 500 ثم TTY فيعمل البرنامج ويتوقف عند CC. تعرض بطاقة المسجلات الآن AX = AA00.",
         ],
       ],
     },
@@ -350,7 +350,7 @@
       t: ["Single step (ST)", "تنفيذ خطوة بخطوة (ST)"],
       g: [
         "Run one instruction at a time and watch the registers change.",
-        "نفّذ أمر واحد في كل مرة وراقب تغيّر السجلات.",
+        "نفّذ أمراً واحداً في كل مرة وراقب تغيّر المسجلات.",
       ],
       s: [
         ["REG", "----", "    ", "Choose where to start: press REG.", "اختر نقطة البداية: اضغط REG."],
@@ -373,22 +373,22 @@
           "0502",
           "  CC",
           "Press 3 (ST): MOV AH,AA ran. The displays show the next IP (0502) and its opcode (CC).",
-          "اضغط 3 (ST): نُفّذت MOV AH,AA. تعرض الشاشتان IP التالي (0502) وأوبكوده (CC).",
+          "اضغط 3 (ST): نُفّذ الأمر MOV AH,AA. تعرض الشاشتان IP التالي (0502) وأوبكوده (CC).",
         ],
         [
           "ST",
           "0503",
           " CC ",
           "Press ST again: CC stops the program. AH = AA is in the Registers card.",
-          "اضغط ST مجدداً: يوقف CC البرنامج. AH = AA ظاهر في بطاقة السجلات.",
+          "اضغط ST مجدداً: يوقف CC البرنامج. AH = AA ظاهر في بطاقة المسجلات.",
         ],
       ],
     },
     {
       id: "regs",
       tag: "run",
-      t: ["Registers (REG / ER)", "السجلات (REG / ER)"],
-      g: ["Look at a register and change its value directly.", "اعرض سجلاً وغيّر قيمته مباشرة."],
+      t: ["Registers (REG / ER)", "المسجلات (REG / ER)"],
+      g: ["Look at a register and change its value directly.", "اعرض مسجلاً وغيّر قيمته مباشرة."],
       s: [
         [
           "REG",
@@ -402,7 +402,7 @@
           "   A",
           "0000",
           "Press a register key: 0 AX, 1 BX, 2 CX, 3 DX, 4 SP, 5 BP, 6 SI, 7 DI, 8 CS, 9 DS, A SS, B ES, C IP, D FL. The left display shows the name (A = AX).",
-          "اضغط مفتاح السجل: 0 AX و1 BX و2 CX و3 DX و4 SP و5 BP و6 SI و7 DI و8 CS و9 DS وA SS وB ES وC IP وD FL. تعرض الشاشة اليسرى الاسم (A = AX).",
+          "اضغط مفتاح المسجل: 0 AX و1 BX و2 CX و3 DX و4 SP و5 BP و6 SI و7 DI و8 CS و9 DS وA SS وB ES وC IP وD FL. تعرض الشاشة اليسرى الاسم (A = AX).",
         ],
         [
           "1 2 3 4",
@@ -416,7 +416,7 @@
           "   B",
           "0000",
           "NEXT stores it and shows the next register (B = BX). PRV goes back.",
-          "NEXT يخزّن ويعرض السجل التالي (B = BX). وPRV يرجع.",
+          "NEXT يخزّن ويعرض المسجل التالي (B = BX). وPRV يرجع.",
         ],
         [
           "TTY",
@@ -508,7 +508,7 @@
           "BrEA",
           "----",
           "TTY cancels the previous prompt. F1 sets a breakpoint: type an address, NEXT. GO then stops just before it (brEA). NEXT with nothing clears it. The Registers card shows BRK.",
-          "TTY يلغي السؤال السابق. F1 يضع نقطة توقف: اكتب عنواناً ثم NEXT. يتوقف GO قبله مباشرة (brEA). NEXT فارغ يمسحها. وتعرض بطاقة السجلات BRK.",
+          "TTY يلغي السؤال السابق. F1 يضع نقطة توقف: اكتب عنواناً ثم NEXT. يتوقف GO قبله مباشرة (brEA). NEXT فارغ يمسحها. وتعرض بطاقة المسجلات BRK.",
         ],
         [
           "TTY F2",
@@ -555,7 +555,7 @@
           "",
           "",
           "Assemble & Run does both at once (Ctrl+Enter works too) and opens the Output tab. OUT 80h writes to the OUTPUT panel: this sample leaves 37h = 00110111, so the two Nixie tubes show 3 and 7, and LEDs D5, D4, D2, D1 and D0 light up. End your code with INT 3 so it stops; Stop halts a running program and Run again starts it over.",
-          "زر Assemble & Run يفعل الاثنين معاً (ويعمل Ctrl+Enter أيضاً) ويفتح تبويب المخرجات. أمر OUT 80h تكتب إلى لوحة OUTPUT: يترك هذا المثال القيمة 37h = 00110111 فيعرض أنبوبا Nixie الرقمين 3 و7 وتضيء D5 وD4 وD2 وD1 وD0. أنهِ كودك بـ INT 3 ليتوقف؛ وزر Stop يوقف برنامجاً يعمل وزر Run again يعيد تشغيله.",
+          "زر Assemble & Run يفعل الاثنين معاً (ويعمل Ctrl+Enter أيضاً) ويفتح تبويب المخرجات. الأمر OUT 80h يكتب إلى لوحة OUTPUT: يترك هذا المثال القيمة 37h = 00110111 فيعرض أنبوبا Nixie الرقمين 3 و7 وتضيء D5 وD4 وD2 وD1 وD0. أنهِ كودك بـ INT 3 ليتوقف؛ وزر Stop يوقف برنامجاً يعمل وزر Run again يعيد تشغيله.",
         ],
         [
           "",
@@ -614,7 +614,7 @@
           "RESET or Power?",
           "RESET أم Power؟",
           "RESET restarts the monitor only (memory, registers and flags are kept). The red Power button clears all memory and registers.",
-          "RESET يعيد تشغيل المراقب فقط (تبقى الذاكرة والسجلات وflags). أما زر Power الأحمر فيمسح كل الذاكرة والسجلات.",
+          "RESET يعيد تشغيل المراقب فقط (تبقى الذاكرة والمسجلات وflags). أما زر Power الأحمر فيمسح كل الذاكرة والمسجلات.",
         ],
       ],
     },
@@ -623,7 +623,7 @@
     ["all", "All", "الكل"],
     ["basics", "Basics", "الأساسيات"],
     ["memory", "Memory", "الذاكرة"],
-    ["run", "Run & registers", "التشغيل والسجلات"],
+    ["run", "Run & registers", "التشغيل والمسجلات"],
     ["io", "Ports & interrupts", "المنافذ والمقاطعات"],
     ["tools", "Tools & help", "أدوات ومساعدة"],
   ];
@@ -648,7 +648,7 @@
     RNm = ["AX", "BX", "CX", "DX", "SP", "BP", "SI", "DI", "CS", "DS", "SS", "ES", "IP", "FL"];
   const CMX = {
     EB: ["Examine / edit a memory byte", "فحص / تعديل بايت من الذاكرة"],
-    ER: ["Examine / edit a register", "فحص / تعديل سجل"],
+    ER: ["Examine / edit a register", "فحص / تعديل مسجل"],
     GO: ["Run a program from an address (then TTY)", "تشغيل برنامج من عنوان (ثم TTY)"],
     ST: ["Run one instruction (single step)", "تنفيذ أمر واحد (خطوة)"],
     IB: ["Input (read) a byte from a port", "قراءة بايت من منفذ"],
@@ -665,7 +665,7 @@
   const FK = {
     RESET: [
       "Restarts the monitor and stops any running program. Memory, registers and flags are kept.",
-      "يعيد تشغيل المراقب ويوقف أي برنامج يعمل. تبقى الذاكرة والسجلات وflags.",
+      "يعيد تشغيل المراقب ويوقف أي برنامج يعمل. تبقى الذاكرة والمسجلات وflags.",
     ],
     VCT: [
       "VCT / INTR: trigger an interrupt vector (type 00-FF, NEXT).",
@@ -1076,7 +1076,7 @@
         hxk(k) +
         "</p>" +
         (rg
-          ? "<p><i>" + (a ? "بعد REG: " : "After REG: ") + "</i>" + (a ? "السجل " : "register ") + rg + "</p>"
+          ? "<p><i>" + (a ? "بعد REG: " : "After REG: ") + "</i>" + (a ? "المسجل " : "register ") + rg + "</p>"
           : "");
     }
     let g = "";

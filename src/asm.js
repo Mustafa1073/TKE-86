@@ -55,7 +55,7 @@
     " ",
   );
   const NI = "Type an instruction · Tab completes",
-    NA = "اكتب أمر · Tab يكمل";
+    NA = "اكتب أمراً · Tab يكمل";
   let cur = null;
   const labels = () => {
     const o = [],
@@ -814,7 +814,7 @@
     [
       /^Missing instruction/,
       "Write an instruction after the prefix, e.g. REP MOVSB.",
-      "اكتب أمر بعد البادئة مثل REP MOVSB.",
+      "اكتب أمراً بعد البادئة مثل REP MOVSB.",
     ],
     [
       /^Jump out of range/,
@@ -1348,10 +1348,10 @@ new MutationObserver(exRel).observe(document.documentElement, {
         "يحمّل قمة المكدس في المعامل ثم يزيد SP بمقدار 2.",
         "",
       ],
-      PUSHF: ["Pushes the flags register on the stack.", "يدفع سجل الـFlags إلى المكدس.", ""],
+      PUSHF: ["Pushes the flags register on the stack.", "يدفع مسجل الـFlags إلى المكدس.", ""],
       POPF: [
         "Pops the top of the stack into the flags register.",
-        "يسحب قمة المكدس إلى سجل الـFlags.",
+        "يسحب قمة المكدس إلى مسجل الـFlags.",
         "all",
       ],
       LEA: [
@@ -1361,12 +1361,12 @@ new MutationObserver(exRel).observe(document.documentElement, {
       ],
       LDS: [
         "Loads a register with a word from memory and DS with the next word (far pointer).",
-        "يحمّل سجلاً بكلمة من الذاكرة، ثم يحمّل DS بالكلمة التي تليها (مؤشر بعيد).",
+        "يحمّل مسجلاً بكلمة من الذاكرة، ثم يحمّل DS بالكلمة التي تليها (مؤشر بعيد).",
         "",
       ],
       LES: [
         "Loads a register with a word from memory and ES with the next word (far pointer).",
-        "يحمّل سجلاً بكلمة من الذاكرة، ثم يحمّل ES بالكلمة التي تليها (مؤشر بعيد).",
+        "يحمّل مسجلاً بكلمة من الذاكرة، ثم يحمّل ES بالكلمة التي تليها (مؤشر بعيد).",
         "",
       ],
       IN: [
@@ -1706,7 +1706,7 @@ new MutationObserver(exRel).observe(document.documentElement, {
     bs.textContent = T("Step", "خطوة");
     bq.textContent = T("Back", "للخلف");
     bg.textContent = T("Continue", "متابعة");
-    bs.title = T("Run one instruction (F10)", "نفّذ أمر واحد (F10)");
+    bs.title = T("Run one instruction (F10)", "نفّذ أمراً واحداً (F10)");
     bq.title = T("Undo the last step", "تراجع عن آخر خطوة");
     bg.title = T("Run until a breakpoint or the end", "شغّل حتى نقطة توقف أو النهاية");
   };

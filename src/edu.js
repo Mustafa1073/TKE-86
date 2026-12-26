@@ -451,7 +451,7 @@ const LV = {
         ],
         [
           "EB / EW examine a byte / word of memory. ER examines a register.",
-          "EB وEW لفحص بايت أو كلمة من الذاكرة، وER لفحص مسجّل.",
+          "EB وEW لفحص بايت أو كلمة من الذاكرة، وER لفحص مسجل.",
           "EB EW ER",
         ],
         [
@@ -846,22 +846,22 @@ const LV = {
         ],
         [
           "Each instruction has its own binary code. The chip decodes it and does the job.",
-          "لكل أمر كود ثنائي خاص بها، يفك المعالج شيفرته وينفّذ العمل المطلوب.",
+          "لكل أمر كود ثنائي خاص به، يفك المعالج شيفرته وينفّذ العمل المطلوب.",
           "",
         ],
         [
           "MOV is the main data movement instruction. It transfers data from a source to a destination.",
-          "الأمر MOV هي أهم أوامر نقل البيانات. وهي تنقل البيانات من المصدر (source) إلى الوجهة (destination).",
+          "الأمر MOV هو أهم أوامر نقل البيانات. وهو ينقل البيانات من المصدر (source) إلى الوجهة (destination).",
           "",
         ],
         [
           "The destination is written first: MOV AX,BX copies BX into AX, and BX keeps its value.",
-          "نكتب الوجهة أولاً ثم المصدر. مثال: MOV AX,BX تنسخ محتوى BX إلى AX، ويبقى BX محتفظاً بقيمته.",
+          "نكتب الوجهة أولاً ثم المصدر. مثال: الأمر MOV AX,BX ينسخ محتوى BX إلى AX، ويبقى BX محتفظاً بقيمته.",
           "r:AX r:BX",
         ],
         [
           "Goal of this level: understand how each MOV instruction becomes machine code bytes.",
-          "هدف هذا المستوى: فهم كيف تتحول كل أمر MOV إلى بايتات من الكود الآلي.",
+          "هدف هذا المستوى: فهم كيف يتحول كل أمر MOV إلى بايتات من الكود الآلي.",
           "",
         ],
       ],
@@ -872,7 +872,7 @@ const LV = {
       s: [
         [
           "A MOV instruction has four parts: opcode, MOD-REG-R/M, displacement and immediate.",
-          "تتكوّن أمر MOV من أربعة أجزاء:\n1) الأوبكود (opcode)\n2) بايت MOD-REG-R/M\n3) الإزاحة (displacement)\n4) القيمة الفورية (immediate)",
+          "يتكوّن أمر MOV من أربعة أجزاء:\n1) الأوبكود (opcode)\n2) بايت MOD-REG-R/M\n3) الإزاحة (displacement)\n4) القيمة الفورية (immediate)",
           "",
         ],
         [
@@ -882,12 +882,12 @@ const LV = {
         ],
         [
           "Not every part is always present. MOV AX,BX is only two bytes: opcode and MOD-REG-R/M (8B C3).",
-          "لا تظهر الأجزاء الأربعة دائماً. مثال: الأمر MOV AX,BX من بايتين فقط: الأوبكود ثم بايت MOD-REG-R/M. كودها: 8B C3.",
+          "لا تظهر الأجزاء الأربعة دائماً. مثال: الأمر MOV AX,BX من بايتين فقط: الأوبكود ثم بايت MOD-REG-R/M. كوده: 8B C3.",
           "b:8B-C3",
         ],
         [
           "MOV CX,[0500] adds a 16-bit address: 8B 0E 00 05. A 16-bit value is stored low byte first.",
-          "الأمر MOV CX,[0500] تضيف عنواناً من 16 بت. كودها: 8B 0E 00 05.\nلاحظ أن العنوان 0500 كُتب 00 05، لأن القيمة 16 بت تُخزّن بالبايت الأدنى أولاً.",
+          "الأمر MOV CX,[0500] يضيف عنواناً من 16 بت. كوده: 8B 0E 00 05.\nلاحظ أن العنوان 0500 كُتب 00 05، لأن القيمة 16 بت تُخزّن بالبايت الأدنى أولاً.",
           "b:8B-0E-00-05",
         ],
         [
@@ -897,7 +897,7 @@ const LV = {
         ],
         [
           "So B0-B7 load an 8-bit value and B8-BF a 16-bit value. MOV AX,1234 = B8 34 12. MOV BL,5A = B3 5A.",
-          "إذن الأوبكودات من B0 إلى B7 تُستعمل لقيمة 8 بت، ومن B8 إلى BF لقيمة 16 بت.\nمثال: MOV AX,1234 كودها B8 34 12.\nومثال: MOV BL,5A كودها B3 5A.",
+          "إذن الأوبكودات من B0 إلى B7 تُستعمل لقيمة 8 بت، ومن B8 إلى BF لقيمة 16 بت.\nمثال: الأمر MOV AX,1234 كوده B8 34 12.\nومثال: الأمر MOV BL,5A كوده B3 5A.",
           "b:B8-34-12",
         ],
       ],
@@ -959,17 +959,17 @@ const LV = {
         ],
         [
           "10: 16-bit displacement. 11: R/M is a register.",
-          "وإذا كان MOD=10 فهناك إزاحة من 16 بت.\nوإذا كان MOD=11 فالمعامل R/M هو مسجّل وليس عنواناً في الذاكرة.",
+          "وإذا كان MOD=10 فهناك إزاحة من 16 بت.\nوإذا كان MOD=11 فالمعامل R/M هو مسجل وليس عنواناً في الذاكرة.",
           "t:MOD g:mod:10:* g:mod:11:* b:8B-C2",
         ],
         [
           "With MOD=11 both operands are registers. With MOD=00, 01 or 10 the R/M operand is in memory.",
-          "عند MOD=11 يكون المعاملان مسجّلين. وعند MOD=00 أو 01 أو 10 يكون المعامل R/M في الذاكرة.",
+          "عند MOD=11 يكون المعاملان مسجلين. وعند MOD=00 أو 01 أو 10 يكون المعامل R/M في الذاكرة.",
           "t:MOD g:mod:00:* g:mod:01:* g:mod:10:* g:mod:11:* b:8B-C2",
         ],
         [
           "REG always names a register. R/M names a register (MOD=11) or a memory address.",
-          "الحقل REG يحدد مسجلاً دائماً. أما R/M فتحدد مسجلاً (MOD=11) أو عنواناً في الذاكرة.",
+          "الحقل REG يحدد مسجلاً دائماً. أما الحقل R/M فيحدد مسجلاً (MOD=11) أو عنواناً في الذاكرة.",
           "t:REG b:8B-C2",
         ],
         [
@@ -1041,7 +1041,7 @@ const LV = {
       s: [
         [
           "When MOD is 00, 01 or 10, R/M selects a memory address built from BX, BP, SI, DI and a displacement.",
-          "عندما يكون MOD هو 00 أو 01 أو 10 تحدد R/M عنواناً في الذاكرة يُبنى من BX وBP وSI وDI مع إزاحة.",
+          "عندما يكون MOD هو 00 أو 01 أو 10 يحدد الحقل R/M عنواناً في الذاكرة يُبنى من BX وBP وSI وDI مع إزاحة.",
           "t:RM g:rm:*:1 b:8B-0E-00-05",
         ],
         [
@@ -1093,12 +1093,12 @@ const LV = {
         ],
         [
           "Step 2: the opcode byte 1000 1011 is 100010 + D=1 + W=1. So it is MOV, to the register REG, 16-bit.",
-          "2) بايت الأوبكود 1000 1011 يتكوّن من 100010 ثم D=1 ثم W=1.\nإذن هي MOV، والبيانات تذهب إلى المسجل REG، والحجم 16 بت.",
+          "2) بايت الأوبكود 1000 1011 يتكوّن من 100010 ثم D=1 ثم W=1.\nإذن الأمر هو MOV، والبيانات تذهب إلى المسجل REG، والحجم 16 بت.",
           "t:DW b:8B-EC g:dw:D:0 g:dw:D:2 g:dw:W:0 g:dw:W:2",
         ],
         [
           "Step 3: split the second byte EC = 11 101 100. MOD=11 means R/M is a register.",
-          "3) نقسم البايت الثاني EC = 11 101 100 إلى ثلاثة حقول.\nالحقل MOD=11 يعني أن R/M مسجّل.",
+          "3) نقسم البايت الثاني EC = 11 101 100 إلى ثلاثة حقول.\nالحقل MOD=11 يعني أن R/M مسجل.",
           "t:MOD b:8B-EC g:mod:11:*",
         ],
         [
@@ -1113,7 +1113,7 @@ const LV = {
         ],
         [
           "Step 6: test it on the kit. Press RESET, EB, type 600, then NEXT.",
-          "6) جرّبها على الكيت: اضغط RESET ثم EB واكتب 600 ثم NEXT.",
+          "6) جرّبه على الكيت: اضغط RESET ثم EB واكتب 600 ثم NEXT.",
           "RESET EB 6 0 0 NEXT",
         ],
         [
@@ -1139,12 +1139,12 @@ const LV = {
       s: [
         [
           "Goal: choose MOD for three instructions that all use [DI]. In all of them R/M=101 means DI.",
-          "الهدف: اختيار MOD لثلاث أوامر تستخدم كلها [DI]. في الثلاث تعني R/M=101 المسجل DI.",
+          "الهدف: اختيار MOD لثلاثة أوامر تستخدم كلها [DI]. وفيها كلها تعني R/M=101 المسجل DI.",
           "t:RM g:rm:101:0 g:rm:101:1",
         ],
         [
           "MOV AL,[DI] has no displacement, so MOD=00.",
-          "الأمر MOV AL,[DI] ليس فيها إزاحة، إذن MOD=00.",
+          "الأمر MOV AL,[DI] ليس فيه إزاحة، إذن MOD=00.",
           "t:MOD g:mod:00:*",
         ],
         [
@@ -1325,7 +1325,7 @@ const LV = {
         ],
         [
           "Next: MOV BL,CH. Store its code at 0600.",
-          "التالي: MOV BL,CH. خزّن كودها عند 0600.",
+          "التالي: MOV BL,CH. خزّن كوده عند 0600.",
           "EB t:REG h:BL h:CH",
           "D=1, W=0 gives 8A. MOD=11, REG=BL (011), R/M=CH (101): 11 011 101 = DD. Code: 8A DD.",
           "D=1 وW=0 تعطي 8A. وMOD=11 وREG=BL (011) وR/M=CH (101): 11 011 101 = DD. الكود: 8A DD.",
@@ -1333,7 +1333,7 @@ const LV = {
         ],
         [
           "Next: MOV AH,[0500H]. Store its code at 0600.",
-          "التالي: MOV AH,[0500H]. خزّن كودها عند 0600.",
+          "التالي: MOV AH,[0500H]. خزّن كوده عند 0600.",
           "EB t:REG h:AH g:mod:00:* g:rm:110:0 g:rm:110:1",
           "D=1, W=0 gives 8A. MOD=00, REG=AH (100), R/M=110 (direct address): 00 100 110 = 26. Address 0500, low byte first: 00 05. Code: 8A 26 00 05.",
           "D=1 وW=0 تعطي 8A. وMOD=00 وREG=AH (100) وR/M=110 (عنوان مباشر): 00 100 110 = 26. العنوان 0500 بالبايت الأدنى أولاً: 00 05. الكود: 8A 26 00 05.",
@@ -1341,7 +1341,7 @@ const LV = {
         ],
         [
           "Next: MOV [0450H],BL. Store its code at 0600.",
-          "التالي: MOV [0450H],BL. خزّن كودها عند 0600.",
+          "التالي: MOV [0450H],BL. خزّن كوده عند 0600.",
           "EB t:REG h:BL g:mod:00:* g:rm:110:0 g:rm:110:1",
           "D=0, W=0 gives 88. MOD=00, REG=BL (011), R/M=110 (direct address): 00 011 110 = 1E. Address 0450: 50 04. Code: 88 1E 50 04.",
           "D=0 وW=0 تعطي 88. وMOD=00 وREG=BL (011) وR/M=110 (عنوان مباشر): 00 011 110 = 1E. العنوان 0450: 50 04. الكود: 88 1E 50 04.",
@@ -1349,7 +1349,7 @@ const LV = {
         ],
         [
           "Next: MOV [BX+SI],CX. Store its code at 0600.",
-          "التالي: MOV [BX+SI],CX. خزّن كودها عند 0600.",
+          "التالي: MOV [BX+SI],CX. خزّن كوده عند 0600.",
           "EB t:REG h:CX g:mod:00:* g:rm:000:0 g:rm:000:1",
           "D=0, W=1 gives 89. MOD=00, REG=CX (001), R/M=BX+SI (000): 00 001 000 = 08. Code: 89 08.",
           "D=0 وW=1 تعطي 89. وMOD=00 وREG=CX (001) وR/M=BX+SI (000): 00 001 000 = 08. الكود: 89 08.",
@@ -1357,7 +1357,7 @@ const LV = {
         ],
         [
           "Next: MOV DL,[BP+SI+1234H]. Store its code at 0600.",
-          "التالي: MOV DL,[BP+SI+1234H]. خزّن كودها عند 0600.",
+          "التالي: MOV DL,[BP+SI+1234H]. خزّن كوده عند 0600.",
           "EB t:REG h:DL g:mod:10:* g:rm:010:0 g:rm:010:1",
           "D=1, W=0 gives 8A. MOD=10 (16-bit displacement), REG=DL (010), R/M=BP+SI (010): 10 010 010 = 92. Displacement 1234: 34 12. Code: 8A 92 34 12.",
           "D=1 وW=0 تعطي 8A. وMOD=10 (إزاحة 16 بت) وREG=DL (010) وR/M=BP+SI (010): 10 010 010 = 92. الإزاحة 1234: 34 12. الكود: 8A 92 34 12.",
@@ -1365,7 +1365,7 @@ const LV = {
         ],
         [
           "Next: MOV [DI+56H],AL. Store its code at 0600.",
-          "التالي: MOV [DI+56H],AL. خزّن كودها عند 0600.",
+          "التالي: MOV [DI+56H],AL. خزّن كوده عند 0600.",
           "EB t:REG h:AL g:mod:01:* g:rm:101:0 g:rm:101:1",
           "D=0, W=0 gives 88. MOD=01 (56H fits in 8 bits), REG=AL (000), R/M=DI (101): 01 000 101 = 45. Code: 88 45 56.",
           "D=0 وW=0 تعطي 88. وMOD=01 (القيمة 56H تتسع في 8 بت) وREG=AL (000) وR/M=DI (101): 01 000 101 = 45. الكود: 88 45 56.",
@@ -1373,15 +1373,15 @@ const LV = {
         ],
         [
           "Next: MOV SI,FC67H. Store its code at 0600.",
-          "التالي: MOV SI,FC67H. خزّن كودها عند 0600.",
+          "التالي: MOV SI,FC67H. خزّن كوده عند 0600.",
           "EB t:REG h:SI",
           "This is an immediate MOV into a register: B8 + register code. SI is 110, so B8+6 = BE. The value FC67 goes low byte first. Code: BE 67 FC.",
-          "هذه MOV بقيمة فورية إلى مسجل: B8 + رمز المسجل. رمز SI هو 110 فيكون B8+6 = BE. والقيمة FC67 بالبايت الأدنى أولاً. الكود: BE 67 FC.",
+          "هذا أمر MOV بقيمة فورية إلى مسجل: B8 + رمز المسجل. رمز SI هو 110 فيكون B8+6 = BE. والقيمة FC67 بالبايت الأدنى أولاً. الكود: BE 67 FC.",
           "M0600=BE67FC",
         ],
         [
           "Next: MOV SP,[0800H]. Store its code at 0600.",
-          "التالي: MOV SP,[0800H]. خزّن كودها عند 0600.",
+          "التالي: MOV SP,[0800H]. خزّن كوده عند 0600.",
           "EB t:REG h:SP g:mod:00:* g:rm:110:0 g:rm:110:1",
           "D=1, W=1 gives 8B. MOD=00, REG=SP (100), R/M=110 (direct address): 00 100 110 = 26. Address 0800: 00 08. Code: 8B 26 00 08.",
           "D=1 وW=1 تعطي 8B. وMOD=00 وREG=SP (100) وR/M=110 (عنوان مباشر): 00 100 110 = 26. العنوان 0800: 00 08. الكود: 8B 26 00 08.",
@@ -1389,7 +1389,7 @@ const LV = {
         ],
         [
           "Last one: MOV [BX],CL. Store its code at 0600.",
-          "الأخيرة: MOV [BX],CL. خزّن كودها عند 0600.",
+          "الأخير: MOV [BX],CL. خزّن كوده عند 0600.",
           "EB t:REG h:CL g:mod:00:* g:rm:111:0 g:rm:111:1",
           "D=0, W=0 gives 88. MOD=00, REG=CL (001), R/M=BX (111): 00 001 111 = 0F. Code: 88 0F.",
           "D=0 وW=0 تعطي 88. وMOD=00 وREG=CL (001) وR/M=BX (111): 00 001 111 = 0F. الكود: 88 0F.",
@@ -1474,18 +1474,18 @@ const LV = {
       t: ["Final test", "الاختبار النهائي"],
       q: [
         ["With W=0, the REG code 100 means AH.", "عندما W=0 يعني الرمز 100 في REG المسجل AH.", true],
-        ["MOV CX,DX is written in machine code as 8B CA.", "الأمر MOV CX,DX كودها الآلي 8B CA.", true],
+        ["MOV CX,DX is written in machine code as 8B CA.", "الأمر MOV CX,DX كوده الآلي 8B CA.", true],
         ["The code 89 D8 is MOV AX,BX.", "الكود 89 D8 هو MOV AX,BX.", true],
         [
           "MOV SI,FC67H is written as BE FC 67.",
-          "الأمر MOV SI,FC67H كودها BE FC 67.",
+          "الأمر MOV SI,FC67H كوده BE FC 67.",
           false,
           "The value is stored low byte first: BE 67 FC.",
           "القيمة تُخزَّن بالبايت الأدنى أولاً: BE 67 FC.",
         ],
         [
           "MOV AL,[DI+80H] can use MOD=01.",
-          "الأمر MOV AL,[DI+80H] يمكن أن تستعمل MOD=01.",
+          "الأمر MOV AL,[DI+80H] يمكن أن يستعمل MOD=01.",
           false,
           "80H does not fit in a signed 8-bit displacement (it would mean -128), so MOD=10 is needed.",
           "القيمة 80H لا تناسب إزاحة 8 بت بإشارة (ستعني -128)، لذلك نحتاج MOD=10.",
@@ -1570,7 +1570,7 @@ const LV = {
   add(
     2,
     [
-      ["MOV DL,8C is written in machine code as B2 8C.", "الأمر MOV DL,8C كودها الآلي B2 8C.", true],
+      ["MOV DL,8C is written in machine code as B2 8C.", "الأمر MOV DL,8C كوده الآلي B2 8C.", true],
       ["The code BB 3E 94 loads BX with 943E.", "الكود BB 3E 94 يحمّل BX بالقيمة 943E.", true],
       [
         "After DL = 8C and DH = AF, the register DX = 8CAF.",
@@ -1743,7 +1743,7 @@ const LV = {
       ),
       T(
         "MOV SI,FC67H is written as BE FC 67.",
-        "الأمر MOV SI,FC67H كودها BE FC 67.",
+        "الأمر MOV SI,FC67H كوده BE FC 67.",
         false,
         "The value is stored low byte first: BE 67 FC.",
         "القيمة تُخزَّن بالبايت الأدنى أولاً: BE 67 FC.",
@@ -2047,7 +2047,7 @@ const SQ = {
   LV[1][2].s.push(
     S(
       "The important monitor commands are EB, EW, ER, IB/IW, OB/OW, MV, GO and ST: examine byte, examine word, examine register, input byte/word, output byte/word, move, go and step.",
-      "أوامر المراقب المهمة هي EB وEW وER وIB/IW وOB/OW وMV وGO وST، ومعناها: فحص بايت، فحص كلمة، فحص مسجّل، إدخال بايت أو كلمة، إخراج بايت أو كلمة، نقل، تشغيل، خطوة.",
+      "أوامر المراقب المهمة هي EB وEW وER وIB/IW وOB/OW وMV وGO وST، ومعناها: فحص بايت، فحص كلمة، فحص مسجل، إدخال بايت أو كلمة، إخراج بايت أو كلمة، نقل، تشغيل، خطوة.",
       "EB EW ER GO ST 4 5 6 8 9",
     ),
     S(
@@ -2163,7 +2163,7 @@ const SQ = {
     3,
     7,
     "Choose the MOD bits for each of the following instructions, then write its machine code:\n• MOV AL,[DI]\n• MOV AL,[DI+02H]\n• MOV AL,[DI+1000H]\nNote: in all of them R/M=101 means DI.",
-    "اختر قيمة MOD لكل أمر من الأوامر التالية، ثم اكتب كودها الآلي:\n• MOV AL,[DI]\n• MOV AL,[DI+02H]\n• MOV AL,[DI+1000H]\nملاحظة: في الثلاث تعني R/M=101 المسجل DI.",
+    "اختر قيمة MOD لكل أمر من الأوامر التالية، ثم اكتب كوده الآلي:\n• MOV AL,[DI]\n• MOV AL,[DI+02H]\n• MOV AL,[DI+1000H]\nملاحظة: في الأوامر الثلاثة تعني R/M=101 المسجل DI.",
   );
   E(
     3,
@@ -2175,7 +2175,7 @@ const SQ = {
     3,
     9,
     "Given the following hexadecimal values, write the instruction of each value:",
-    "اكتب الأمر الذي يمثله كل قيمة من القيم السداسية التالية:",
+    "اكتب الأمر الذي تمثله كل قيمة من القيم السداسية التالية:",
   );
   X(3, 10, "Write the code of the following instructions:", "اكتب الكود الآلي للأوامر التالية:");
   X(
@@ -2205,7 +2205,7 @@ const SQ = {
     s: [
       S(
         "Goal: every MOV is encoded with the same six steps. Learn them once and use them in every exercise. You can open them any time from the Tables button, in the STEPS tab.",
-        "الهدف: كل أمر MOV تُرمَّز بنفس الخطوات الست. احفظها مرة واحدة واستعملها في كل تمرين. وتجدها دائماً في زر الجداول تحت تبويب «الخطوات».",
+        "الهدف: كل أمر MOV يُرمَّز بنفس الخطوات الست. احفظها مرة واحدة واستعملها في كل تمرين. وتجدها دائماً في زر الجداول تحت تبويب «الخطوات».",
         "t:ALG",
       ),
       S(
@@ -2259,7 +2259,7 @@ const SQ = {
         "Goal: write the code of " +
           I("MOV CH,[0900H]") +
           ". Then flip its direction and widen it to 16 bits.",
-        "الهدف: اكتب كود الأمر " + I("MOV CH,[0900H]") + ". ثم اقلب اتجاهها وبعدها وسّعها إلى 16 بت.",
+        "الهدف: اكتب كود الأمر " + I("MOV CH,[0900H]") + ". ثم اقلب اتجاهه وبعد ذلك وسّعه إلى 16 بت.",
         "r:CX r:DX b:8A-2E-00-09",
       ),
       S(
@@ -2560,6 +2560,16 @@ function tmXr(it, lv) {
   const v = XP[lv + "." + LV[lv].indexOf(it)];
   return v > 0 && v < it.s.length ? v : 0;
 }
+/* brings the lesson into view: the board near the middle, and when there is room also the display above it and the last key row */
+function tmVw() {
+  const w = g("tmw").getBoundingClientRect(),
+    k = g("keys").getBoundingClientRect(),
+    d = g("dsp").getBoundingClientRect(),
+    H = innerHeight;
+  let y = w.top + w.height / 2 - H / 2;
+  if (k.height && k.bottom - d.top + 16 <= H) y = Math.min(Math.max(y, k.bottom + 10 - H), d.top - 6);
+  scrollTo({ top: Math.max(0, scrollY + y), behavior: "smooth" });
+}
 function tmP(it, lv) {
   tmW = 0;
   tmWg$h();
@@ -2567,7 +2577,7 @@ function tmP(it, lv) {
   PL = { it, i: tmXr(it, lv2), ok: 0, lk: 0, dd: {}, lv: lv2 };
   g("tmw").classList.add("ls");
   tmSt();
-  g("tmw").scrollIntoView({ behavior: "smooth", block: "center" });
+  tmVw();
 }
 function tkLn(on) {
   const d = g("tkln");
@@ -3257,7 +3267,7 @@ function tmRt() {
   };
   g("tmw").classList.add("ls");
   tmSt();
-  g("tmw").scrollIntoView({ behavior: "smooth", block: "center" });
+  tmVw();
 }
 /* end of a practice round (retry of the missed questions): no pass/fail, nothing is unlocked */ function tmRe(
   p,
@@ -3837,7 +3847,7 @@ g("tmv").addEventListener("click", (e) => {
         ),
         S(
           "The Registers panel shows the same flags: a lit name means that flag is 1.",
-          "تعرض لوحة السجلات الـflags نفسها: الاسم المضاء يعني أن الـflag يساوي 1.",
+          "تعرض لوحة المسجلات الـflags نفسها: الاسم المضاء يعني أن الـflag يساوي 1.",
           "f:CF f:PF f:AF f:ZF f:SF f:OF",
         ),
         S(
@@ -4036,7 +4046,7 @@ g("tmv").addEventListener("click", (e) => {
         ),
         S(
           "Step 7: now add 59. Press RESET, EB, 604, NEXT. Type ⟦04, NEXT, 59, NEXT|ADD AL,59⟧ over the old HLT, then ⟦CC, NEXT|HLT⟧.",
-          "7) الآن نضيف 59. اضغط RESET ثم EB ثم 604 ثم NEXT. اكتب ⟦04 ثم NEXT ثم 59 ثم NEXT|ADD AL,59⟧ فوق HLT القديمة، ثم ⟦CC ثم NEXT|HLT⟧.",
+          "7) الآن نضيف 59. اضغط RESET ثم EB ثم 604 ثم NEXT. اكتب ⟦04 ثم NEXT ثم 59 ثم NEXT|ADD AL,59⟧ فوق HLT القديم، ثم ⟦CC ثم NEXT|HLT⟧.",
           "RESET EB 6 0 4 NEXT 0 4 NEXT 5 9 NEXT C C NEXT",
         ),
         S(
@@ -4235,7 +4245,7 @@ g("tmv").addEventListener("click", (e) => {
         ),
         X(
           "Open FL: press ER, then D. CF and SF are lit in the Registers panel.",
-          "افتح FL: اضغط ER ثم D. يضيء CF وSF في لوحة السجلات.",
+          "افتح FL: اضغط ER ثم D. يضيء CF وSF في لوحة المسجلات.",
           "ER D f:CF f:SF",
           "ER, then D (the key labelled FL).",
           "ER ثم D (المفتاح المكتوب عليه FL).",
@@ -5390,7 +5400,7 @@ g("tmv").addEventListener("click", (e) => {
       s: [
         S(
           "XCHG exchanges the content of two operands. XCHG AX,BX swaps AX and BX in one instruction.",
-          "الأمر XCHG يبدّل محتوى معاملين. فالأمر XCHG AX,BX يبدّل AX وBX بتعليمة واحدة.",
+          "الأمر XCHG يبدّل محتوى معاملين. فالأمر XCHG AX,BX يبدّل AX وBX بأمر واحد.",
           "r:AX r:BX",
         ),
         S(
@@ -5403,7 +5413,7 @@ g("tmv").addEventListener("click", (e) => {
         ),
         S(
           "Without XCHG you need a third register: MOV CX,AX then MOV AX,BX then MOV BX,CX. XCHG does it in one step.",
-          "بدون XCHG نحتاج مسجلاً ثالثاً: MOV CX,AX ثم MOV AX,BX ثم MOV BX,CX. أما XCHG فينفذها بخطوة واحدة.",
+          "بدون XCHG نحتاج مسجلاً ثالثاً: MOV CX,AX ثم MOV AX,BX ثم MOV BX,CX. أما XCHG فينفّذ التبديل بخطوة واحدة.",
           "r:AX r:BX r:CX",
         ),
         S("XCHG does not affect the flags.", "الأمر XCHG لا يؤثر في الـflags.", "r:FL"),
@@ -6870,7 +6880,7 @@ tmS();
     C("RCR and RCL", "الأمران RCR وRCL", [
       S(
         "RCR and RCL rotate through CF: CF is part of the loop. The old CF enters the register and the bit that leaves becomes the new CF.",
-        "الأمران RCR وRCL يدوّران عبر CF فيكون جزءاً من الحلقة: قيمة CF القديمة تدخل الرجستر، والبت الخارج يصير CF الجديد.",
+        "الأمران RCR وRCL يدوّران عبر CF فيكون جزءاً من الحلقة: قيمة CF القديمة تدخل المسجل، والبت الخارج يصير CF الجديد.",
       ),
       D(
         "CF = 1, AL = 34 and RCR AL,1 was executed. Tap AX: CF entered from the left, AL = 9A and CF = 0.",
@@ -7347,7 +7357,7 @@ tmS();
     C("JMP and labels", "الأمر JMP والـLabels", [
       S(
         "Goal: make the program skip one instruction every time, without testing anything. For this we use JMP, an unconditional jump: it always jumps, whatever the flags are. We will follow this program line by line.",
-        "الهدف: أن يتخطى البرنامج تعليمة معينة في كل مرة دون فحص أي شرط. لذلك نستعمل JMP وهي قفزة غير مشروطة: تقفز دائماً مهما كانت قيم الـflags. سنتابع هذا البرنامج سطراً سطراً.",
+        "الهدف: أن يتخطى البرنامج أمراً معيناً في كل مرة دون فحص أي شرط. لذلك نستعمل JMP وهي قفزة غير مشروطة: تقفز دائماً مهما كانت قيم الـflags. سنتابع هذا البرنامج سطراً سطراً.",
         CODE1,
       ),
       Ln(
@@ -7363,23 +7373,23 @@ tmS();
       Ln(
         3,
         "Line 3: MOV AL,2 (B0 02) is exactly 2 bytes long, so it is the instruction that gets skipped. It never runs, so AL is not overwritten and stays 1.",
-        "السطر 3: الأمر MOV AL,2 (البايتات B0 02) طوله بايتان بالضبط، فهو التعليمة التي يتم تخطيها. لا يُنفَّذ أبداً فلا تُكتب القيمة 2 في AL ويبقى AL = 1.",
+        "السطر 3: الأمر MOV AL,2 (البايتات B0 02) طوله بايتان بالضبط، فهو الأمر الذي يتم تخطيه. لا يُنفَّذ أبداً فلا تُكتب القيمة 2 في AL ويبقى AL = 1.",
       ),
       Ln(
         4,
         "Line 4: END: is a label, not an instruction. It has no bytes; it only names the place where the program continues.",
-        "السطر 4: END: هو Label وليس تعليمة. لا بايتات له، بل يسمّي المكان الذي يتابع منه البرنامج.",
+        "السطر 4: END: هو Label وليس أمراً. لا بايتات له، بل يسمّي المكان الذي يتابع منه البرنامج.",
       ),
       Ln(
         5,
         "Line 5: HLT (F4) stops the program with AL = 1. In real programs JMP is used to go back to the start of a loop or to jump over a block of code. Tap Hex to see all the bytes.",
-        "السطر 5: الأمر HLT (البايت F4) يوقف البرنامج وAL = 1. في البرامج الحقيقية تُستعمل JMP للعودة إلى بداية حلقة أو لتخطي مقطع كامل. اضغط على Hex لترى كل البايتات.",
+        "السطر 5: الأمر HLT (البايت F4) يوقف البرنامج وAL = 1. في البرامج الحقيقية يُستعمل JMP للعودة إلى بداية حلقة أو لتخطي مقطع كامل. اضغط على Hex لترى كل البايتات.",
       ),
     ]),
     C("Conditional jumps", "القفزات المشروطة", [
       S(
         "A conditional jump does not decide by itself. It reads a flag that the previous instruction has just set. If the condition is true it jumps; otherwise the next instruction runs.",
-        "القفزة المشروطة لا تقرر بنفسها، بل تقرأ flag ضبطته التعليمة السابقة للتو. إذا تحقق الشرط تقفز، وإلا تُنفَّذ التعليمة التالية.",
+        "القفزة المشروطة لا تقرر بنفسها، بل تقرأ flag ضبطه الأمر السابق للتو. إذا تحقق الشرط تقفز، وإلا يُنفَّذ الأمر التالي.",
       ),
       S(
         "JZ jumps if ZF = 1 (the last result was zero) and JNZ if ZF = 0. JC jumps if CF = 1 (carry or borrow) and JNC if CF = 0.",
@@ -7411,7 +7421,7 @@ tmS();
       Ln(
         3,
         "Line 3: DEC AL (FE C8) subtracts 1, so AL = 0. A zero result sets ZF = 1. This flag will be tested by the next line, so no arithmetic instruction should come in between.",
-        "السطر 3: الأمر DEC AL (البايتات FE C8) يطرح 1 فيصير AL = 0. النتيجة الصفرية تضبط ZF = 1. سيفحص السطر التالي هذا الـflag، لذلك لا يجوز أن تفصل بينهما تعليمة حسابية.",
+        "السطر 3: الأمر DEC AL (البايتات FE C8) يطرح 1 فيصير AL = 0. النتيجة الصفرية تضبط ZF = 1. سيفحص السطر التالي هذا الـflag، لذلك لا يجوز أن يفصل بينهما أمر حسابي.",
       ),
       Ln(
         4,
@@ -7474,7 +7484,7 @@ tmS();
       Ln(
         7,
         "Line 7: MOV AL,BL (8A C3) runs only after the fourth round, when ZF = 1 made JNZ fall through. It copies the result: AL = 14 hex = 20 decimal = 4×5.",
-        "السطر 7: الأمر MOV AL,BL (البايتات 8A C3) لا يُنفَّذ إلا بعد الدورة الرابعة، عندما جعل ZF = 1 الأمر JNZ لا يقفز. ينسخ النتيجة: AL = 14 hex = 20 بالعشري = 4×5.",
+        "السطر 7: الأمر MOV AL,BL (البايتات 8A C3) لا يُنفَّذ إلا بعد الدورة الرابعة، عندما يصير ZF = 1 فلا يقفز الأمر JNZ. ينسخ النتيجة: AL = 14 hex = 20 بالعشري = 4×5.",
       ),
       Ln(8, "Line 8: HLT (F4) stops the program.", "السطر 8: الأمر HLT (البايت F4) يوقف البرنامج."),
       S(
@@ -7594,7 +7604,7 @@ tmS();
         ],
         [
           "In a conditional jump, if the condition is not met, the CPU does not jump and runs the next instruction.",
-          "في القفزة المشروطة، إذا لم يتحقق الشرط فلا يقفز المعالج وينفّذ التعليمة التي تليها مباشرة.",
+          "في القفزة المشروطة، إذا لم يتحقق الشرط فلا يقفز المعالج وينفّذ الأمر الذي يليها مباشرة.",
           true,
           "The jump is ignored and the program continues in order.",
           "تُهمَل القفزة ويتابع البرنامج بالترتيب.",

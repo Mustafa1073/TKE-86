@@ -1,4 +1,4 @@
-const V='m86-v33';
+const V='m86-v34';
 /* what the pages need to work offline. The other icons are used only by the system when the app is installed (online), so they are not
    downloaded for every visitor; the fetch handler below still caches them if they are requested */
 const CORE=['./','index.html','styles.css','core.js','edu.js','asm.js','lab.js','manifest.webmanifest',
