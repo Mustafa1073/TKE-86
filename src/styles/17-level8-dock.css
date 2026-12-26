@@ -100,7 +100,7 @@ html[data-theme="light"]:root:root:root #ed8bar button {
   color: var(--fg);
 }
 html[data-theme="light"] #ed8bar :not([data-d="asr"]) > i {
-  background: #f6f7fd;
+  background: #f8f9fb;
   border-color: var(--bd);
   box-shadow: 0 4px 0 var(--bd-ui);
 }

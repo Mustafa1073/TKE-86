@@ -363,7 +363,7 @@ html:root[data-theme="light"] #bfv .bfsp option {
 }
 /* Assembly editor, light theme: status bar and help box */
 html:root:root:root:root:root:root:root[data-theme="light"][data-view="asm"] .card.asm #ides {
-  background: linear-gradient(145deg, #f6f7fd, #e6e9f6);
+  background: linear-gradient(145deg, #f1f3f8, #e2e6f0);
   border-color: #d5d9ee;
   color: #4a5180;
 }

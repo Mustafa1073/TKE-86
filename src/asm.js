@@ -55,7 +55,7 @@
     " ",
   );
   const NI = "Type an instruction · Tab completes",
-    NA = "اكتب أمراً · Tab يكمل";
+    NA = "\u2067اكتب أمراً · Tab يكمل\u2069";
   let cur = null;
   const labels = () => {
     const o = [],

@@ -307,7 +307,7 @@
 
 /* What's new: editor preview in light mode */
 html[data-theme="light"] #nw .nwapp {
-  background: #fff;
+  background: var(--cd);
   color: #1c2340;
   border-color: #e5e9f3;
   box-shadow: 0 10px 24px #1c23401f;
