@@ -107,8 +107,11 @@
 #bfv .on::after {
   opacity: 1;
 }
-#bfv .on {
+#bfv :is(.bfb, .bfc).on {
   color: #2a1305;
+}
+#bfv .bff.on {
+  color: var(--fg, #e4ecfa);
 }
 #bfv .bfl {
   position: absolute;
@@ -118,6 +121,11 @@
   letter-spacing: 0;
   opacity: 0.75;
   white-space: nowrap;
+}
+#bfv .bfl.ch {
+  color: var(--accent-text, #fb923c);
+  font-weight: 800;
+  opacity: 1;
 }
 #bfv.nt *,
 #bfv.rm * {
@@ -178,8 +186,14 @@
   gap: 8px;
   margin-top: 4px;
 }
-#bfv .bfk .bfct {
-  margin-inline-end: auto;
+#bfv .bfk:empty {
+  display: none;
+}
+#bfv .bfct {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 11px;
+  letter-spacing: 0;
 }
 #bfv .bfa {
   position: absolute;

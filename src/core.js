@@ -3492,6 +3492,10 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
             "A clearer Stack view: values pile up on each other and SP moves with them",
             "عرض أوضح للـStack: القيم تتراكم فوق بعضها ومؤشر SP يتحرك معها",
           ],
+          [
+            "Clearer bit movement: digits stay upright, changed bits turn over and stay marked",
+            "حركة أوضح للبتات: الأرقام لا تنقلب رأساً على عقب، والبتات المتغيرة تبقى معلّمة",
+          ],
         ],
         s: [
           [
@@ -4233,7 +4237,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   P.id = "bfv";
   P.hidden = true;
   P.innerHTML =
-    "<div class=bfh><span class=bft></span><button type=button class=bfx aria-label=Close>×</button></div><div class=bfrow></div><div class=bfn><span class=bff data-f=ZF><i></i>ZF</span><span class=bff data-f=SF><i></i>SF</span><span class=bff data-f=PF><i></i>PF</span></div><div class=bfrd><span class=rb></span><span class=rh></span><span class=rd></span></div><div class=bfe></div><div class=bfo><span class=bfbt><button type=button class=bfre></button> <button type=button class=bfsk></button></span><label class=bfsl><span></span><select class=bfsp><option value=.5>0.5x<option value=1>1x<option value=2>2x</select></label></div><div class=bfk><span class=bfct></span></div><div class=bfa aria-live=polite></div>";
+    "<div class=bfh><span class=bft></span><span class=bfct></span><button type=button class=bfx aria-label=Close>×</button></div><div class=bfrow></div><div class=bfn><span class=bff data-f=ZF><i></i>ZF</span><span class=bff data-f=SF><i></i>SF</span><span class=bff data-f=PF><i></i>PF</span></div><div class=bfrd><span class=rb></span><span class=rh></span><span class=rd></span></div><div class=bfe></div><div class=bfo><span class=bfbt><button type=button class=bfre></button> <button type=button class=bfsk></button></span><label class=bfsl><span></span><select class=bfsp><option value=.5>0.5x<option value=1>1x<option value=2>2x</select></label></div><div class=bfk></div><div class=bfa aria-live=polite></div>";
   $("fl").after(P);
   /* discoverability: one calm hint line (until the first tap on a register) + a small lit-square badge on the register the last instruction changed */ const HN =
     document.createElement("div");
@@ -4274,7 +4278,15 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     S0 = null,
     tm = [],
     curOp = "",
-    lastLbl = "";
+    lastLbl = "",
+    labs = [] /* the name under each bit */,
+    chg = -1; /* how many bits the last plain instruction changed, -1 = a shift or rotate */
+  const doneT = () => {
+    ct.textContent =
+      chg < 0
+        ? T("DONE", "تم")
+        : T(chg + (chg == 1 ? " bit changed" : " bits changed"), "تغيّر: " + chg);
+  };
   /* bursts of instructions: render only the last one, once */ const defer = (f) => {
     dfn = f;
     if (!dtm)
@@ -4380,11 +4392,13 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         X(l, x, y);
         l.textContent = t;
         row.appendChild(l);
+        return l;
       };
+    labs = [];
     for (let i = 0; i < w; i++) {
       const p = bpt(i);
       if (prof != "lite") mk("bfso", p, dd);
-      lab(
+      labs[i] = lab(
         FLB && w == 16 ? FLN[w - 1 - i] || "\u00B7" : "D" + (w - 1 - i),
         p[0] - (pitch - dd) / 2,
         p[1] + dd + 1,
@@ -4425,9 +4439,11 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         setBit(e, b[i]);
         X(e, ...bpt(i));
         e.style.opacity = 1;
+        e.style.zIndex = "";
       }
       spare = pool[w];
       spare.style.opacity = 0;
+      spare.style.zIndex = "";
       setBit(cfEl, c);
       X(cfEl, ...cpt());
       cfEl.style.opacity = 1;
@@ -4446,6 +4462,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           : "AHCHDHBH".substr((R.rm - 4) * 2, 2);
   const tileOf = () => (R.addr >= 0 ? -1 : MAP.indexOf(R.w ? R.rm : R.rm & 3));
   const setTxt = () => {
+    ex.dir = LG == "ar" ? "rtl" : "ltr";
     ex.textContent = curOp
       ? T(EX[curOp][0], EX[curOp][1])
       : ex.dataset.h
@@ -4495,7 +4512,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     S = null;
     layout(f.bits, f.cf);
     flags(f.fl);
-    ct.textContent = T("DONE", "تم");
+    doneT();
     announce();
   }
   /* any rendering error: show the final state statically, drop to the simple profile, never block the program */ function fail(
@@ -4542,6 +4559,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       finish();
       setProf();
       vw2 = null;
+      chg = -1;
       curOp = op;
       ex.dataset.h = "";
       const steps = bitFlowCore.buildEvents(op, count, width, before, after),
@@ -4585,7 +4603,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     if (!S) return;
     const s = S.steps[S.k],
       n = S.steps.length;
-    ct.textContent = T("STEP ", "الخطوة ") + (S.k + 1) + "/" + n;
+    ct.textContent = n > 1 ? T("STEP ", "الخطوة ") + (S.k + 1) + "/" + n : "";
     doStep(s, () => {
       if (!S) return;
       S.k++;
@@ -4623,6 +4641,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const endStep = (p, no, sp, cb) => {
     occ = no;
     spare = sp;
+    for (const e of pool) e.style.zIndex = "";
     cur = p.nc;
     cfv = p.cfn;
     readout(p.nc);
@@ -4708,12 +4727,13 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const kfWave = (a, b, g) => {
     const dx = b[0] - a[0],
       dy = b[1] - a[1],
-      lift = dd * (0.55 + 0.1 * Math.min(Math.hypot(dx, dy) / pitch, 6)),
+      /* low hop; almost flat under the CF box, higher when the bit goes to the other row */
+      lift = dy ? dd * 0.9 : left && b[1] == y0 && b[0] < cfs ? 3 : dd * 0.3,
       sg = dx < 0 ? -1 : 1;
     /* smooth arc: sine lift, light tilt, soft landing squash */ return TPL.map((k) => {
       const s = Math.sin(Math.PI * k.t),
         u = k.t > 0.8 ? Math.sin((Math.PI * (k.t - 0.8)) / 0.2) ** 2 : 0,
-        sc = 1 + 0.1 * s;
+        sc = 1 + 0.05 * s;
       return {
         offset: k.t,
         transform:
@@ -4722,7 +4742,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           "px," +
           (a[1] + dy * k.p - lift * s) +
           "px,0) rotate(" +
-          sg * 6 * s +
+          sg * 3 * s +
           "deg) scale(" +
           sc * k.sx * (1 + 0.04 * u) +
           "," +
@@ -4732,23 +4752,32 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       };
     });
   };
-  const kfPath = (a, b, bx, n, shrink, fade, spin) =>
-    Array.from({ length: n }, (_, i) => {
-      const t = i / (n - 1),
+  /* to CF: straight, the digit stays upright and grows to the size of the CF box */ const kfPath = (a, b) =>
+    Array.from({ length: 28 }, (_, i) => {
+      const t = i / 27,
         u = ease(t);
       return {
         offset: t,
+        opacity: 1,
         transform:
           "translate3d(" +
-          (a[0] + (b[0] - a[0]) * u + bx * Math.sin(Math.PI * u)) +
+          (a[0] + (b[0] - a[0]) * u) +
           "px," +
           (a[1] + (b[1] - a[1]) * u) +
-          "px,0) rotate(" +
-          (spin || 0) * u +
-          "deg) scale(" +
-          (shrink ? 1 - 0.3 * u : 1) +
+          "px,0) scale(" +
+          (1 + 0.2 * u) +
           ")",
-        ...(fade ? { opacity: t < 0.7 ? 1 : 1 - (t - 0.7) / 0.3 } : {}),
+      };
+    });
+  /* the old CF: along the free strip beside the register, then into its place */ const kfRail = (a, b) =>
+    Array.from({ length: TN }, (_, i) => {
+      const t = i / (TN - 1),
+        u = ease(t);
+      return {
+        offset: t,
+        opacity: i ? 1 : 0,
+        transform:
+          "translate3d(" + (a[0] + (b[0] - a[0]) * u) + "px," + (a[1] + (b[1] - a[1]) * u ** 4) + "px,0)",
       };
     });
   const kfUnder = (a, b) => {
@@ -4795,12 +4824,13 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       oel = occ[out],
       x0 = bpt(out),
       cx = cpt(),
+      ci = cx.map((v) => v + (cfs - dd) / 2) /* a bit in the middle of the CF box */,
       T1 = 260 / sp,
+      T2 = T1 + 110 / sp /* the outgoing bit leaves first, then the others move */,
       Dm = 640 / sp,
       Da = 560 / sp,
       Du = 860 / sp,
       st = Math.min(55, 280 / Math.max(1, mv.length - 1)) / sp,
-      bx = left ? dd * 0.6 : -dd * 0.6,
       rot = fill && fill.kind == "rotated",
       thr = fill && fill.kind == "carry-in",
       tr = (q, k) => "translate3d(" + q[0] + "px," + q[1] + "px,0) scale(" + k + ")";
@@ -4813,7 +4843,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       const el = occ[m.from],
         a = bpt(m.from),
         b = bpt(m.to),
-        d = T1 + j * st;
+        d = T2 + j * st;
       no[m.to] = el;
       X(el, ...b);
       anim(el, kfWave(a, b), { duration: Dm, delay: d });
@@ -4828,46 +4858,49 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       const xf = bpt(fill.index),
         c = spare;
       X(oel, ...xf);
+      oel.style.zIndex = 3;
       anim(oel, kfUnder(x0, xf), { duration: Du, delay: T1 });
       no[fill.index] = oel;
       /* outgoing bit under the register to the far end */ setBit(c, fill.value);
       c.style.opacity = 0;
-      X(c, ...cx);
-      anim(c, kfPath(x0, cx, bx, 28, 1, 1, 180), { duration: Da, delay: T1 });
+      c.style.zIndex = 4;
+      X(c, ...ci);
+      anim(c, kfPath(x0, ci), { duration: Da, delay: T1, fill: "none" });
       ns = c;
       end = Math.max(end, T1 + Du);
-    } /* copy flies to CF and fades */ else {
-      X(oel, ...cx);
+    } /* a copy goes to CF */ else {
+      X(oel, ...ci);
       oel.style.opacity = 0;
-      anim(oel, kfPath(x0, cx, bx, 28, 1, 1, 180), { duration: Da, delay: T1 });
+      oel.style.zIndex = 4;
+      anim(oel, kfPath(x0, ci), { duration: Da, delay: T1 });
       if (thr) {
         const c = spare,
           xf = bpt(fill.index);
         setBit(c, fill.value);
         c.style.opacity = 1;
         X(c, ...xf);
-        anim(c, kfUnder(cx, xf), { duration: Du, delay: T1 });
+        c.style.zIndex = 3;
+        anim(c, kfRail(ci, xf), { duration: Du, delay: T1 });
+        anim(cfEl, [{ opacity: 1 }, { opacity: 0.3 }], { duration: 200 / sp, delay: T1, fill: "none" }, 1);
         no[fill.index] = c;
         end = Math.max(end, T1 + Du);
-      } /* old CF bit exits under the register */ else if (fill) {
+      } /* the old CF enters at the other end */ else if (fill) {
         const c = spare,
           xf = bpt(fill.index),
           sa = fill.kind == "sign-copy",
-          ds = (sa ? 420 : 320) / sp,
-          d0 = Math.max(T1 + Da * 0.5, T1 + (mv.length ? (mv.length - 1) * st + Dm * 0.55 : 0));
+          ds = (sa ? 420 : 480) / sp,
+          /* SAR: the sign bit stays and a copy of it moves on. Shift: a 0 comes in from the edge behind the last bit */
+          d0 = sa ? T2 : T2 + mv.length * st + Dm * 0.2,
+          xe = [xf[0] + (left ? 0.7 : -0.7) * pitch, xf[1]];
         setBit(c, fill.value);
         c.style.opacity = 1;
         X(c, ...xf);
         anim(
           c,
           sa
-            ? [
-                { offset: 0, opacity: 0, transform: tr(xf, 0.6) },
-                { offset: 0.65, opacity: 1, transform: tr(xf, 1.08) },
-                { offset: 1, opacity: 1, transform: tr(xf, 1) },
-              ]
+            ? [{ transform: tr(xf, 1) }, { offset: 0.45, transform: tr(xf, 1.12) }, { transform: tr(xf, 1) }]
             : [
-                { opacity: 0, transform: tr(xf, 0.85) },
+                { opacity: 0, transform: tr(xe, 0.8), easing: "cubic-bezier(.2,.8,.2,1)" },
                 { opacity: 1, transform: tr(xf, 1) },
               ],
           { duration: ds, delay: d0 },
@@ -4876,27 +4909,30 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         end = Math.max(end, d0 + ds);
       }
     }
-    at(() => {
-      if (!S) return;
-      setBit(cfEl, p.cfn);
-      const r = rp[ri++ % 2];
-      X(r, ...cx);
-      anim(
-        r,
-        [
-          { transform: tr(cx, 0.8), opacity: 0.5 },
-          { transform: tr(cx, 1.9), opacity: 0 },
-        ],
-        { duration: 600 / sp, easing: "ease-out" },
-        1,
-      );
-      /* ripple ring from a 2-node pool */ anim(
-        cfEl,
-        [{ transform: tr(cx, 1) }, { transform: tr(cx, 1.14) }, { transform: tr(cx, 1) }],
-        { duration: 420 / sp, easing: "ease-in-out" },
-        1,
-      );
-    }, T1 + Da);
+    at(
+      () => {
+        if (!S) return;
+        setBit(cfEl, p.cfn);
+        const r = rp[ri++ % 2];
+        X(r, ...cx);
+        anim(
+          r,
+          [
+            { transform: tr(cx, 0.8), opacity: 0.5 },
+            { transform: tr(cx, 1.9), opacity: 0 },
+          ],
+          { duration: 600 / sp, easing: "ease-out" },
+          1,
+        );
+        /* ripple ring from a 2-node pool */ anim(
+          cfEl,
+          [{ transform: tr(cx, 1) }, { transform: tr(cx, 1.14) }, { transform: tr(cx, 1) }],
+          { duration: 420 / sp, easing: "ease-in-out" },
+          1,
+        );
+      },
+      T1 + Da - 30 / sp,
+    );
     at(
       () => {
         if (!S) return;
@@ -4953,6 +4989,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     finish();
     setProf();
     vw2 = null;
+    chg = -1;
     P.hidden = false;
     FLB = i == 13;
     build(16, 1, 1);
@@ -5013,18 +5050,21 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         fl = flOf(f1);
       let n = 0;
       for (let k = 0; k < 16; k++) if (((v0 ^ v1) >> k) & 1) n++;
+      chg = n;
+      /* the names of the changed bits stay marked until the next instruction */
+      labs.forEach((l, k) => l.classList.toggle("ch", !!(((v0 ^ v1) >> (15 - k)) & 1)));
       S0 = { hex: hx(v1, 4), cf: f1 & 1, fl, sh: true };
       layout(bitsOf(v0, 16), f0 & 1);
       flags(flOf(f0));
       if (inst || (!n && (f0 & 1) == (f1 & 1))) {
         layout(fb, f1 & 1);
         flags(fl);
-        ct.textContent = T("DONE", "تم");
+        doneT();
         announce();
         return;
       }
       S = { steps: [0], k: 0, final: { bits: fb, cf: f1 & 1, fl } };
-      ct.textContent = T(n + " bits changed", n + " بت تغيّر");
+      doneT();
       at(() => doChange(v0, v1, f0, f1), (fx() ? 350 : 100) / speed);
     } catch (e) {
       fail(e);
@@ -5035,11 +5075,12 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       b = bitsOf(v1, 16),
       sp = speed,
       idx = [];
-    for (let i = 0; i < 16; i++) if (a[i] != b[i]) idx.push(i);
+    /* from D0 upwards, the way a carry travels */
+    for (let i = 15; i >= 0; i--) if (a[i] != b[i]) idx.push(i);
     const c1 = f1 & 1,
       cfc = (f0 & 1) != c1,
-      D = 520 / sp,
-      st = Math.min(40, 260 / Math.max(1, idx.length - 1)) / sp,
+      D = 560 / sp,
+      st = Math.min(55, 420 / Math.max(1, idx.length - 1)) / sp,
       fl = flOf(f1);
     const done = () => {
       if (!S) return;
@@ -5048,7 +5089,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       readout(b);
       flags(fl);
       S = null;
-      ct.textContent = T("DONE", "تم");
+      doneT();
       announce();
     };
     if (rmo()) {
@@ -5064,13 +5105,21 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     }
     const tr = (p, k) => "translate3d(" + p[0] + "px," + p[1] + "px,0) scale(" + k + ")",
       flip = (el, p, nv, d) => {
+        /* the tile turns over like a card; the new digit is on its other side */
+        const at_ = "translate3d(" + p[0] + "px," + p[1] + "px,0) perspective(" + dd * 6 + "px) ",
+          k = (o, deg, sc, e) => ({
+            offset: o,
+            transform: at_ + "rotateX(" + deg + "deg) scale(" + sc + ")",
+            easing: e,
+          });
         anim(
           el,
           [
-            { offset: 0, transform: tr(p, 1), opacity: 1 },
-            { offset: 0.4, transform: tr(p, 0.5), opacity: 0.15 },
-            { offset: 0.7, transform: tr(p, 1.14), opacity: 1 },
-            { offset: 1, transform: tr(p, 1), opacity: 1 },
+            k(0, 0, 1, "ease-in"),
+            k(0.4, 90, 1.08, "step-end"),
+            k(0.401, -90, 1.08, "ease-out"),
+            k(0.78, 0, 1.12, "ease-in-out"),
+            k(1, 0, 1),
           ],
           { duration: D, delay: d },
         );
