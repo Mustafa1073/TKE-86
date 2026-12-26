@@ -695,38 +695,58 @@
 #nw .nbtn svg {
   color: var(--k);
 }
-/* stack */
+/* stack: three values drop in one above the other, then leave from the top (last in, first out); SP follows them */
 #nw .nstk {
   gap: 18px;
 }
-#nw .nstk > code {
-  padding: 4px 10px;
-  border: 1px solid var(--k);
-  border-radius: 7px;
-  color: var(--k);
+#nw .nsc {
+  display: grid;
+  gap: 8px;
+}
+#nw .nsc code {
+  padding: 3px 14px;
+  border-radius: 99px;
+  background: var(--k);
+  color: var(--bg);
+  text-align: center;
+}
+#nw .nsc code + code {
+  opacity: 0.3;
+}
+#nw .nss {
+  position: relative;
+  padding-right: 32px;
 }
 #nw .nstk p {
   display: grid;
-  grid-template-columns: 40px 64px 20px;
+  grid-template-columns: 38px 84px;
   align-items: center;
   gap: 8px;
-  margin: 4px 0;
-  font: 700 13px/1.9 var(--mono);
+  height: 26px;
+  margin: 0 0 4px;
+  font: 700 13px/1 var(--mono);
+}
+#nw .nstk p:nth-child(3) {
+  margin: 0;
 }
 #nw .nstk s {
   color: var(--fg2);
 }
 #nw .nstk i {
-  border: 1.5px solid var(--bd-ui);
-  border-radius: 6px;
-  background: var(--bg);
+  box-sizing: border-box;
+  height: 26px;
+  border: 1.5px solid var(--k);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--k) 16%, var(--bg));
+  font: 800 14px/23px var(--mono);
   text-align: center;
 }
-#nw .nstk .in i {
-  border-color: var(--k);
-}
-#nw .nstk b {
+#nw .nss b {
+  position: absolute;
+  top: 0;
+  right: 0;
   color: var(--k);
+  font: 800 13px/26px var(--mono);
 }
 /* colours of the light mode */
 #nw .ntone i {
@@ -930,8 +950,23 @@
   html:not(.lite) #nw .nbars i {
     animation: nwGrow 0.7s ease-out backwards;
   }
-  html:not(.lite) #nw .nstk .in {
-    animation: nwPush 0.45s 0.35s ease-out backwards;
+  html:not(.lite) #nw .nstk :is(i, b, code) {
+    animation: nwPush1 6.5s 0.4s ease-out infinite backwards;
+  }
+  html:not(.lite) #nw .nstk p:nth-child(2) i {
+    animation-name: nwPush2;
+  }
+  html:not(.lite) #nw .nstk p:nth-child(1) i {
+    animation-name: nwPush3;
+  }
+  html:not(.lite) #nw .nstk .nss b {
+    animation-name: nwSp;
+  }
+  html:not(.lite) #nw .nstk .nsc code {
+    animation-name: nwOpPush;
+  }
+  html:not(.lite) #nw .nstk .nsc code + code {
+    animation-name: nwOpPop;
   }
   html:not(.lite) #nw .res i,
   html:not(.lite) #nw .nstr .to i {
@@ -952,10 +987,101 @@
     transform: scaleX(0);
   }
 }
-@keyframes nwPush {
-  from {
+@keyframes nwPush1 {
+  0% {
     opacity: 0;
-    transform: translateY(-14px);
+    transform: translateY(-30px);
+  }
+  9%,
+  83% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@keyframes nwPush2 {
+  0%,
+  11% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  20%,
+  73% {
+    opacity: 1;
+    transform: none;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@keyframes nwPush3 {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  31%,
+  63% {
+    opacity: 1;
+    transform: none;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@keyframes nwSp {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  6%,
+  11%,
+  84% {
+    opacity: 1;
+    transform: translateY(60px);
+  }
+  17%,
+  22%,
+  77% {
+    transform: translateY(30px);
+  }
+  28%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nwOpPush {
+  0%,
+  58%,
+  100% {
+    opacity: 1;
+  }
+  62%,
+  94% {
+    opacity: 0.3;
+  }
+}
+@keyframes nwOpPop {
+  0%,
+  58%,
+  94%,
+  100% {
+    opacity: 0.3;
+  }
+  62%,
+  88% {
+    opacity: 1;
   }
 }
 @keyframes nwShow {

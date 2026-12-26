@@ -3553,7 +3553,8 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           "M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
           pic(
             "nstk",
-            "<code>PUSH BX</code><div><p class=in><s>3FFA</s><i>5678</i><b>SP</b></p><p><s>3FFC</s><i>1234</i></p></div>",
+            "<div class=nsc><code>PUSH</code><code>POP</code></div>" +
+              "<div class=nss><p><s>3FF8</s><i>B800</i></p><p><s>3FFA</s><i>00FF</i></p><p><s>3FFC</s><i>1234</i></p><b>SP</b></div>",
           ),
           ["Stack view", "عرض الـStack"],
           ["See how data is pushed and where it is stored.", "شاهد كيف تُدفع البيانات وأين تُخزَّن."],
