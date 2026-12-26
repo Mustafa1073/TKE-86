@@ -33,6 +33,8 @@ const sum = crypto.createHash("sha256");
 for (const f of ["index.html", "manifest.webmanifest"]) sum.update(read(f));
 for (const f of Object.keys(out)) sum.update(out[f]);
 const sw = read("sw.js");
+/* the pictures that sw.js keeps for offline use count too: a new icon must reach installed apps */
+for (const [, f] of sw.matchAll(/'((?:icons|splash)\/[^']+)'/g)) sum.update(fs.readFileSync(path.join(root, f)));
 out["sw.js"] = sw.replace(/^const V='[^']*'/, `const V='m86-${sum.digest("hex").slice(0, 10)}'`);
 
 let old = 0;
