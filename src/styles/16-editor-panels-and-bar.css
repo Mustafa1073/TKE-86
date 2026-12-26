@@ -1,0 +1,407 @@
+/* Editor on wide screens: Hex and Output panels, app bar */
+/* ===== Wide layout: #pHex (machine code) and #pOut (output, registers) ===== */
+.card.asm[data-tab="all"] > .dc > .pnl {
+  grid-row: 3/8;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: calc(var(--awH, 560px) + 60px);
+  contain: size;
+  margin-top: 10px;
+}
+.card.asm[data-tab="all"] > .dc > #pHex {
+  grid-column: 2;
+}
+.card.asm[data-tab="all"] > .dc > #pOut {
+  grid-column: 3;
+  overflow: auto;
+}
+.card.asm[data-hide="l"] > .dc > #pHex,
+.card.asm[data-hide="o"] > .dc > #pOut {
+  display: none;
+}
+/* said once elsewhere: line count (status bar), value badge (readout) */
+.card.asm[data-tab="all"] > .dc > #asi,
+.card.asm[data-tab="all"] > .dc > .ach[data-k="o"] > span + :not(button) {
+  display: none !important;
+}
+.pnl > * {
+  margin: 0 !important;
+  flex: none;
+}
+
+/* HEX: just the listing. Run and Clear live in the toolbar */
+#pHex #ltw {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: none;
+  padding: 0;
+  border: 0;
+}
+#pHex #ltw :is(.lh, #ltr, #lts) {
+  display: none;
+}
+#pHex #ltw table {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+#pHex #ltw thead,
+#pHex #ltw tbody {
+  display: block;
+}
+#pHex #ltw tbody {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#pHex #ltw :is(thead tr, tr.lr) {
+  display: grid;
+  grid-template-columns: 4.4em minmax(0, 0.8fr) minmax(0, 1.2fr) 58px;
+  align-items: center;
+  column-gap: 8px;
+  padding: 0 4px;
+  min-height: 36px;
+  border-bottom: 1px solid #a78bfa22;
+}
+#pHex #ltw th,
+#pHex #ltw td {
+  display: block;
+  padding: 2px 0;
+  border: 0;
+  min-width: 0;
+  width: auto;
+  text-align: left;
+  background: none !important;
+}
+#pHex #ltw th label {
+  display: block;
+  margin: 0;
+}
+#pHex #ltw th #ltl {
+  display: none;
+}
+#pHex #ltw #lto {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 13px;
+}
+#pHex #ltw td.ad {
+  display: contents;
+}
+#pHex #ltw td.ad b {
+  grid-area: 1/1;
+}
+#pHex #ltw td.ad .bt {
+  grid-area: 1/4;
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: 0;
+  opacity: 0;
+}
+#pHex #ltw tr.lr:is(:hover, :focus-within) .bt {
+  opacity: 1;
+}
+#pHex #ltw .ib {
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+#pHex #ltw tbody textarea {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 3px;
+  background: transparent;
+  border-color: transparent;
+  resize: none;
+}
+#pHex #ltw tbody textarea:focus {
+  border-color: #a78bfa;
+}
+#pHex #ltw tr.lr:focus-within {
+  background: #a78bfa1f;
+}
+#pHex #ltw .lf {
+  display: block;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  position: static;
+}
+#pHex #ltw #lta {
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  background: none;
+  border: 1px dashed #a78bfa66;
+}
+
+/* Output: eight lamps and one readout */
+#pOut .lw {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #a78bfa55;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+}
+#pOut .lw :is(.ll, #nx) {
+  display: none;
+}
+#pOut .lw #led {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 12px;
+  direction: ltr;
+  background: none;
+  border: 0;
+}
+#pOut .lw #led i {
+  width: 100%;
+  max-width: 24px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  justify-self: center;
+}
+#pOut .lw #lh {
+  grid-area: 1/2;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Registers: compact 4-up grid, visible while stepping */
+#pOut #regs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  direction: ltr;
+}
+#pOut #regs > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 2px;
+  margin: 0;
+  font-size: 11px;
+  border-radius: 8px;
+}
+#pOut #regs b {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Matrix: a drop-down inside the output card */
+#pOut .lw .mx {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 8px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid #a78bfa33;
+  border-radius: 0;
+  box-shadow: none;
+}
+#pOut .lw .mx > summary {
+  cursor: pointer;
+  padding: 2px 0;
+  margin: 0;
+}
+#pOut .mx canvas {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 8px auto 0;
+}
+#pOut .mx p {
+  display: none;
+}
+/* Flags: all nine on one line */
+#pOut #fl {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  direction: ltr;
+}
+#pOut #fl > * {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 0;
+  text-align: center;
+}
+
+/* ===== Assembly app bar: title, status and navigation in one row ===== */
+html[data-merged] .card.asm > summary {
+  display: none !important;
+}
+#tb#tb.merged {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: auto;
+  margin-block: 0 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #a78bfa 30%, transparent);
+  border-bottom: 2px solid #a78bfa;
+  background: color-mix(in srgb, #a78bfa 9%, transparent);
+}
+html[lang="ar"] #tb#tb.merged {
+  direction: rtl;
+}
+/* signature: the original badge, at button height, centred in the free space */
+#tb#tb.merged > .by {
+  display: flex;
+  direction: ltr;
+  align-items: center;
+  height: 44px;
+  margin: 0 auto;
+  padding-inline: 20px;
+  flex: none;
+}
+#tb#tb.merged > .by .bn {
+  font-size: 16px;
+  white-space: nowrap;
+}
+#tb#tb.merged > .by .bl {
+  font-size: 11px;
+}
+#tb#tb.merged > #ahd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-end: auto;
+  min-width: 0;
+}
+#ahd > i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #8b6cf0;
+  color: #fff;
+  font:
+    700 17px/1 ui-monospace,
+    monospace;
+  font-style: normal;
+  direction: ltr;
+}
+#ahd > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+#ahd b {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#ahd small {
+  font-size: 12px;
+  opacity: 0.65;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+#ahd > em {
+  margin-inline-start: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font: 600 13px/1.4 inherit;
+  font-style: normal;
+  white-space: nowrap;
+}
+#ahd > em::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+#ahd > em[data-st*="err"]::before {
+  background: #f87171;
+}
+#tb#tb.merged > :is(#hmb, #tth, #tmn) {
+  position: static;
+  margin: 0;
+  height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+}
+#tb#tb.merged > #hmb {
+  padding-inline: 16px;
+}
+#tb#tb.merged > #hmb::after {
+  content: none;
+}
+html[data-merged] .card.asm {
+  border-top: 0 !important;
+}
+html[data-merged] .card.asm::before {
+  content: none !important;
+}
+
+/* row states in the listing */
+#pHex #ltw tr.lr {
+  background: transparent;
+}
+#pHex #ltw tr.lr.bad {
+  background: #f8717122;
+  box-shadow: inset 3px 0 #f87171;
+}
+#pHex #ltw tr.lr.wn {
+  background: #fbbf2418;
+  box-shadow: inset 3px 0 #fbbf24;
+}
+#pHex #ltw tr.lr:focus-within:not(.bad, .wn) {
+  background: #a78bfa1f;
+}
+#pHex #ltw table,
+#pHex #ltw thead,
+#pHex #ltw tbody {
+  background: transparent !important;
+}
+#pHex #ltw {
+  background: transparent !important;
+}
+#pHex #ltw .lf {
+  background: transparent !important;
+}

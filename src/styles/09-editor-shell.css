@@ -1,0 +1,1124 @@
+/* Editor: frame, tabs, Hex table, purple theme, icons, toolbar */
+/* ===== asm-shell-v8 ===== */
+/*! v7-8: Assembly editor shell redesign (keeps the site's navy / orange theme and its CSS variables) */
+html[data-view="asm"] .card.asm {
+  position: relative;
+  border: 1px solid var(--bd-ui);
+  border-radius: 22px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cd2) 70%, var(--cd)) 0, var(--cd) 190px);
+  box-shadow:
+    0 20px 44px #0008,
+    inset 0 1px 0 #ffffff14;
+}
+html[data-theme="light"][data-view="asm"] .card.asm {
+  box-shadow:
+    0 16px 36px #5873aa33,
+    inset 0 1px 0 #ffffffb0;
+}
+html[data-view="asm"] .card.asm::before {
+  content: "";
+  position: absolute;
+  inset: 0 26px auto;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: var(--grad-accent);
+  opacity: 0.9;
+  pointer-events: none;
+} /*! header */
+html[data-view="asm"] .card.asm > summary {
+  min-height: 66px;
+  padding: 14px 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--bd);
+  border-radius: 22px 22px 0 0;
+  font:
+    800 15.5px/1.2 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
+html[data-view="asm"] .card.asm > summary::before {
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  font: 800 12px/1 var(--mono);
+  letter-spacing: -0.04em;
+}
+html[data-view="asm"] .card.asm > summary::after {
+  content: "8086\0000A0\0000B7\0000A0ASM";
+  margin-inline-start: auto;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--bd-ui);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+  font: 800 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  opacity: 1;
+  direction: ltr;
+} /*! body */
+html[data-view="asm"] .card.asm .dc {
+  padding: 14px 14px 16px;
+} /*! toolbar tray: the two button rows read as one control panel */
+html:root:root:root:root .card.asm .ab.ap {
+  margin: 0;
+  padding: 10px 10px 5px;
+  border: 1px solid var(--bd);
+  border-bottom: 0;
+  border-radius: 15px 15px 0 0;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+}
+html:root:root:root:root .card.asm .ab.at {
+  margin: 0 0 10px;
+  padding: 5px 10px 10px;
+  border: 1px solid var(--bd);
+  border-top: 0;
+  border-radius: 0 0 15px 15px;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+} /*! instruction hint: accent bar on the leading edge */
+html[data-view="asm"] #xh {
+  margin: 0 0 10px;
+  border: 1px solid var(--bd);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+} /*! code frame */
+html[data-view="asm"] .card.asm .ed {
+  border-radius: 15px;
+  border-color: var(--bd-ui);
+}
+html[data-view="asm"] .card.asm .ed:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+  box-shadow:
+    inset 0 0 18px #0008,
+    0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+html[data-theme="light"][data-view="asm"] .card.asm .ed:focus-within {
+  box-shadow:
+    inset 0 0 18px #c2cde21a,
+    0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+} /*! caption + assembler listing */
+html[data-view="asm"] #asi {
+  margin: 10px 4px 0;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.05em;
+  color: var(--fg2);
+}
+html[data-view="asm"] #alst {
+  border-radius: 14px;
+  border-color: var(--bd-ui);
+  border-inline-start: 3px solid var(--gn);
+}
+html[data-view="asm"] .card.asm .lw {
+  margin-top: 16px;
+}
+@media (max-width: 420px) {
+  html[data-view="asm"] .card.asm {
+    border-radius: 18px;
+  }
+  html[data-view="asm"] .card.asm > summary {
+    min-height: 60px;
+    padding: 12px 14px;
+  }
+  html[data-view="asm"] .card.asm > summary::before {
+    width: 32px;
+    height: 32px;
+  }
+  html[data-view="asm"] .card.asm .dc {
+    padding: 12px 10px 14px;
+  }
+}
+
+/* ===== asm-tabs-v9 ===== */
+/*! v7-9: tabs (Code | Listing | Output), live status pill, 2-level Examples menu */
+html[data-view="asm"] .card.asm > summary::after {
+  display: none;
+}
+#asst {
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-inline-start: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bd-ui);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+  font: 800 10.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  direction: ltr;
+  user-select: none;
+}
+#asst::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+#asst[data-st="ok"] {
+  color: var(--gn);
+  background: color-mix(in srgb, var(--gn) 12%, transparent);
+}
+html[data-theme="light"] #asst[data-st="ok"] {
+  color: #1a5a39;
+  background: #24704a14;
+}
+#asst[data-st="run"] {
+  color: #35e08a;
+  background: #35e08a1a;
+}
+html[data-theme="light"] #asst[data-st="run"] {
+  color: #1a5a39;
+  background: #24704a1a;
+}
+#asst[data-st="run"]::before {
+  animation: aspulse 1s ease-in-out infinite;
+}
+#asst[data-st="err"] {
+  color: #ff6b5e;
+  background: #ff3b3018;
+  border-color: #ff5a4d66;
+}
+html[data-theme="light"] #asst[data-st="err"] {
+  color: #8c2f26;
+}
+#asst[data-st="mod"] {
+  color: var(--fg2);
+  background: transparent;
+}
+@keyframes aspulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (max-width: 420px) {
+  #asst {
+    padding: 6px 9px;
+    letter-spacing: 0.04em;
+    font-size: 10px;
+  }
+}
+#astabs {
+  display: flex;
+  gap: 4px;
+  margin: 12px 14px 0;
+  padding: 4px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+}
+@media (max-width: 420px) {
+  #astabs {
+    margin: 10px 10px 0;
+  }
+}
+#astabs button {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg2);
+  font:
+    700 12px/1 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#astabs button[aria-selected="true"] {
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+#astabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#astabs i {
+  font: 800 10px/1 var(--mono);
+  font-style: normal;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #ffffff14;
+  color: var(--fg);
+}
+#astabs i[data-k="e"] {
+  background: #ff3b3030;
+  color: #ff8a80;
+}
+html[data-theme="light"] #astabs i[data-k="e"] {
+  color: #8c2f26;
+}
+#astabs i[data-k="k"],
+#astabs i[data-k="o"] {
+  background: color-mix(in srgb, var(--gn) 16%, transparent);
+}
+.card.asm[data-tab="c"] .dc > [data-p="l"],
+.card.asm[data-tab="c"] .dc > [data-p="o"],
+.card.asm[data-tab="l"] .dc > [data-p="c"],
+.card.asm[data-tab="l"] .dc > [data-p="o"],
+.card.asm[data-tab="o"] .dc > [data-p="c"],
+.card.asm[data-tab="o"] .dc > [data-p="l"] {
+  display: none !important;
+}
+html[data-view="asm"] .card.asm[data-tab="o"] .lw {
+  margin-top: 0;
+} /*! Examples: 2-level menu */
+#exl9 .cg {
+  margin: 6px 8px 6px;
+}
+#exl9 .it.ct,
+#exl9 .it.bk {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#exl9 .it.ct .ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font: 700 17px/1 var(--mono);
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+#exl9 .it .tx {
+  flex: 1;
+  min-width: 0;
+}
+#exl9 .it.ct small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#exl9 .it .go {
+  flex: none;
+  font: 700 20px/1 var(--mono);
+  color: var(--accent-text);
+  opacity: 0.85;
+}
+.ar #exl9 .it .go {
+  transform: scaleX(-1);
+}
+#exl9 .it.bk {
+  margin-bottom: 6px;
+  border-color: var(--bd);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+#exl9 .it.bk b {
+  color: var(--accent-text);
+}
+
+/* ===== lt-v8 ===== */
+/*! v8: Listing tab = editable ADDR | HEX | ASM table (the old text listing #alst stays in the DOM for the status pill and the stepper, but is not shown) */
+#alst {
+  display: none !important;
+}
+#ltw {
+  margin: 10px 0 0;
+}
+.lt {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border: 1px solid var(--bd-ui);
+  border-radius: 14px;
+  overflow: hidden;
+  font: 13px/1.4 var(--mono);
+  color: var(--fg);
+}
+.lt th {
+  padding: 8px 8px;
+  text-align: start;
+  font: 700 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--fg2);
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  border-bottom: 1px solid var(--bd);
+}
+.lt th:nth-child(1) {
+  width: 74px;
+}
+.lt th:nth-child(2) {
+  width: 36%;
+}
+.lt td {
+  padding: 5px 6px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--bd);
+}
+.lt tbody tr:last-child td {
+  border-bottom: 0;
+}
+.lt .ad {
+  padding-top: 7px;
+}
+.lt .ad b {
+  display: block;
+  margin: 0 0 5px 2px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--gn);
+}
+html[data-theme="light"] .lt .ad b {
+  color: #1a5a39;
+}
+.lt .bt {
+  display: flex;
+  gap: 2px;
+}
+.lt .ib {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg2);
+  font: 700 14px/1 var(--mono);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lt .ib:hover,
+.lt .ib:focus-visible {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.lt .ib[data-a="del"]:hover {
+  color: #ff6b5e;
+  border-color: #ff6b5e;
+}
+.lt textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 7px;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.lt textarea.hx {
+  text-transform: uppercase;
+}
+.lt textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+}
+.lt tr.bad td {
+  background: color-mix(in srgb, #ff3b30 15%, transparent);
+}
+.lt tr.wn td {
+  background: color-mix(in srgb, #f5a524 14%, transparent);
+}
+.lt tr.bad textarea {
+  color: #ff7468;
+}
+html[data-theme="light"] .lt tr.bad textarea {
+  color: #8c2f26;
+}
+.lt tr.lr.bad td,
+.lt tr.lr.wn td {
+  border-bottom-color: transparent;
+}
+.lt tr.le[hidden] {
+  display: none;
+}
+.lt tr.le td {
+  padding: 0 10px 8px;
+  font:
+    12px/1.55 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.lt .le div {
+  unicode-bidi: plaintext;
+}
+.lt .le .e {
+  color: #ff7468;
+}
+.lt .le .hn {
+  color: var(--fg2);
+}
+.lt .le .w {
+  color: #e0a020;
+}
+.lt .le .i {
+  color: var(--fg2);
+}
+html[data-theme="light"] .lt .le .e {
+  color: #8c2f26;
+}
+html[data-theme="light"] .lt .le .w {
+  color: #7b5a1f;
+}
+.lf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 2px 0;
+}
+#lts {
+  font: 700 11px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--fg2);
+  unicode-bidi: plaintext;
+}
+@media (pointer: coarse) {
+  .lt textarea {
+    font-size: 16px;
+  }
+  .lt .ib {
+    width: 28px;
+    height: 28px;
+  }
+  .lt th:nth-child(1) {
+    width: 78px;
+  }
+}
+@media (max-width: 420px) {
+  .lt td {
+    padding: 4px 4px;
+  }
+  .lt textarea {
+    padding: 6px 5px;
+  }
+}
+.lh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.lh label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--fg2);
+}
+#lto {
+  box-sizing: border-box;
+  width: 5.6em;
+  height: 32px;
+  padding: 0 8px;
+  font: 700 13px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  direction: ltr;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--bd-ui);
+  border-radius: 8px;
+  outline: 0;
+}
+#lto:focus {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+#lto.bad {
+  border-color: #ff6b5e;
+  color: #ff7468;
+}
+.lt .le .inc .e {
+  color: #e0a020;
+}
+html[data-theme="light"] .lt .le .inc .e {
+  color: #7b5a1f;
+}
+#asst[data-st="warn"] {
+  color: #e0a020;
+  background: #f5a52418;
+  border-color: #f5a52466;
+}
+html[data-theme="light"] #asst[data-st="warn"] {
+  color: #7b5a1f;
+}
+#astabs i[data-k="w"] {
+  background: #f5a52430;
+  color: #e0a020;
+}
+html[data-theme="light"] #astabs i[data-k="w"] {
+  color: #7b5a1f;
+}
+.lf #ltr {
+  margin-inline-start: auto;
+}
+#ast[hidden],
+#asg[hidden] {
+  display: none !important;
+}
+#ltm {
+  margin-inline-start: auto;
+  min-width: 0;
+  font:
+    700 11.5px/1.3 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  color: #ff7468;
+  unicode-bidi: plaintext;
+}
+html[data-theme="light"] #ltm {
+  color: #8c2f26;
+}
+#ltx.arm {
+  background: #ff3b30;
+  color: #fff;
+  border-color: #ff3b30;
+}
+#ltx {
+  box-sizing: border-box;
+  margin-inline-start: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #ff6b5e88;
+  border-radius: 8px;
+  background: color-mix(in srgb, #ff3b30 10%, transparent);
+  color: #ff6b5e;
+  font: 700 16px/1 var(--mono);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+html[data-theme="light"] #ltx {
+  color: #8c2f26;
+  border-color: #a34a4088;
+}
+#ltx:hover,
+#ltx:focus-visible {
+  background: color-mix(in srgb, #ff3b30 22%, transparent);
+}
+@media (pointer: coarse) {
+  #lto {
+    font-size: 16px;
+  }
+  #ltx {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ===== asm-neon-theme ===== */
+/*! Assembly editor: original indigo surfaces; purple for every accent mark (no blue left), purple-tinted buttons (Assemble/Run light-to-dark purple gradient), orange code & LEDs. Scoped to <main>/#qb: Home untouched. */
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) main,
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #qb {
+  --accent: #9d8df2;
+  --accent-text: #d6ceff;
+  --accent-ink: #fff;
+  --grad-accent: linear-gradient(135deg, #b4a8f6, #4a2fa6);
+  --brand: #9d8df2;
+  --brand-ink: #d6ceff;
+  --am: #d6ceff;
+  --bl: #9d8df2;
+  --cy: #d6ceff;
+  --ring: #b4a8f6;
+  --bd-ui: #4b4d9e;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .card.asm > summary::before,
+html[data-theme="light"][data-view="asm"]:not(.hm) .card.asm > summary::before {
+  background: var(--grad-accent);
+  box-shadow: none;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .card > b::before,
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .gd > summary::before {
+  background: #9d8df2;
+  box-shadow: none;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .card > b::before,
+html[data-theme="light"][data-view="asm"]:not(.hm) .gd > summary::before {
+  background: #6a4fc0;
+  box-shadow: none;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .t {
+  background: color-mix(in srgb, #9d8df2 16%, #101640);
+  border: 1px solid #4b4d9e;
+  color: #e6e0fa;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .t:hover {
+  background: color-mix(in srgb, #9d8df2 28%, #101640);
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .t {
+  background: color-mix(in srgb, #6a4fc0 8%, var(--cd));
+  border: 1px solid var(--bd);
+  color: #1f1640;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .t:hover {
+  background: color-mix(in srgb, #6a4fc0 14%, var(--cd));
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .t.p {
+  background:
+    linear-gradient(135deg, #a99bf5 0%, #7a66e0 45%, #43299c 100%) padding-box,
+    linear-gradient(135deg, #c9bfff, #43299c) border-box;
+  color: #fff;
+  text-shadow: 0 1px 1px #0006;
+  box-shadow: none;
+  border: 2px solid transparent;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .t.p {
+  background:
+    linear-gradient(135deg, #8b6fdc 0%, #6a4fc0 45%, #5b3fb4 100%) padding-box,
+    linear-gradient(135deg, #dedaf2, #5b3fb4) border-box;
+  color: #fff;
+  box-shadow: none;
+  border: 2px solid transparent;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .t.p:hover,
+html[data-theme="light"][data-view="asm"]:not(.hm) .t.p:hover {
+  filter: brightness(1.12);
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #asm,
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .t {
+  caret-color: #d3caff;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #asm {
+  caret-color: #6a4fc0;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #asm {
+  color: #fb923c;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #asm {
+  color: #8a3508;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #asm::placeholder {
+  color: #d6ceff66;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #ln {
+  color: #d6ceff77;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #ln {
+  color: #6a4fc099;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .ed:focus-within {
+  border-color: #b4a8f688;
+  box-shadow:
+    inset 0 0 18px #0008,
+    0 0 0 2px #9d8df233;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .ed:focus-within {
+  border-color: #6a4fc088;
+  box-shadow:
+    inset 0 0 18px #6a4fc01a,
+    0 0 0 2px #6a4fc030;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .ed {
+  border-color: var(--bd);
+  box-shadow: inset 0 0 18px #6a4fc014;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #regs > div:hover {
+  border-color: #b4a8f699;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #regs > div:hover {
+  border-color: #6a4fc066;
+  box-shadow: none;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #regs b {
+  color: #fb923c;
+  text-shadow: none;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #regs b {
+  color: #8a3508;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #fl .on {
+  border-color: #b4a8f6;
+  box-shadow: none;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #fl .on {
+  box-shadow: none;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #mem b,
+html[data-theme="light"][data-view="asm"]:not(.hm) #mem b {
+  box-shadow: none;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #mem {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.65em,
+    #9d8df214 1.65em,
+    #9d8df214 3.3em
+  );
+  scrollbar-color: #9d8df2bb transparent;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #mem {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.65em,
+    #6a4fc00b 1.65em,
+    #6a4fc00b 3.3em
+  );
+  scrollbar-color: #6a4fc077 transparent;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #mem::-webkit-scrollbar-thumb {
+  background: #9d8df2aa;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #mem::-webkit-scrollbar-thumb {
+  background: #6a4fc088;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .card.asm .ll::before {
+  background: #9d8df2;
+  box-shadow: none;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .card.asm .ll::before {
+  background: #6a4fc0;
+  box-shadow: none;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .card.asm .lw {
+  box-shadow:
+    inset 0 1px 0 var(--bd),
+    0 8px 22px #6a4fc01a;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) main ::selection {
+  background: #9d8df277;
+  color: #fff;
+}
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) main * {
+  scrollbar-color: #9d8df2aa transparent;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) main * {
+  scrollbar-color: #6a4fc077 transparent;
+}
+
+/* ===== asm-icons-v2 ===== */
+/*! Assembly editor: new SVG icons (follow the text colour), Clear sits in the file row, Copy lives in the (...) menu */
+#asr {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.2 2.8 4.8 13.4h6l-1 7.8 8.4-10.6h-6z' fill='black'/%3E%3C/svg%3E");
+}
+#asb {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='2.2'/%3E%3Cpath d='M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5'/%3E%3C/svg%3E");
+}
+#ast {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='3' fill='black'/%3E%3C/svg%3E");
+}
+#asp {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 5.5 16 12l-9.5 6.5z' fill='black'/%3E%3Cpath d='M19.5 5.5v13' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+#asq {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 5.5 8 12l9.5 6.5z' fill='black'/%3E%3Cpath d='M4.5 5.5v13' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+#asg {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.2v11.6L12 12zM12.5 6.2v11.6L20.5 12z' fill='black'/%3E%3C/svg%3E");
+}
+#asc {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2.6'/%3E%3Cpath d='M5 15V6.8A1.8 1.8 0 0 1 6.8 5H15'/%3E%3C/svg%3E");
+}
+#ass {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7.5 11 12 15.5 16.5 11'/%3E%3Cpath d='M5 19.5h14'/%3E%3C/svg%3E");
+}
+#asx {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 7h15'/%3E%3Cpath d='M9.5 7V4.9c0-.5.4-.9.9-.9h3.2c.5 0 .9.4.9.9V7'/%3E%3Cpath d='M6.6 7l.9 11.9A1.6 1.6 0 0 0 9.1 20.4h5.8a1.6 1.6 0 0 0 1.6-1.5L17.4 7'/%3E%3Cpath d='M10.2 11v5.5M13.8 11v5.5'/%3E%3C/svg%3E");
+}
+
+html:root:root:root:root .card.asm #asr::before,
+html:root:root:root:root .card.asm #asb::before,
+html:root:root:root:root .card.asm #ast::before,
+html:root:root:root:root .card.asm #asp::before,
+html:root:root:root:root .card.asm #asq::before,
+html:root:root:root:root .card.asm #asg::before,
+html:root:root:root:root .card.asm #asc::before,
+html:root:root:root:root .card.asm #ass::before,
+html:root:root:root:root .card.asm #asx::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 1;
+  font-size: 0;
+  background: currentColor;
+  -webkit-mask: var(--ic) center/contain no-repeat;
+  mask: var(--ic) center/contain no-repeat;
+}
+
+html:root:root:root:root .card.asm #exb .ch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  font-size: 0;
+  opacity: 0.85;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5 12 15l5.5-5.5' stroke-width='2.4'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5 12 15l5.5-5.5' stroke-width='2.4'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+html:root:root:root:root .card.asm #asmo {
+  padding: 0;
+}
+html:root:root:root:root .card.asm #asmo .dts {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5.5' cy='12' r='1.9' fill='black' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='1.9' fill='black' stroke='none'/%3E%3Ccircle cx='18.5' cy='12' r='1.9' fill='black' stroke='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5.5' cy='12' r='1.9' fill='black' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='1.9' fill='black' stroke='none'/%3E%3Ccircle cx='18.5' cy='12' r='1.9' fill='black' stroke='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+html:root:root:root #asmm hr + .t,
+html:root:root:root #asmm .t {
+  grid-column: auto;
+}
+html:root:root:root:root .card.asm #asx:hover {
+  color: #ff8a80;
+  border-color: #ff8a8099;
+}
+html[data-theme="light"]:root:root:root:root .card.asm #asx:hover {
+  color: #8c2f26;
+  border-color: #a34a4099;
+}
+
+/* ===== by-theme ===== */
+/*! "BY Mustafa Aqeel" plate: frame, fill, label and name all come from the active theme variables (blue in the kit, purple in the Assembly editor, dark and light) */
+html:root:root:not([data-theme="light"]) .tb .by {
+  --pa: var(--brand);
+  --pf: linear-gradient(
+    color-mix(in srgb, var(--brand) 14%, var(--cd2)),
+    color-mix(in srgb, var(--brand) 6%, var(--cd))
+  );
+  color: var(--fg);
+}
+html:root:root[data-theme="light"] .tb .by {
+  --pa: var(--brand);
+  --pf: color-mix(in srgb, var(--brand) 9%, var(--cd));
+  color: var(--fg);
+}
+html:root:root .tb .by .bl {
+  color: var(--accent-text);
+}
+html:root:root .tb .by .bn {
+  color: var(--fg);
+}
+
+/* ===== asx-confirm ===== */
+/*! Assembly editor Clear: armed state (same red as the Hex-tab X) */
+html:root:root:root:root:root .card.asm #asx.arm {
+  background: #ff3b30;
+  color: #fff;
+  border-color: #ff3b30;
+}
+html:root:root:root:root:root .card.asm #asx.arm::before {
+  background: #fff;
+}
+
+/* ===== menu-views-normal ===== */
+/*! Assembly editor / Lab guide: the ☰ menu looks and behaves like in normal mode (no orange welcome glow, no levels list) */
+html[data-view] #tmq,
+html[data-view] #tmv {
+  display: none !important;
+}
+html[data-view] #tmn.tkw {
+  animation: none !important;
+}
+
+/* ===== lgo-themes ===== */
+/*! language switch overlay follows the mode theme: purple in the Assembly editor, green in the Lab guide */
+html:not([data-theme="light"])[data-view="asm"]:not(.hm) #lgo {
+  --vl: #0a0620c7;
+  --s1: #3a2a8c;
+  --s2: #120c3a;
+  --ac: #9d8df2;
+  --pc: #e6e0fa;
+  --kc: #fff;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) #lgo {
+  --vl: color-mix(in srgb, var(--cd) 82%, transparent);
+  --s1: var(--cd);
+  --s2: #efedf8;
+  --ac: #5438a8;
+  --pc: #342c5b;
+  --kc: #fff;
+}
+html:not([data-theme="light"])[data-view="lab"]:not(.hm) #lgo {
+  --vl: #03140fc7;
+  --s1: #0c4a35;
+  --s2: #06201a;
+  --ac: #2fe08f;
+  --pc: #e2ffe9;
+  --kc: #03221a;
+}
+html[data-theme="light"][data-view="lab"]:not(.hm) #lgo {
+  --vl: color-mix(in srgb, var(--cd) 82%, transparent);
+  --s1: var(--cd2);
+  --s2: #e8f3ed;
+  --ac: #228662;
+  --pc: #143127;
+  --kc: #fff;
+}
+
+/* ===== bf-ctl ===== */
+#bfv .bfbt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== theme-fz-mem-sugg ===== */
+/*! text-size pill follows the Assembly editor's purple theme (Lab guide already has its own green rules) */
+html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) .fzP {
+  border-color: #9d8df2;
+  background: #9d8df21f;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .fzP {
+  border-color: #6a4fc0;
+  background: #6a4fc01f;
+}
+html[data-theme="light"][data-view="asm"]:not(.hm) .fzP::after {
+  background: linear-gradient(90deg, #6a4fc0 var(--p, 50%), #6a4fc026 0);
+}
+/*! command suggestions: border follows the mode accent (purple in Assembly editor) instead of fixed orange */
+#qb #qs button {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+#qb #qs button:hover,
+#qb #qs button:active {
+  background: color-mix(in srgb, var(--accent) 16%, var(--cd2));
+}
+/*! memory cells follow the text size, but only up to 130% on screen so a 16-byte row never gets too wide to use */
+@supports (width: 1cqw) {
+  #mem,
+  #mh {
+    font-size: clamp(
+      calc(11px * clamp(0.85, var(--fz, 1), 1.3) / var(--fz, 1)),
+      calc((100cqw - 22px) / 33.6),
+      14px
+    );
+  }
+}
+
+/* ===== asm-toolbar-one-row (tablet + wide screens) ===== */
+/* Assembly editor: the run row and the file row become ONE row; the buttons share the full width, no empty gaps. */
+@media (min-width: 600px) {
+  html:root:root:root:root:root .card.asm > .dc {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: stretch;
+    container-type: inline-size;
+    container-name: asmdc;
+  }
+  html:root:root:root:root:root .card.asm > .dc > * {
+    grid-column: 1/-1;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap,
+  html:root:root:root:root:root .card.asm > .dc > .ab.at {
+    grid-row: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    margin: 0 0 10px;
+    box-sizing: border-box;
+    gap: 5px;
+    border: 1px solid var(--bd);
+    background: color-mix(in srgb, var(--bg) 42%, transparent);
+    box-shadow: inset 0 1px 0 #ffffff0d;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap {
+    grid-column: 1;
+    padding: 10px 3px 10px 10px;
+    border-radius: 0;
+    border-start-start-radius: 15px;
+    border-end-start-radius: 15px;
+    border-inline-end-width: 0;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.at {
+    grid-column: 2;
+    padding: 10px 10px 10px 3px;
+    border-radius: 0;
+    border-start-end-radius: 15px;
+    border-end-end-radius: 15px;
+    border-inline-start-width: 0;
+  }
+  html[dir="rtl"]:root:root:root:root .card.asm > .dc > .ab.ap,
+  html.ar:root:root:root:root .card.asm > .dc > .ab.ap {
+    padding: 10px 10px 10px 3px;
+  }
+  html[dir="rtl"]:root:root:root:root .card.asm > .dc > .ab.at,
+  html.ar:root:root:root:root .card.asm > .dc > .ab.at {
+    padding: 10px 3px 10px 10px;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap > .t,
+  html:root:root:root:root:root .card.asm > .dc > .ab.at > .t {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    padding: 0 8px;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap > #asr {
+    flex-grow: 1.35;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.at > #asmo {
+    flex: 0 0 38px;
+    padding: 0;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.at > #exb {
+    flex-grow: 1.2;
+  }
+}
+/* narrow card (two-column tablet layout): tighter buttons, icons hidden so the labels are never cut */
+@container asmdc (max-width:640px) {
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap,
+  html:root:root:root:root:root .card.asm > .dc > .ab.at {
+    gap: 4px;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap {
+    padding: 8px 2px 8px 8px;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.at {
+    padding: 8px 8px 8px 2px;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap > .t,
+  html:root:root:root:root:root .card.asm > .dc > .ab.at > .t {
+    padding: 0 5px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.ap > .t::before,
+  html:root:root:root:root:root .card.asm > .dc > .ab.at > .t::before {
+    display: none !important;
+  }
+  html:root:root:root:root:root .card.asm > .dc > .ab.at > #asmo {
+    flex-basis: 32px;
+  }
+}

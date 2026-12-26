@@ -1,0 +1,49 @@
+/* ===== Laptops with a short screen (1366x768 and similar), training mode =====
+   The board and the keys share the height that is left, so the last key row (EB, ER, GO, ST) stays on the screen. */
+@media (min-width: 820px) and (max-height: 869px) {
+  html[data-mode="training"] {
+    --tbh: clamp(250px, calc(100vh - 502px), 300px);
+  }
+  html[data-mode="training"] #keys {
+    --kg: 7px;
+  }
+  html[data-mode="training"] #keys button,
+  html[data-mode="training"] #keys button:nth-child(7n + 4) {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: clamp(48px, calc((100vh - 612px) / 4), 64px);
+  }
+}
+
+/* ===== Key captions: readable on phones (they were 7-8px) ===== */
+#keys .k small {
+  font-size: clamp(9px, 2.75vw, 11.5px);
+  letter-spacing: -0.045em;
+}
+#keys button.b {
+  font-size: clamp(9px, 2.75vw, 11.5px);
+}
+@media (min-width: 820px) and (max-width: 1000px) {
+  #keys .k small,
+  #keys button.b {
+    font-size: 10.5px;
+  }
+}
+.lgx-pad .kc {
+  font-size: clamp(11px, 4.4cqw, 13px);
+}
+.lgx-pad .kc.fn {
+  font-size: clamp(8.5px, 3.6cqw, 11px);
+}
+.lgx-pad .kc small {
+  font-size: clamp(8.5px, 2.8cqw, 10px);
+  letter-spacing: -0.04em;
+}
+
+/* ===== Flag names that are 0: contrast above 4.5:1 (a flag that is 1 is still marked by its filled background) ===== */
+#fl span {
+  opacity: 0.68;
+}
+#fl .on {
+  opacity: 1;
+}

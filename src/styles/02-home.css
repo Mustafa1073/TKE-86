@@ -1,0 +1,725 @@
+/* Home screen, then small fixes for keys, memory and top bar */
+#home {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: auto;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+}
+#home.off {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+#home[hidden] {
+  display: none;
+}
+#home .tr {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#home .tr path {
+  fill: none;
+  stroke: var(--gd);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.16;
+}
+#home .tr path.c {
+  stroke: var(--gl);
+  opacity: 0.8;
+  stroke-dasharray: 5 95;
+  stroke-linecap: round;
+  animation: cur 7s linear infinite;
+}
+@keyframes cur {
+  from {
+    stroke-dashoffset: 5;
+  }
+  to {
+    stroke-dashoffset: -95;
+  }
+}
+#home .hw {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+}
+#home .hn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#home .hb {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+#home .hl {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid #e3b45a88;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font:
+    600 13px system-ui,
+    sans-serif;
+}
+#home .tk {
+  direction: ltr;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-top: 14px;
+  font:
+    600 12px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  opacity: 0.7;
+}
+#home .tk span {
+  display: inline-block;
+  animation: tk 30s linear infinite;
+}
+@keyframes tk {
+  to {
+    transform: translateX(-50%);
+  }
+}
+#home .hh {
+  font-size: clamp(28px, 6.2vw, 52px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  max-width: 17em;
+  margin: 26px 0 12px;
+}
+#home .hp {
+  font-size: clamp(15px, 2.4vw, 18px);
+  line-height: 1.75;
+  max-width: 58ch;
+  margin: 0;
+}
+#home .gr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+  margin-top: 34px;
+  padding: 0 12px;
+}
+@media (max-width: 700px) {
+  #home .gr {
+    grid-template-columns: 1fr;
+  }
+} /*! tablet in portrait: all modes stacked in one column (landscape and desktop keep 2 columns) */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
+  #home .gr {
+    grid-template-columns: 1fr;
+  }
+}
+#home .chip {
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  appearance: none;
+  text-align: start;
+  cursor: pointer;
+  color: var(--si);
+  font: inherit;
+  border: 0;
+  border-radius: 10px;
+  padding: 36px 24px 24px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.2s;
+}
+#home .chip:active {
+  transform: scale(0.985);
+}
+#home .chip::before,
+#home .chip::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  width: 11px;
+  -webkit-mask: repeating-linear-gradient(#000 0 9px, transparent 9px 21px);
+  mask: repeating-linear-gradient(#000 0 9px, transparent 9px 21px);
+}
+#home .chip::before {
+  inset-inline-start: -10px;
+}
+#home .chip::after {
+  inset-inline-end: -10px;
+}
+#home.bt .chip::before,
+#home.bt .chip::after {
+  animation: sw 1.2s ease-out var(--d, 0s) both;
+}
+#home .chip:hover::before,
+#home .chip:hover::after,
+#home .chip.sel::before,
+#home .chip.sel::after {
+  animation: sw 0.8s ease-out both;
+}
+@keyframes sw {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+#home .nt {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 30px;
+  height: 15px;
+  margin-left: -15px;
+  border-radius: 0 0 15px 15px;
+}
+#home .ic {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#home .ct {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+#home .cm {
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 10px;
+}
+#home .cd {
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 34ch;
+}
+#home .hf {
+  margin: 36px 0 0;
+  text-align: center;
+}
+#home .chip:focus-visible,
+#home .hl:focus-visible {
+  outline: 3px solid var(--gl);
+  outline-offset: 6px;
+} /*! ===== Isolated views: Assembly/Machine coding and Lab guide appear only when chosen on the home screen ===== */
+html:not([data-view="asm"]) .card.asm,
+html:not([data-view="lab"]) .card.lg {
+  display: none;
+}
+html[data-view] #ttm {
+  display: none;
+}
+html[data-view] main {
+  max-width: 760px;
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-view] .kit {
+  display: none;
+}
+html[data-view="asm"] .card.lg,
+html[data-view="lab"] aside,
+html[data-view="lab"] .card.asm {
+  display: none;
+}
+html[data-view="asm"] aside > .card:nth-child(3) {
+  order: -1;
+}
+html[data-view] .card.asm > summary,
+html[data-view] .card.lg > summary {
+  pointer-events: none;
+  cursor: default;
+}
+html[data-view] .card.asm > summary::after,
+html[data-view] .card.lg > summary::after {
+  display: none;
+} /*! ===== v3: bigger green status screen, new LED panel (inside Assembly editor), reordered asm layout ===== */
+#stat {
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 5.4em;
+  padding: 9px 14px 10px 38px;
+}
+html[data-view] .tb {
+  order: -3;
+}
+html[data-view="asm"] .card.asm {
+  order: -2;
+}
+.card.asm .ab.ap {
+  margin-bottom: 6px;
+}
+.card.asm .ab.ap .p {
+  flex: 1 1 160px;
+}
+.card.asm .ab.at {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--bd);
+}
+.card.asm #exs {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.card.asm .lw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.card.asm .ll {
+  order: 1;
+  white-space: nowrap;
+}
+.card.asm #lh {
+  order: 2;
+  margin-inline-start: auto;
+  font: 700 12px var(--mono);
+}
+.card.asm #led {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 900px) {
+  html[data-view="asm"] main {
+    max-width: 1180px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+  html[data-view="asm"] .card.asm {
+    grid-column: 1;
+  }
+  html[data-view="asm"] aside {
+    grid-column: 2;
+  }
+} /*! ===== Assembly editor inside Training Mode + modern LED panel ===== */
+html[data-view="asm"] .card.asm .lw {
+  display: flex;
+}
+html[data-view][data-mode="training"] #tmv {
+  display: none;
+}
+.card.asm .lw {
+  position: relative;
+  gap: 10px 12px;
+  margin: 14px 0 12px;
+  padding: 14px 12px 36px;
+  border-radius: 20px;
+  border: 1px solid #ffffff14;
+  background: radial-gradient(120% 150% at 50% 0, #182650 0, #0b1226 62%);
+  box-shadow:
+    inset 0 1px 0 #ffffff14,
+    0 10px 28px #0006;
+}
+.card.asm .ll {
+  display: inline-flex;
+  align-items: center;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 1;
+}
+.card.asm .ll::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-inline-end: 9px;
+}
+.card.asm #lh {
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: #ffffff0d;
+  border: 1px solid #ffffff22;
+  color: #d7ecff;
+  letter-spacing: 0.04em;
+} /*! LEDs: glossy dome in a double grey bezel */
+.card.asm #led i {
+  --dm: #3a0f18;
+  --lit: #e0203f;
+  --lit2: #b3102d;
+  --gl: #ff2d55;
+  box-sizing: border-box;
+}
+.card.asm #led i::after {
+  transition: opacity 0.09s linear;
+}
+.card.asm #led i::before {
+  top: calc(100% + 4px);
+  font: 600 9.5px var(--mono);
+  opacity: 0.95;
+  letter-spacing: 0.04em;
+}
+[data-theme="light"] .card.asm #led i {
+  --dm: #e5e9f0;
+  --lit: #bacfee;
+  --lit2: #446ab3;
+  --gl: #5986d5;
+} /*! ===== Round LEDs: metal bezel + glossy lens (like the reference) ===== */ /*! ===== Home screen: neon blue (dark theme) / light purple (light theme), follows the internal theme switch ===== */
+#home .hgp {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#home #hth {
+  min-width: 38px;
+  padding: 6px 10px;
+  line-height: 1;
+}
+#home #hth::before {
+  content: "\263E";
+  font-size: 16px;
+}
+[data-theme="light"] #home #hth::before {
+  content: "\2600\FE0E";
+}
+#home .hh {
+  text-shadow: 0 0 28px #35c7ff44;
+}
+#home .chip.sel {
+  box-shadow:
+    inset 0 0 0 2px var(--gl),
+    0 0 38px #35c7ffb0;
+}
+#home .chip::before,
+#home .chip::after {
+  background: linear-gradient(#5f7fb5 0 38%, var(--gl) 50%, #5f7fb5 62% 100%) 0 100%/100% 300% no-repeat;
+}
+#home .nt {
+  box-shadow: inset 0 -2px 4px #000a;
+} /*! ===== Light theme home: neon electric violet ===== */
+[data-theme="light"] #home .hh {
+  text-shadow: 0 0 26px #c4d6f055;
+} /*! ===== Trainer kit keypad: every key the same size (both modes, all screens) ===== */
+#keys {
+  grid-auto-rows: auto;
+  align-items: stretch;
+}
+#keys button,
+#keys button:nth-child(7n + 4) {
+  margin: 0 !important;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1/1.12;
+  min-height: 46px;
+  max-height: 64px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: center;
+}
+#keys .k b {
+  line-height: 1.05;
+}
+#keys .k small {
+  line-height: 1.1;
+  white-space: nowrap;
+} /*! keypad: small spacer between the blue group (3) and the black group (4); all 7 keys stay identical in size */
+#keys {
+  --kg: clamp(4px, 1.2vw, 9px);
+  --ks: clamp(2px, 0.8vw, 6px);
+  gap: var(--kg);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) var(--ks) repeat(4, minmax(0, 1fr));
+}
+#keys button:nth-child(7n + 4) {
+  grid-column: 5;
+}
+#keys button:nth-child(7n + 5) {
+  grid-column: 6;
+}
+#keys button:nth-child(7n + 6) {
+  grid-column: 7;
+}
+#keys button:nth-child(7n + 7) {
+  grid-column: 8;
+}
+@media (min-width: 900px) {
+  #keys {
+    --kg: 9px;
+    --ks: 6px;
+  }
+} /*! ===== Memory window: hex-viewer look (column ruler, address column, zebra rows, neon cursor) ===== */
+.card.mc > summary {
+  letter-spacing: 0.04em;
+}
+#mem {
+  direction: ltr;
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid #ffffff14;
+  background-origin: content-box;
+  background-attachment: local;
+  font-size: min(12.5px, calc((100cqw - 52px) / 33.6));
+  scrollbar-width: thin;
+}
+#mem::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+#mem::-webkit-scrollbar-thumb {
+  background: #35c7ff66;
+  border-radius: 8px;
+}
+#mem s {
+  text-decoration: none;
+  font-weight: 700;
+}
+#mem b {
+  background: linear-gradient(#7fe6ff, #2a9bff);
+  color: #031530;
+  border-radius: 5px;
+  box-shadow: 0 0 10px #35c7ffcc;
+}
+#mem u {
+  color: #ffb86b;
+}
+[data-theme="light"] #mem u {
+  color: #b46343;
+} /*! Memory card: same background/border/shadow as the other cards */
+.card.mc {
+  border-radius: 16px;
+  overflow: visible;
+}
+[data-theme="light"] .card.mc {
+  border-radius: 16px;
+  overflow: visible;
+}
+[data-theme="light"] .card.mc {
+  box-shadow: 0 10px 26px #5873aa26;
+} /*! ===== Memory: on wide screens the bytes spread out (more space between byte and byte) ===== */
+#mh {
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-bottom: 1px solid #35c7ff33;
+  font: 700 min(12.5px, calc((100cqw - 52px) / 33.6)) var(--mono);
+  letter-spacing: 0;
+  word-spacing: clamp(0px, calc((100cqw - 52px - 33.6em) / 17), 3.4em);
+}
+#mh i {
+  font-style: normal;
+  visibility: hidden;
+}
+#mem {
+  word-spacing: clamp(0px, calc((100cqw - 52px - 33.6em) / 17), 3.4em);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: 0;
+}
+#mem s.dots {
+  display: inline-block;
+  width: 5ch;
+  text-align: center;
+  opacity: 0.6;
+  text-shadow: none;
+}
+#mh {
+  border-radius: 14px 14px 0 0;
+} /*! ===== "By Mustafa Aqeel": local angular font stack + cut-corner (polygon) plate ===== */
+.tb .by,
+#home .hf {
+  font-family:
+    "Bahnschrift", "Agency FB", "Eurostile", "Bank Gothic", "DIN Alternate", "DIN Condensed",
+    "Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Segoe UI",
+    system-ui, sans-serif;
+  font-stretch: semi-condensed;
+}
+.tb .by {
+  --cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  position: relative;
+  isolation: isolate;
+  padding: 0.34em 1em 0.34em 0.9em;
+  background: var(--pa);
+  clip-path: var(--cut);
+  text-transform: uppercase;
+}
+.tb .by::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--pf);
+  clip-path: var(--cut);
+}
+.tb .by .bl {
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  opacity: 1;
+}
+.tb .by .bn {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+#home .hf {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  font-size: 12px;
+} /*! MERGED-BASE: declarations from the old colour layers (PALETTE / BLUE-LED / FINAL IDENTITY / LIGHT layers) that DESIGN SYSTEM v2 does not redefine */
+[data-theme="light"] #mem::-webkit-scrollbar-thumb {
+  background: #cad6ed88;
+}
+[data-theme="light"] #tmw {
+  background: repeating-linear-gradient(90deg, #547ac310 0 1px, transparent 1px 22px), #ffffffb8;
+}
+.card > b::before,
+.gd > summary::before {
+  background: linear-gradient(135deg, #35c7ff, #fb923c);
+  box-shadow:
+    0 0 8px #35c7ffaa,
+    0 0 10px #fb923c66;
+}
+:root:not([data-theme="light"]) #asm {
+  color: #fb923c;
+}
+[data-theme="light"] #asm {
+  color: #3c5a99;
+  text-shadow: none;
+}
+[data-theme="light"] .fzP {
+  border-color: #446eb9;
+  background: #446eb91f;
+} /*! ===== Registers window: tiles with name on one side, value on the other (dark = red values) ===== */
+#regs {
+  font: 600 12px var(--mono);
+  margin-bottom: 2px;
+}
+#regs > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--bd);
+  border-inline-start: 3px solid #35c7ff;
+  background: linear-gradient(180deg, #112252, #0a1432);
+  color: #9fc0ff;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 4px 10px #0005;
+}
+#regs > div b {
+  font: 800 14px var(--mono);
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+#regs > div.tkhl {
+  border-radius: 12px;
+} /*! ===================================================================
+   General CSS polish
+   =================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+* {
+  scrollbar-width: thin;
+}
+button,
+summary,
+.chip {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  transition:
+    transform 0.08s,
+    box-shadow 0.15s,
+    filter 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.keys button:hover {
+  filter: brightness(1.1);
+}
+.keys button:active {
+  filter: brightness(0.95);
+}
+button:focus-visible,
+summary:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.chip:focus-visible {
+  border-radius: 12px;
+}
+.card {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.gd > summary {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.15s;
+}
+.gd > summary:hover {
+  border-radius: 14px;
+}
+#regs > div {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.12s;
+}
+#regs > div:hover {
+  transform: translateY(-1px);
+}
+#fl span {
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s;
+}
+img,
+svg {
+  max-width: 100%;
+}
+@media (hover: none) {
+  .keys button:hover {
+    filter: none;
+  }
+} /*! ===================================================================
+   DESIGN SYSTEM v2 — Blue / Violet / Orange  (WCAG AA verified)
+   60% backgrounds  ·  30% violet+blue (cards, kit, nav, active)  ·  10% orange (CTA, badges, highlights)
+   =================================================================== */

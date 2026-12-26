@@ -1,0 +1,414 @@
+/* Light theme */
+/*! ===== Light theme v3: soft grey page, off-white cards (pure white is tiring to read) with a visible border and one small shadow; the section color stays in buttons and titles ===== */
+html:root[data-theme="light"],
+html:root[data-theme="light"] [data-theme="light"] {
+  --bg: #d3d9e2;
+  --cd: #e9edf2;
+  --cd2: #dde3eb;
+  --bd: #bfc9d7;
+  --bd-ui: #94a2b7;
+  --fg: #14203a;
+  --fg2: #37435a;
+  --brand: #18528f;
+  --brand-ink: #133f70;
+  --ring: #1d5fa8;
+  --accent: #ee8440;
+  --accent-ink: #2a1405;
+  --accent-text: #8a3508;
+  --am: #8a3508;
+  --gn: #125a3f;
+  --cy: #1c6189;
+  --pu: #5f44b8;
+  --bl: #1d5fa8;
+  --grad-brand: linear-gradient(135deg, #174a84, #2a74c4);
+  --grad-accent: linear-gradient(135deg, #f7a95f, #e8722c);
+  --nm: 0 1px 2px #14203a14, 0 4px 14px #14203a12;
+  --nm-s: 0 1px 2px #14203a1a;
+  --in: inset 0 1px 2px #14203a1a;
+}
+html:root[data-theme="light"] body,
+html:root[data-theme="light"] #home {
+  background: var(--bg);
+}
+html:root[data-theme="light"] .card,
+html:root[data-theme="light"] .kit,
+html:root[data-theme="light"] #home .chip {
+  background: var(--cd);
+  border: 1px solid var(--bd-ui);
+  box-shadow: var(--nm);
+  color: var(--fg);
+}
+/* the kit is a device: silver-grey body, a little darker than the page cards */
+html:root[data-theme="light"] .kit {
+  background: linear-gradient(170deg, #c9d1dc, #b6c0ce);
+  border-color: #8593aa;
+}
+html:root[data-theme="light"] #home .chip {
+  background: radial-gradient(240px circle at var(--mx) var(--my), #d0dcea, transparent 65%), var(--cd);
+}
+html:root[data-theme="light"] #home .chip.sel {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    var(--nm);
+}
+html:root[data-theme="light"] #home .chip[data-go="kit"] .ic {
+  stroke: #1d5fa8;
+}
+html:root[data-theme="light"] #home .chip[data-go="edu"] .ic {
+  stroke: #b84d10;
+}
+html:root[data-theme="light"] #home .chip[data-go="asm"] .ic {
+  stroke: #6a3fc4;
+}
+html:root[data-theme="light"] #home .chip[data-go="lab"] .ic {
+  stroke: #17694a;
+}
+html:root[data-theme="light"] #home .hl,
+html:root[data-theme="light"] #home .nt {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  box-shadow: var(--nm-s);
+}
+html:root[data-theme="light"] .kit::before {
+  border-color: #14203a1f;
+}
+html:root[data-theme="light"] .card:hover {
+  border-color: #8fa3c0;
+}
+html:root[data-theme="light"] h1,
+html:root[data-theme="light"] .gd details {
+  border-color: var(--bd);
+}
+html:root[data-theme="light"] h1 .hz {
+  background: #fdeee2;
+  color: #a84a12;
+  border: 1px solid #f5cfae;
+}
+html:root[data-theme="light"] .t {
+  background: var(--cd);
+  border: 1px solid var(--bd-ui);
+  color: var(--brand-ink);
+  box-shadow: var(--nm-s);
+}
+html:root[data-theme="light"] .t:hover {
+  background: var(--cd2);
+  border-color: var(--brand);
+}
+html:root[data-theme="light"] .t:active {
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] .t.p,
+html:root[data-theme="light"] .t.p:hover {
+  background: var(--grad-accent);
+  border: 2px solid #ffd2ab;
+  color: #2a1405;
+  box-shadow: 0 5px 12px #e8722c4d;
+}
+html:root[data-theme="light"] .keys .b {
+  background: linear-gradient(150deg, #2a74b8, #1a5189);
+  border: 1px solid #174a7c;
+  color: #fff;
+  box-shadow:
+    0 3px 0 #10375f,
+    0 5px 8px #14203a33;
+}
+html:root[data-theme="light"] .keys .k {
+  background: linear-gradient(160deg, #f0f3f6, #dde3ea);
+  border: 1px solid #a9b5c8;
+  color: #14203a;
+  box-shadow:
+    0 3px 0 #93a1b8,
+    0 5px 8px #14203a2b;
+}
+html:root[data-theme="light"] .k small {
+  color: #133f70;
+}
+html:root[data-theme="light"] .keys button:active {
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] textarea,
+html:root[data-theme="light"] input,
+html:root[data-theme="light"] .ed,
+html:root[data-theme="light"] #alst,
+html:root[data-theme="light"] #mem {
+  background-color: #eef1f5;
+  color: var(--fg);
+  border: 1px solid var(--bd-ui);
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] #asm {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+html:root[data-theme="light"] #ln {
+  background: var(--cd2);
+  border-color: var(--bd);
+}
+html:root[data-theme="light"] .ed:focus-within,
+html:root[data-theme="light"] textarea:focus,
+html:root[data-theme="light"] input:focus {
+  border-color: var(--ring);
+  box-shadow:
+    var(--in),
+    0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent);
+}
+html:root[data-theme="light"] #stat {
+  color: var(--fg);
+  border: 1px solid var(--bd-ui);
+  background:
+    radial-gradient(circle at 16px 19px, #1d5fa8 0 4px, #1d5fa833 5px 7px, transparent 8px), #eef1f5;
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] #stat::first-line {
+  color: var(--brand-ink);
+}
+html:root[data-theme="light"] #regs > div {
+  background: var(--cd);
+  border: 1px solid var(--bd-ui);
+  border-inline-start: 3px solid var(--brand);
+  box-shadow: var(--nm-s);
+  color: var(--fg2);
+}
+html:root[data-theme="light"] #regs b {
+  color: var(--accent-text);
+}
+html:root[data-theme="light"] #fl span {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  color: var(--fg);
+}
+html:root[data-theme="light"] #fl .on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+html:root[data-theme="light"] .card.asm .lw,
+html:root[data-theme="light"] .lw {
+  background: var(--cd2);
+  border-color: var(--bd);
+  box-shadow: var(--in);
+}
+html:root[data-theme="light"] .gd kbd {
+  background: var(--cd);
+  box-shadow: 0 2px 0 var(--bd-ui);
+}
+html:root[data-theme="light"] #tmp {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  box-shadow: 0 14px 32px #14203a38;
+}
+html:root[data-theme="light"] .tmb {
+  --b1: #eef1f5;
+  --b2: #e2e7ee;
+  --bc: #3d78b8;
+  --hl: #1d5fa826;
+  --tx: #14203a;
+  --ac: #8a3508;
+  --hb: #1d5fa810;
+  --sl: #1d5fa806;
+  --gl: 0 0 0 3px #1d5fa81a, var(--nm-s);
+}
+html:root[data-theme="light"] #tmw {
+  border-color: var(--bd);
+}
+html:root[data-theme="light"] #tmv .lv {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  box-shadow: var(--nm-s);
+}
+html:root[data-theme="light"] #tmv .lv.cur {
+  background: #fff0e4;
+  border-color: #f0a469;
+}
+html:root[data-theme="light"][data-view="asm"]:not(.hm) main,
+html:root[data-theme="light"][data-view="asm"]:not(.hm) #qb {
+  --accent: #6a4fc0;
+  --accent-text: #5a3db0;
+  --accent-ink: #fff;
+  --grad-accent: linear-gradient(135deg, #8b6fdc, #5b3fb4);
+  --brand: #6a4fc0;
+  --brand-ink: #4c3598;
+  --am: #5a3db0;
+  --bl: #6a4fc0;
+  --cy: #5a3db0;
+  --ring: #7a5fd0;
+  --bd-ui: #b3a9d3;
+}
+html:root[data-theme="light"][data-view="asm"]:not(.hm) .t.p {
+  background: var(--grad-accent);
+  border-color: #b9a6ee;
+  color: #fff;
+  box-shadow: 0 5px 12px #5b3fb44d;
+}
+
+html:root:root[data-theme="light"] #dock {
+  background: var(--cd) !important;
+  border-color: var(--bd-ui) !important;
+  box-shadow: var(--nm) !important;
+}
+html:root:root[data-theme="light"] #dock button {
+  color: #2b3266 !important;
+}
+html:root:root[data-theme="light"] #ln {
+  color: #434d69 !important;
+}
+html:root:root[data-theme="light"][data-view="asm"] .card > b::before,
+html:root:root[data-theme="light"][data-view="asm"] .gd > summary::before {
+  background: #6a4fc0 !important;
+}
+
+/* Editor panels */
+html:root:root[data-theme="light"] :is(#sheet, #exl9, #ed8bar, #ides) {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  box-shadow: var(--nm);
+}
+html:root:root[data-theme="light"] #ur button {
+  background: var(--cd);
+  border-color: var(--bd-ui);
+  box-shadow: var(--nm-s);
+}
+
+/*! Lab Guide */
+html:root:root[data-theme="light"][data-view="lab"]:not(.hm) {
+  --brand: #17734f;
+  --brand-ink: #125c40;
+  --ring: #17734f;
+}
+html:root:root[data-theme="light"] .lgx-ed {
+  background: #ebf1ee;
+  border-color: #cfe3da;
+  box-shadow: var(--in);
+}
+html:root:root[data-theme="light"] .lgx-ed .lgx-ln {
+  background: #e7f1ec;
+  color: #557568;
+}
+html:root:root[data-theme="light"] .lgx-code {
+  color: var(--fg);
+}
+html:root:root[data-theme="light"] .lgx-sm {
+  background: #e2ece7;
+  color: #143127;
+  border: 1px solid #cfe3da;
+}
+html:root:root[data-theme="light"] :is(.lgx-pill.er, .lgx-tb i.er, .lgx-tr.er, .lgx-tm) {
+  color: #a3332a;
+}
+html:root:root[data-theme="light"] .lgx-tm .hn {
+  color: #825926;
+}
+html:root:root[data-theme="light"][data-view="lab"]:not(.hm) .lgx-hx .a {
+  color: #1b6c51;
+}
+
+/* what was still using the night colors */
+[data-theme="light"] #bo {
+  background: #eef1f5;
+  border-color: var(--bd-ui);
+  --fst: #17529c;
+  --fct: #6f2ba8;
+  --fon: #a33f08;
+  --ffl: #6f4100;
+  --fno: #4d586f;
+}
+[data-theme="light"] #bo .op {
+  --c: #1a5db0;
+}
+[data-theme="light"] #bo .d {
+  --c: #8a3508;
+}
+[data-theme="light"] #bo .w {
+  --c: #17694a;
+}
+[data-theme="light"] #bo .mod {
+  --c: #7a33b8;
+}
+[data-theme="light"] #bo .reg {
+  --c: #7d5c00;
+}
+[data-theme="light"] #bo .rm {
+  --c: #b02a72;
+}
+[data-theme="light"] #bo .dsp,
+[data-theme="light"] #bo .bd {
+  --c: #4f5d78;
+  color: #4f5d78;
+}
+[data-theme="light"] #bo .sd .l {
+  filter: none;
+}
+[data-theme="light"] #mem u {
+  color: #8a3508;
+}
+[data-theme="light"] #tbl {
+  background: var(--cd2);
+  border-color: var(--bd-ui);
+}
+[data-theme="light"] #alv .hn {
+  color: #7a4e00;
+}
+[data-theme="light"] #tmw #tkhint {
+  color: var(--am) !important;
+  border-color: var(--am) !important;
+}
+[data-theme="light"] :is(.stkbar b, #stk .sc, #stk i) {
+  color: var(--am);
+}
+[data-theme="light"] #stk :is(.sh, span, em, p) {
+  opacity: 0.85;
+}
+[data-theme="light"] #bfv .bfl {
+  opacity: 1;
+}
+[data-theme="light"] #bfv :is(.bfb, .bfc):not(.on) {
+  color: #5c4c3e;
+}
+[data-theme="light"] .lv:disabled {
+  opacity: 0.75;
+}
+[data-theme="light"] .lgx-ih,
+[data-theme="light"] .lgx-note {
+  opacity: 1;
+}
+html:root[data-theme="light"] .ti-l {
+  color: #8a3508;
+}
+html:root[data-theme="light"] #ln {
+  color: #434d69;
+}
+html:root[data-theme="light"] #home .tk {
+  opacity: 1;
+}
+html:root[data-theme="light"] #home .hpn i {
+  color: #8a3508;
+}
+/* Lab Guide: the small keys look like the keys of the day-mode kit */
+[data-theme="light"] .kc:is(.hx, .cmd) {
+  background: linear-gradient(160deg, #f0f3f6, #dde3ea);
+  border-color: #a9b5c8;
+  color: #14203a;
+  box-shadow: 0 2px 0 #93a1b8;
+}
+[data-theme="light"] .kc.fn {
+  background: linear-gradient(150deg, #2a74b8, #1a5189);
+  border-color: #174a7c;
+  color: #fff;
+  box-shadow: 0 2px 0 #10375f;
+}
+[data-theme="light"] .kc:not(.fn) small {
+  color: #133f70;
+}
+
+/* HEX table of the wide editor: a full, thin frame around each cell */
+html:root[data-theme="light"] #pHex #ltw tbody textarea {
+  box-shadow: none;
+}
+html:root[data-theme="light"] #pHex #ltw tbody textarea:not(:focus) {
+  border-color: var(--bd);
+}
+
+[data-theme="light"] :is(#astabs, .ach) i[data-k="e"] {
+  color: #8c2f26 !important;
+}

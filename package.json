@@ -1,0 +1,13 @@
+{
+  "name": "tke-86",
+  "private": true,
+  "description": "Trainer Kit Emulator for 8086. The site itself needs no build step to run; this only turns src/ into the small files that are published.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "terser": "^5.36.0"
+  }
+}

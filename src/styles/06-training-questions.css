@@ -1,0 +1,227 @@
+/* Training: common mistakes, choices, tables beside the kit */
+/*! Level 3: "Common mistake" badge, multiple-choice options inside the board, one-time Tables tip */
+.tkk.wn[data-k] {
+  --kc: #f59e0b;
+  background: #2b1a04;
+}
+[data-theme="light"] .tkk.wn[data-k] {
+  --kc: #8a3508;
+  background: var(--cd);
+}
+.tkk.wn::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--kc);
+  color: #1a1000;
+  font-size: 9px;
+  line-height: 1;
+  vertical-align: 1px;
+}
+[data-theme="light"] .tkk.wn::before {
+  color: #fff;
+}
+#bo .tkch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  direction: ltr;
+}
+#bo .tkch button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid #5aa0ff88;
+  background: #ffffff10;
+  color: inherit;
+  font: 700 12px/1.2 var(--mono);
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme="light"] #bo .tkch button {
+  border-color: #3566a8aa;
+  background: #3566a80d;
+}
+#bo .tkch button.ok {
+  border-color: #34d399;
+  background: #34d39933;
+}
+#bo .tkch button.no {
+  border-color: #ef4444;
+  background: #ef444422;
+  text-decoration: line-through;
+  opacity: 0.6;
+  animation: tkShk 0.28s;
+}
+#bo .tkch button:disabled:not(.ok):not(.no) {
+  opacity: 0.5;
+}
+@keyframes tkShk {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+html.lite #bo .tkch button.no {
+  animation: none;
+}
+#tbtip {
+  display: none;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #fb923c;
+  background: #fb923c22;
+  color: inherit;
+  font:
+    600 12px/1.4 system-ui,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+}
+#tbtip.on {
+  display: block;
+  animation: tbTip 0.35s ease-out;
+}
+@keyframes tbTip {
+  from {
+    opacity: 0;
+  }
+}
+html .tmh b {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+html[data-theme="light"] .tmh b {
+  background: #3a94bd;
+  box-shadow: 0 0 8px #3a94bd;
+}
+html #tmw[data-lv="3"] .tmh b {
+  display: none;
+} /*! explanation screen: a little taller everywhere, clearly bigger on tablets / large screens */
+html[data-mode="training"] {
+  --tbh: 212px;
+}
+@media (min-width: 700px) {
+  html[data-mode="training"] {
+    --tbh: 272px;
+  }
+  html[data-mode="training"] .tmr {
+    height: 128px;
+  }
+  html[data-mode="training"] #tmt {
+    padding-inline-start: 112px;
+  }
+  html[data-mode="training"] .tmk,
+  html[data-mode="training"] #tkln {
+    padding-inline-start: 116px;
+  }
+  html[data-mode="training"] #tmw #tmt {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  html.ar[data-mode="training"] #tmw #tmt {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  html[data-mode="training"] #tmt code {
+    font-size: 14px;
+  }
+  html[data-mode="training"] .tmk button {
+    height: 34px;
+  }
+  html[data-mode="training"] .tmc {
+    bottom: 40px;
+  }
+}
+@media (min-width: 1100px) {
+  html[data-mode="training"] {
+    --tbh: 300px;
+  }
+  html[data-mode="training"] #tmw #tmt {
+    font-size: 17px;
+  }
+  html.ar[data-mode="training"] #tmw #tmt {
+    font-size: 18px;
+  }
+} /*! wide screens: the tables panel sits beside the trainer kit (top of the right column) */
+html.tbs #tbl {
+  margin: 0;
+  position: sticky;
+  top: 8px;
+  z-index: 6;
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+}
+html.tbs #tbl[hidden] {
+  display: none;
+}
+#tbl .lga {
+  display: none;
+}
+html[lang="ar"] #tbl .lga {
+  display: inline;
+}
+html[lang="ar"] #tbl .lge {
+  display: none;
+}
+#tbl .tbp[data-p="alg"] {
+  --hc: #fbbf24;
+}
+#tbl .tbal {
+  margin: 0;
+  padding-inline-start: 22px;
+  font:
+    600 12.5px/1.6 system-ui,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  text-align: start;
+}
+#tbl .tbal li {
+  margin: 5px 0;
+}
+#tbl .tbal b {
+  font-family: var(--mono);
+  color: var(--hc);
+}
+[data-theme="light"] #tbl .tbp[data-p="alg"] {
+  --hc: #b24e16;
+}
+html[lang="ar"] #tbl .tbp[data-p="alg"] {
+  direction: rtl;
+  text-align: right;
+} /*! Final test: Skip sits at the far end of the board header (far right in English, far left in Arabic), small; the page counter makes room */
+#tmw.qz .tmk {
+  position: static;
+}
+#tmw.qz .tmh {
+  padding-inline-end: 76px;
+}
+html #tmw.ls.qz:not(.qn) .tmk #tks {
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  inset-inline-end: 12px;
+  height: 20px !important;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  line-height: 1;
+}
+html.ar #tmw.ls.qz:not(.qn) .tmk #tks {
+  font-size: 11px;
+} /*! Levels menu: the Unlock-all button (and its confirm box) sits above Level 1 */
+#tmv .ua0,
+#tmv .ua {
+  order: -1;
+}
