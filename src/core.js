@@ -4283,9 +4283,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     chg = -1; /* how many bits the last plain instruction changed, -1 = a shift or rotate */
   const doneT = () => {
     ct.textContent =
-      chg < 0
-        ? T("DONE", "تم")
-        : T(chg + (chg == 1 ? " bit changed" : " bits changed"), "تغيّر: " + chg);
+      chg < 0 ? T("DONE", "تم") : T(chg + (chg == 1 ? " bit changed" : " bits changed"), "تغيّر: " + chg);
   };
   /* bursts of instructions: render only the last one, once */ const defer = (f) => {
     dfn = f;
