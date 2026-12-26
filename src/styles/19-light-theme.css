@@ -2,21 +2,21 @@
 /*! ===== Light theme v3: soft grey page, off-white cards (pure white is tiring to read) with a visible border and one small shadow; the section color stays in buttons and titles ===== */
 html:root[data-theme="light"],
 html:root[data-theme="light"] [data-theme="light"] {
-  --bg: #dfe4eb;
-  --cd: #f4f6f9;
-  --cd2: #e8ecf2;
-  --bd: #ccd4e0;
-  --bd-ui: #a3afc2;
+  --bg: #d3d9e2;
+  --cd: #e9edf2;
+  --cd2: #dde3eb;
+  --bd: #bfc9d7;
+  --bd-ui: #94a2b7;
   --fg: #14203a;
-  --fg2: #414e68;
-  --brand: #1d5fa8;
-  --brand-ink: #174a84;
+  --fg2: #37435a;
+  --brand: #18528f;
+  --brand-ink: #133f70;
   --ring: #1d5fa8;
   --accent: #ee8440;
   --accent-ink: #2a1405;
-  --accent-text: #963c0b;
-  --am: #963c0b;
-  --gn: #17694a;
+  --accent-text: #8a3508;
+  --am: #8a3508;
+  --gn: #125a3f;
   --cy: #1c6189;
   --pu: #5f44b8;
   --bl: #1d5fa8;
@@ -40,12 +40,12 @@ html:root[data-theme="light"] #home .chip {
 }
 /* the kit is a device: silver-grey body, a little darker than the page cards */
 html:root[data-theme="light"] .kit {
-  background: linear-gradient(170deg, #d8dee7, #c5cedb);
-  border-color: #94a1b6;
+  background: linear-gradient(170deg, #c9d1dc, #b6c0ce);
+  border-color: #8593aa;
 }
 html:root[data-theme="light"] #home .chip {
   background:
-    radial-gradient(240px circle at var(--mx) var(--my), #dbe6f3, transparent 65%), var(--cd);
+    radial-gradient(240px circle at var(--mx) var(--my), #d0dcea, transparent 65%), var(--cd);
 }
 html:root[data-theme="light"] #home .chip.sel {
   box-shadow:
@@ -114,7 +114,7 @@ html:root[data-theme="light"] .keys .b {
     0 5px 8px #14203a33;
 }
 html:root[data-theme="light"] .keys .k {
-  background: linear-gradient(160deg, #f8f9fb, #e9edf3);
+  background: linear-gradient(160deg, #f0f3f6, #dde3ea);
   border: 1px solid #a9b5c8;
   color: #14203a;
   box-shadow:
@@ -122,7 +122,7 @@ html:root[data-theme="light"] .keys .k {
     0 5px 8px #14203a2b;
 }
 html:root[data-theme="light"] .k small {
-  color: #174a84;
+  color: #133f70;
 }
 html:root[data-theme="light"] .keys button:active {
   box-shadow: var(--in);
@@ -132,7 +132,7 @@ html:root[data-theme="light"] input,
 html:root[data-theme="light"] .ed,
 html:root[data-theme="light"] #alst,
 html:root[data-theme="light"] #mem {
-  background-color: #f8f9fb;
+  background-color: #eef1f5;
   color: var(--fg);
   border: 1px solid var(--bd-ui);
   box-shadow: var(--in);
@@ -157,7 +157,7 @@ html:root[data-theme="light"] input:focus {
 html:root[data-theme="light"] #stat {
   color: var(--fg);
   border: 1px solid var(--bd-ui);
-  background: radial-gradient(circle at 16px 19px, #1d5fa8 0 4px, #1d5fa833 5px 7px, transparent 8px), #f8f9fb;
+  background: radial-gradient(circle at 16px 19px, #1d5fa8 0 4px, #1d5fa833 5px 7px, transparent 8px), #eef1f5;
   box-shadow: var(--in);
 }
 html:root[data-theme="light"] #stat::first-line {
@@ -199,12 +199,12 @@ html:root[data-theme="light"] #tmp {
   box-shadow: 0 14px 32px #14203a38;
 }
 html:root[data-theme="light"] .tmb {
-  --b1: #f8f9fb;
-  --b2: #eceff5;
+  --b1: #eef1f5;
+  --b2: #e2e7ee;
   --bc: #3d78b8;
   --hl: #1d5fa826;
   --tx: #14203a;
-  --ac: #963c0b;
+  --ac: #8a3508;
   --hb: #1d5fa810;
   --sl: #1d5fa806;
   --gl: 0 0 0 3px #1d5fa81a, var(--nm-s);
@@ -251,7 +251,7 @@ html:root:root[data-theme="light"] #dock button {
   color: #2b3266 !important;
 }
 html:root:root[data-theme="light"] #ln {
-  color: #4c5674 !important;
+  color: #434d69 !important;
 }
 html:root:root[data-theme="light"][data-view="asm"] .card > b::before,
 html:root:root[data-theme="light"][data-view="asm"] .gd > summary::before {
@@ -277,7 +277,7 @@ html:root:root[data-theme="light"][data-view="lab"]:not(.hm) {
   --ring: #17734f;
 }
 html:root:root[data-theme="light"] .lgx-ed {
-  background: #f3f7f5;
+  background: #ebf1ee;
   border-color: #cfe3da;
   box-shadow: var(--in);
 }
@@ -289,7 +289,7 @@ html:root:root[data-theme="light"] .lgx-code {
   color: var(--fg);
 }
 html:root:root[data-theme="light"] .lgx-sm {
-  background: #e9f2ed;
+  background: #e2ece7;
   color: #143127;
   border: 1px solid #cfe3da;
 }
@@ -305,19 +305,19 @@ html:root:root[data-theme="light"][data-view="lab"]:not(.hm) .lgx-hx .a {
 
 /* what was still using the night colors */
 [data-theme="light"] #bo {
-  background: #f8f9fb;
+  background: #eef1f5;
   border-color: var(--bd-ui);
-  --fst: #1a5db0;
-  --fct: #7a33b8;
+  --fst: #17529c;
+  --fct: #6f2ba8;
   --fon: #a33f08;
-  --ffl: #7a4800;
-  --fno: #5b677f;
+  --ffl: #6f4100;
+  --fno: #4d586f;
 }
 [data-theme="light"] #bo .op {
   --c: #1a5db0;
 }
 [data-theme="light"] #bo .d {
-  --c: #963c0b;
+  --c: #8a3508;
 }
 [data-theme="light"] #bo .w {
   --c: #17694a;
@@ -340,7 +340,7 @@ html:root:root[data-theme="light"][data-view="lab"]:not(.hm) .lgx-hx .a {
   filter: none;
 }
 [data-theme="light"] #mem u {
-  color: #963c0b;
+  color: #8a3508;
 }
 [data-theme="light"] #tbl {
   background: var(--cd2);
@@ -373,20 +373,20 @@ html:root:root[data-theme="light"][data-view="lab"]:not(.hm) .lgx-hx .a {
   opacity: 1;
 }
 html:root[data-theme="light"] .ti-l {
-  color: #963c0b;
+  color: #8a3508;
 }
 html:root[data-theme="light"] #ln {
-  color: #4c5674;
+  color: #434d69;
 }
 html:root[data-theme="light"] #home .tk {
   opacity: 1;
 }
 html:root[data-theme="light"] #home .hpn i {
-  color: #963c0b;
+  color: #8a3508;
 }
 /* Lab Guide: the small keys look like the keys of the day-mode kit */
 [data-theme="light"] .kc:is(.hx, .cmd) {
-  background: linear-gradient(160deg, #f8f9fb, #e9edf3);
+  background: linear-gradient(160deg, #f0f3f6, #dde3ea);
   border-color: #a9b5c8;
   color: #14203a;
   box-shadow: 0 2px 0 #93a1b8;
@@ -398,7 +398,7 @@ html:root[data-theme="light"] #home .hpn i {
   box-shadow: 0 2px 0 #10375f;
 }
 [data-theme="light"] .kc:not(.fn) small {
-  color: #174a84;
+  color: #133f70;
 }
 
 /* HEX table of the wide editor: a full, thin frame around each cell */

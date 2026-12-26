@@ -305,19 +305,11 @@ html #ahd > i {
   box-shadow: 0 6px 16px #3b076677 !important;
 }
 
-/* phones: the training board grows with its text up to a limit, then the text scrolls inside it */
+/* phones: the training board has one height for every step, so the keys below it never move;
+   a longer text scrolls inside it */
 @media (max-width: 600px) {
-  html[data-mode="training"] #tmw.ls {
-    height: auto !important;
-    min-height: 180px;
-  }
-  html[data-mode="training"] #tmw.ls .tmb {
-    height: auto !important;
-    min-height: 178px !important;
-    max-height: min(62vh, 440px);
-  }
-  html[data-mode="training"] #tmw.ls #tmt {
-    flex: 1 1 auto;
+  html[data-mode="training"] {
+    --tbh: clamp(212px, 27vh, 232px);
   }
 }
 /* long byte strings wrap inside the board instead of being cut off */
@@ -363,7 +355,7 @@ html:root[data-theme="light"] #bfv .bfsp option {
 }
 /* Assembly editor, light theme: status bar and help box */
 html:root:root:root:root:root:root:root[data-theme="light"][data-view="asm"] .card.asm #ides {
-  background: linear-gradient(145deg, #f1f3f8, #e2e6f0);
+  background: linear-gradient(145deg, #e8ebf2, #d9deea);
   border-color: #d5d9ee;
   color: #4a5180;
 }

@@ -637,10 +637,10 @@ input:focus {
   background: var(--bd);
 }
 [data-theme="light"] #alst .e {
-  color: #a34a40;
+  color: #8c2f26;
 }
 [data-theme="light"] #alst .h {
-  color: #24704a;
+  color: #1a5a39;
 }
 [data-theme="light"] .gd details > div {
   color: #2a3a5c;
@@ -2550,20 +2550,20 @@ html[data-mode="training"] .tmk button {
   --kc: #fb7185;
 }
 [data-theme="light"] .tkk {
-  background: var(--bd);
+  background: var(--cd);
   box-shadow: 0 2px 6px #c2cde233;
 }
 [data-theme="light"] .tkk[data-k="c"] {
-  --kc: #5280bd;
+  --kc: #1f4c86;
 }
 [data-theme="light"] .tkk[data-k="e"] {
-  --kc: #738cbf;
+  --kc: #3d4f86;
 }
 [data-theme="light"] .tkk[data-k="x"] {
-  --kc: #2f886a;
+  --kc: #14573a;
 }
 [data-theme="light"] .tkk[data-k="q"] {
-  --kc: #c26877;
+  --kc: #93293c;
 }
 #tmw.ls .tkk {
   display: block;

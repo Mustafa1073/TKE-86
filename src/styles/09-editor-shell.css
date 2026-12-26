@@ -171,7 +171,7 @@ html[data-view="asm"] .card.asm > summary::after {
   background: color-mix(in srgb, var(--gn) 12%, transparent);
 }
 html[data-theme="light"] #asst[data-st="ok"] {
-  color: #24704a;
+  color: #1a5a39;
   background: #24704a14;
 }
 #asst[data-st="run"] {
@@ -179,7 +179,7 @@ html[data-theme="light"] #asst[data-st="ok"] {
   background: #35e08a1a;
 }
 html[data-theme="light"] #asst[data-st="run"] {
-  color: #24704a;
+  color: #1a5a39;
   background: #24704a1a;
 }
 #asst[data-st="run"]::before {
@@ -191,7 +191,7 @@ html[data-theme="light"] #asst[data-st="run"] {
   border-color: #ff5a4d66;
 }
 html[data-theme="light"] #asst[data-st="err"] {
-  color: #a34a40;
+  color: #8c2f26;
 }
 #asst[data-st="mod"] {
   color: var(--fg2);
@@ -267,7 +267,7 @@ html[data-theme="light"] #asst[data-st="err"] {
   color: #ff8a80;
 }
 html[data-theme="light"] #astabs i[data-k="e"] {
-  color: #a34a40;
+  color: #8c2f26;
 }
 #astabs i[data-k="k"],
 #astabs i[data-k="o"] {
@@ -385,7 +385,7 @@ html[data-view="asm"] .card.asm[data-tab="o"] .lw {
   color: var(--gn);
 }
 html[data-theme="light"] .lt .ad b {
-  color: #24704a;
+  color: #1a5a39;
 }
 .lt .bt {
   display: flex;
@@ -449,7 +449,7 @@ html[data-theme="light"] .lt .ad b {
   color: #ff7468;
 }
 html[data-theme="light"] .lt tr.bad textarea {
-  color: #a34a40;
+  color: #8c2f26;
 }
 .lt tr.lr.bad td,
 .lt tr.lr.wn td {
@@ -485,7 +485,7 @@ html[data-theme="light"] .lt tr.bad textarea {
   color: var(--fg2);
 }
 html[data-theme="light"] .lt .le .e {
-  color: #a34a40;
+  color: #8c2f26;
 }
 html[data-theme="light"] .lt .le .w {
   color: #7b5a1f;
@@ -600,7 +600,7 @@ html[data-theme="light"] #astabs i[data-k="w"] {
   unicode-bidi: plaintext;
 }
 html[data-theme="light"] #ltm {
-  color: #a34a40;
+  color: #8c2f26;
 }
 #ltx.arm {
   background: #ff3b30;
@@ -622,7 +622,7 @@ html[data-theme="light"] #ltm {
   touch-action: manipulation;
 }
 html[data-theme="light"] #ltx {
-  color: #a34a40;
+  color: #8c2f26;
   border-color: #a34a4088;
 }
 #ltx:hover,
@@ -718,7 +718,7 @@ html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #asm {
   color: #fb923c;
 }
 html[data-theme="light"][data-view="asm"]:not(.hm) #asm {
-  color: #b24e16;
+  color: #8a3508;
 }
 html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #asm::placeholder {
   color: #d6ceff66;
@@ -758,7 +758,7 @@ html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #regs b {
   text-shadow: none;
 }
 html[data-theme="light"][data-view="asm"]:not(.hm) #regs b {
-  color: #b24e16;
+  color: #8a3508;
 }
 html:root:not([data-theme="light"])[data-view="asm"]:not(.hm) #fl .on {
   border-color: #b4a8f6;
@@ -907,7 +907,7 @@ html:root:root:root:root .card.asm #asx:hover {
   border-color: #ff8a8099;
 }
 html[data-theme="light"]:root:root:root:root .card.asm #asx:hover {
-  color: #a34a40;
+  color: #8c2f26;
   border-color: #a34a4099;
 }
 
@@ -968,7 +968,7 @@ html[data-theme="light"][data-view="asm"]:not(.hm) #lgo {
   --vl: color-mix(in srgb, var(--cd) 82%, transparent);
   --s1: var(--cd);
   --s2: #efedf8;
-  --ac: #6a4fc0;
+  --ac: #5438a8;
   --pc: #342c5b;
   --kc: #fff;
 }

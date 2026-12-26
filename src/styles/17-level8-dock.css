@@ -100,9 +100,15 @@ html[data-theme="light"]:root:root:root #ed8bar button {
   color: var(--fg);
 }
 html[data-theme="light"] #ed8bar :not([data-d="asr"]) > i {
-  background: #f8f9fb;
+  background: #eef1f5;
   border-color: var(--bd);
   box-shadow: 0 4px 0 var(--bd-ui);
+}
+html[data-theme="light"] #ed8bar [data-d="asp"] i {
+  color: #8a5200;
+}
+html[data-theme="light"] #ed8bar :is([data-d="ast"], [data-d="asx"]) i {
+  color: #a32318;
 }
 html[data-theme="light"] #ed8bar [data-d="asx"].arm i {
   background: #f0cbcb;

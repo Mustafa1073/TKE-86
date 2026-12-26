@@ -5,8 +5,8 @@
   background: #2b1a04;
 }
 [data-theme="light"] .tkk.wn[data-k] {
-  --kc: #b24e16;
-  background: #eaeef6;
+  --kc: #8a3508;
+  background: var(--cd);
 }
 .tkk.wn::before {
   content: "!";

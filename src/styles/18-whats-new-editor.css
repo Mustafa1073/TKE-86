@@ -341,7 +341,7 @@ html[data-theme="light"] #nw .nwapp u {
   color: #6e5db8;
 }
 html[data-theme="light"] #nw .nwapp s {
-  color: #b24e16;
+  color: #8a3508;
 }
 html[data-theme="light"] #nw .nwapp li em {
   color: #6e581c;
@@ -353,7 +353,7 @@ html[data-theme="light"] #nw .wrow {
   border-color: var(--cd2);
 }
 html[data-theme="light"] #nw .wrow b {
-  color: #3566a8;
+  color: #235088;
 }
 html[data-theme="light"] #nw .whd {
   color: var(--fg2);
@@ -368,13 +368,13 @@ html[data-theme="light"] #nw .wsum {
   border-color: var(--bd);
 }
 html[data-theme="light"] #nw .wsum b {
-  color: #b24e16;
+  color: #8a3508;
 }
 html[data-theme="light"] #nw .wreg i {
   background: var(--cd2);
 }
 html[data-theme="light"] #nw .wreg b {
-  color: #b24e16;
+  color: #8a3508;
 }
 html[data-theme="light"] #nw .wflags i {
   border-color: var(--bd);

@@ -189,13 +189,13 @@ html[data-theme="light"]:root:root:root #hl {
   color: var(--fg);
 }
 html[data-theme="light"] #hl .hm {
-  color: #6a4fc0;
+  color: #5438a8;
 }
 html[data-theme="light"] #hl .hr {
   color: #286576;
 }
 html[data-theme="light"] #hl .hn {
-  color: #b24e16;
+  color: #8a3508;
 }
 html[data-theme="light"] #hl .hb {
   color: #775925;
@@ -437,7 +437,7 @@ html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] :is(#ast
     border-bottom-color: var(--bd);
   }
   html[data-theme="light"]:root:root:root:root:root #ide :is(button:not([data-p="asr"]), select) {
-    background: #f8f9fb;
+    background: #eef1f5;
     color: var(--fg);
     border-color: var(--bd-ui);
   }
@@ -446,7 +446,7 @@ html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] :is(#ast
     border-color: var(--bd);
   }
   html[data-theme="light"] :is(#ltw, #ltw > *) {
-    background: #f8f9fb !important;
+    background: #eef1f5 !important;
   }
 }
 @media (min-width: 1000px) and (orientation: landscape) {
@@ -743,7 +743,7 @@ html:root:root:root:root:root:root #ide [data-p="asr"] svg {
   }
   html[data-theme="light"]:root:root:root #dock :not([data-d="asr"]) > i,
   html[data-theme="light"]:root:root:root #sheet :is(button, select) {
-    background: #f8f9fb;
+    background: #eef1f5;
     border-color: var(--bd-ui);
     box-shadow: 0 4px 0 #b9c3da;
     color: var(--fg);
@@ -1230,14 +1230,14 @@ html[data-theme="light"]:root:root:root:root:root:root:root #ide .s4 button svg 
   stroke: #3566a8;
 }
 html[data-theme="light"]:root:root:root:root:root:root:root #ide .s1 h4 {
-  color: #6a4fc0;
+  color: #5438a8;
 }
 html[data-theme="light"]:root:root:root:root:root:root:root #ide .s2 h4 {
   color: #2a6b42;
 }
 html[data-theme="light"]:root:root:root:root:root:root:root #ide .s3 h4 {
-  color: #963c0b;
+  color: #8a3508;
 }
 html[data-theme="light"]:root:root:root:root:root:root:root #ide .s4 h4 {
-  color: #3566a8;
+  color: #235088;
 }
