@@ -319,9 +319,9 @@ html[data-mode="training"] #tmw #tmt code.w {
   box-decoration-break: clone;
 }
 
-/* Assembly editor, desktop: the menu opens under its button (left side) */
+/* Assembly editor, desktop, Arabic: the button is on the left, so the menu opens there too */
 @media (min-width: 1000px) and (orientation: landscape) {
-  html:root[data-view="asm"] #tmp {
+  html:root.ar[data-view="asm"] #tmp {
     right: auto;
     left: 0;
   }

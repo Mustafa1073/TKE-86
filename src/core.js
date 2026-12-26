@@ -5689,8 +5689,8 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       (c.std ? row("sb", !c.it.length, BASE, "", a ? "القاع" : "bottom") : "");
   };
   /* ---- animation player ---- */
-  const DUR = 1600,
-    STAG = 550;
+  const DUR = 2500,
+    STAG = 850;
   let tok = 0,
     now = null;
   const regEl = (n) => {
@@ -5707,7 +5707,8 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const fly = (val, tag, from, to, delay) =>
     new Promise((ok) => {
       const L = lite(),
-        dur = (L ? 1100 : DUR) / (last.length > 3 ? 2 : 1) /* a long run of PUSH / POP plays faster */,
+        dur =
+          (L ? 1800 : DUR) / (last.length > 6 ? 2 : last.length > 3 ? 1.5 : 1) /* a long run plays faster */,
         all = [];
       for (let g = L ? 0 : 2; g >= 0; g--) {
         const t = document.createElement("div");
@@ -5740,7 +5741,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         }
         const an = t.animate(K, {
           duration: dur,
-          delay: delay + g * 70,
+          delay: delay + g * 90,
           easing: "cubic-bezier(.5,0,.25,1)",
           fill: "both",
         });
@@ -5761,7 +5762,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const slide = (x, dy) =>
     dy &&
     x.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
-      duration: 550,
+      duration: 850,
       easing: "cubic-bezier(.3,1.25,.5,1)",
     });
   const move = (c) => {
@@ -5821,14 +5822,14 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         to = R.map((x, i) => regEl(e.dst[i] || e.before.it[i].l));
       /* the register shows its new value when the value arrives */
       if (e == last[last.length - 1]) to.forEach((x) => x && x.classList.add("stkwait"));
-      await wait(250);
+      await wait(450);
       if (id != tok) return;
       await Promise.all(
         R.map((row, i) => {
           const x = e.before.it[i],
             dst = to[i],
             from = row.querySelector("b").getBoundingClientRect();
-          setTimeout(() => row.classList.add("out"), i * STAG + 300);
+          setTimeout(() => row.classList.add("out"), i * STAG + 450);
           return fly(
             x.v,
             e.dst[i] || x.l || "POP",
@@ -5871,7 +5872,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ((e.push ? e.before.sp - e.after.sp : e.after.sp - e.before.sp) & 65535);
       await one(e, id);
       if (id != tok) return;
-      await wait(last.length > 3 ? 120 : 350);
+      await wait(last.length > 3 ? 250 : 650);
       if (id != tok) return;
     }
     playing = false;

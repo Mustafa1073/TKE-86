@@ -922,7 +922,7 @@
     animation: nwGrow 0.7s ease-out backwards;
   }
   html:not(.lite) #nw .nstk :is(i, b, code) {
-    animation: nwPush1 6.5s 0.4s ease-out infinite backwards;
+    animation: nwPush1 11s 0.5s ease-out infinite backwards;
   }
   html:not(.lite) #nw .nstk p:nth-child(2) i {
     animation-name: nwPush2;
