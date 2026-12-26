@@ -47,15 +47,15 @@ ttm.onclick = () => {
   tmo.dir = a ? "rtl" : "ltr";
   tmZ(k == "in");
   tmo.querySelector(".tmo-t").textContent =
-    k == "in" ? (a ? "وضع التدريب" : "Training Mode") : a ? "الوضع العادي" : "Normal Mode";
+    k == "in" ? (a ? "الوضع التعليمي" : "Educational Mode") : a ? "جهاز التدريب" : "Trainer Kit";
   tmo.querySelector(".tmo-s").textContent =
     k == "in"
       ? a
-        ? "الوضع التعليمي مفعّل"
-        : "Educational mode is on"
+        ? "دروس وتمارين خطوة بخطوة"
+        : "Lessons and exercises, step by step"
       : a
-        ? "العودة إلى الوضع القياسي"
-        : "Back to the standard kit";
+        ? "أدخل برنامجك من لوحة المفاتيح"
+        : "Enter your program from the keypad";
   let f = 0,
     t2;
   const flip = () => {
@@ -72,7 +72,7 @@ ttm.onclick = () => {
       }
       document.dispatchEvent(new CustomEvent("m86:mode", { detail: { training: TM } }));
     },
-    t1 = setTimeout(flip, 330),
+    t1 = setTimeout(flip, 470),
     end = () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -89,7 +89,7 @@ ttm.onclick = () => {
   void tmo.offsetWidth;
   tmoGo(true);
   tmd.addEventListener("animationend", end);
-  t2 = setTimeout(end, 1400);
+  t2 = setTimeout(end, 2100);
 };
 function tmX() {
   const a = LG == "ar",

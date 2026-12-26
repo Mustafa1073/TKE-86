@@ -924,25 +924,25 @@ main > :not(.kit):not(.tb) {
   transform-origin: left;
 }
 #tmo.go .tmo-d {
-  animation: tmoD 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: tmoD 1.5s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 #tmo.go .tmo-c {
-  animation: tmoC 0.9s ease both;
+  animation: tmoC 1.5s ease both;
 }
 #tmo.go .tmo-i path,
 #tmo.go .tmo-i circle,
 #tmo.go .tmo-i rect {
-  animation: tmoW 0.4s ease 0.16s both;
+  animation: tmoW 0.65s ease 0.24s both;
 }
 #tmo.go .tmo-p::after {
-  animation: tmoP 0.45s ease 0.18s both;
+  animation: tmoP 0.8s ease 0.26s both;
 }
 @keyframes tmoD {
   0% {
     transform: scale(0);
   }
-  34%,
-  68% {
+  28%,
+  72% {
     transform: scale(1);
   }
   100% {
@@ -951,16 +951,16 @@ main > :not(.kit):not(.tb) {
 }
 @keyframes tmoC {
   0%,
-  20% {
+  14% {
     opacity: 0;
     transform: translateY(14px) scale(0.96);
   }
-  36%,
-  62% {
+  30%,
+  67% {
     opacity: 1;
     transform: none;
   }
-  74%,
+  78%,
   100% {
     opacity: 0;
     transform: translateY(-10px) scale(1.03);

@@ -2708,8 +2708,14 @@ window.tmoView = function (k, x, y, flip) {
     h = innerHeight,
     sp = (p, q) => tmo.style.setProperty(p, q),
     T = {
-      in: [a ? "وضع التدريب" : "Training Mode", a ? "الوضع التعليمي مفعّل" : "Educational mode is on"],
-      out: [a ? "الوضع العادي" : "Normal Mode", a ? "العودة إلى الوضع القياسي" : "Back to the standard kit"],
+      in: [
+        a ? "الوضع التعليمي" : "Educational Mode",
+        a ? "دروس وتمارين خطوة بخطوة" : "Lessons and exercises, step by step",
+      ],
+      out: [
+        a ? "جهاز التدريب" : "Trainer Kit",
+        a ? "أدخل برنامجك من لوحة المفاتيح" : "Enter your program from the keypad",
+      ],
       asm: [
         a ? "محرر Assembly" : "Assembly Editor",
         a ? "اكتب Assembly أو الصق بايتات Hex" : "Write 8086 assembly or paste hex bytes",
@@ -2736,7 +2742,7 @@ window.tmoView = function (k, x, y, flip) {
       f = 1;
       flip();
     },
-    t1 = setTimeout(run, 330),
+    t1 = setTimeout(run, 470),
     end = () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -2749,7 +2755,7 @@ window.tmoView = function (k, x, y, flip) {
   void tmo.offsetWidth;
   tmoGo(true);
   tmd.addEventListener("animationend", end);
-  t2 = setTimeout(end, 1400);
+  t2 = setTimeout(end, 2100);
   return true;
 };
 g("tq1").onclick = () => g("tlg").click();
@@ -3186,7 +3192,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           return;
         }
       }
-      if ((k == "kit" || k == "edu") && !sw && H.dataset.view && window.tmoView) {
+      if ((k == "kit" || k == "edu") && !sw && window.tmoView) {
         const r = c.getBoundingClientRect();
         if (
           window.tmoView(k == "kit" ? "out" : "in", r.left + r.width / 2, r.top + r.height / 2, () => {
@@ -3199,10 +3205,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           return;
         }
       }
+      /* the home page stays until the opening screen covers it */
       if (sw) tt.click();
-      ap();
-      hide(sw ? 0 : 360);
-      setTimeout(() => scrollTo(0, 0), 60);
+      setTimeout(
+        () => {
+          ap();
+          hide(sw ? 0 : 360);
+          scrollTo(0, 0);
+        },
+        sw ? 460 : 0,
+      );
     }, 240);
   };
   hm.querySelectorAll(".chip").forEach((c) => {
@@ -3424,12 +3436,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         [
           "s",
           "M13 2 4 14h7l-1 8 9-12h-7z",
-          (a) =>
-            pic("nbars", bar(a ? "قبل" : "Before", 100, "1.7s") + bar(a ? "الآن" : "Now", 53, "0.9s", "now")),
+          pic(
+            "ntwo",
+            ["MOV AX, 5", "F10"]
+              .map((x) => "<p><code>" + x + "</code>" + svg("M13 2 4 14h7l-1 8 9-12h-7z") + "</p>")
+              .join(""),
+          ),
           ["A faster site", "موقع أسرع"],
           [
-            "Opening a section takes about half the time, and typing in the editor and stepping through a program are lighter.",
-            "الدخول إلى أي قسم يأخذ نحو نصف الوقت، والكتابة في المحرر والتنفيذ خطوة بخطوة أخفّ من قبل.",
+            "Typing in the editor and stepping through a program are lighter: the page no longer redraws everything after a small change.",
+            "الكتابة في المحرر والتنفيذ خطوة بخطوة أخفّ من قبل: لم تعد الصفحة تعيد رسم كل شيء بعد كل تغيير صغير.",
           ],
         ],
       ],

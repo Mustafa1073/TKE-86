@@ -148,11 +148,11 @@ html:root:root:root .kit::after {
     transition: none !important;
   }
   #tmo.go .tmo-d {
-    animation: tmoR 0.8s linear both;
+    animation: tmoR 1.3s linear both;
     transform: scale(1);
   }
   #tmo.go .tmo-c {
-    animation: tmoR 0.8s linear both;
+    animation: tmoR 1.3s linear both;
   }
   #tmo.go .tmo-i path,
   #tmo.go .tmo-i circle,
@@ -309,10 +309,10 @@ html.lite #tmo.go .tmo-d {
   will-change: auto;
   box-shadow: none;
   background: var(--c2);
-  animation: tmoL 0.9s linear both;
+  animation: tmoL 1.3s linear both;
 }
 html.lite #tmo.go .tmo-c {
-  animation: tmoL 0.9s linear both;
+  animation: tmoL 1.3s linear both;
   transform: none;
 }
 html.lite #tmo.go .tmo-i path,
