@@ -3180,19 +3180,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const svg = (d) => "<svg viewBox='0 0 24 24' aria-hidden=true><path d='" + d + "'/></svg>",
     pic = (c, h) => "<div class='na " + c + "' aria-hidden=true>" + h + "</div>",
     chips = (...x) => "<p class=nchips>" + x.map((y) => "<code>" + y + "</code>").join("") + "</p>",
-    /* a level: its number, its place among the 8 levels, its instructions and one example */
+    /* a level: its instructions, one example and its place among the 8 levels */
     level = (n, ex, ...x) =>
       pic(
         "nlevel",
-        "<div class=nln><b>" +
-          n +
-          "</b><i>" +
+        chips(...x) +
+          (ex ? "<p class=nex>" + ex + "</p>" : "") +
+          "<p class=nln>" +
           "<s></s>".repeat(n) +
           "<u></u>".repeat(8 - n) +
-          "</i></div><div>" +
-          chips(...x) +
-          (ex ? "<p class=nex>" + ex + "</p>" : "") +
-          "</div>",
+          "</p>",
       ),
     /* lines of code in the colours of the editor */
     code = (...l) =>
@@ -3280,7 +3277,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     edu: ["Open Educational Mode", "افتح الوضع التعليمي"],
     asm: ["Open the Assembly Editor", "افتح محرر Assembly"],
   };
-  /* cards: [section, picture, [title en, ar], [text en, ar], button]; more: section -> lines */
+  /* cards: [section, mark behind the text (a text or an icon path), picture, [title en, ar], [text en, ar], button]; more: section -> lines */
   const REL = [
     {
       v: "2.7.5",
@@ -3288,6 +3285,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "s",
+          "M12 4V2M12 22v-2M4 12H2M22 12h-2M6 6 4.500 4.500M19.500 19.500 18 18M18 6l1.500-1.500M4.500 19.500 6 18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10",
           pic("nday", "<div class=dk>" + kit + "</div><div class=lt>" + kit + "</div>"),
           ["A new day mode", "وضع نهاري جديد"],
           [
@@ -3298,6 +3296,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "k",
+          "M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12",
           sounds,
           ["A sound for each result", "صوت لكل نتيجة"],
           [
@@ -3307,6 +3306,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
+          "M4 13l5 5L20 6",
           pic(
             "ntwo",
             ["ADD AX,AX", "SHL AX,1"]
@@ -3321,6 +3321,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
+          "M7 2h10v20H7zM11 18.500h2",
           pic("nph", "<div><i class=ms></i><i class=mt></i><i class=mk></i></div>"),
           ["A steady lesson screen", "شاشة شرح ثابتة"],
           [
@@ -3330,6 +3331,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "k",
+          "M4 4h13l3 3v13H4zM8 4v5h7V4M8 20v-6h8v6",
           pic("nsave", "<code>02000: B8 34 12 CC</code>" + svg("M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5")),
           ["Your work stays", "عملك لا يضيع"],
           [
@@ -3339,6 +3341,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "s",
+          "M13 2 4 14h7l-1 8 9-12h-7z",
           (a) =>
             pic("nbars", bar(a ? "قبل" : "Before", 100, "1.7s") + bar(a ? "الآن" : "Now", 53, "0.9s", "now")),
           ["A faster site", "موقع أسرع"],
@@ -3419,6 +3422,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "a",
+          "</>",
           (a) =>
             pic(
               "ned",
@@ -3444,6 +3448,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
           pic(
             "nstk",
             "<code>PUSH BX</code><div><p class=in><s>3FFA</s><i>5678</i><b>SP</b></p><p><s>3FFC</s><i>1234</i></p></div>",
@@ -3453,6 +3458,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
+          "8",
           level(
             8,
             "JNZ AGAIN " + svg("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"),
@@ -3467,6 +3473,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6",
           (a) =>
             pic(
               "nbtn",
@@ -3486,6 +3493,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "s",
+          "M12 4V2M12 22v-2M4 12H2M22 12h-2M6 6 4.500 4.500M19.500 19.500 18 18M18 6l1.500-1.500M4.500 19.500 6 18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10",
           (a) => pic("ntone", "<i></i><i></i><i></i><i></i><b>" + (a ? "أبجد" : "Aa") + "</b>"),
           ["Light mode redesigned", "تصميم جديد للوضع النهاري"],
           [
@@ -3501,6 +3509,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "e",
+          "7",
           pic(
             "nlogic",
             "<div><span>AL</span>" +
@@ -3520,6 +3529,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
+          "M3 8h15l-4-4M21 16H6l4 4",
           pic("nshift", "<code>SHL AL,1</code>" + bits("00000110") + bits("00001100", "res")),
           ["Shifts and rotates", "الإزاحة والتدوير"],
           [
@@ -3529,6 +3539,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "M2 6h20v12H2zM12 6v12",
           pic(
             "nland",
             "<div>" +
@@ -3550,6 +3561,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "s",
+          "M13 2 4 14h7l-1 8 9-12h-7z",
           (a) =>
             pic(
               "nbars",
@@ -3568,6 +3580,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
+          "6",
           level(6, "AX 1234 " + svg("M4 9h15l-4-4M20 15H5l4 4") + " BX 5678", "PUSH", "POP", "XCHG", "LEA"),
           ["Level 6", "المستوى 6"],
           [
@@ -3577,6 +3590,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "?",
           pic("nline", "<pre><b class=co>MOV</b> <u></u><i>destination, source</i></pre>"),
           ["Operand hint", "تلميح المعاملات"],
           [
@@ -3586,6 +3600,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "!",
           (a) =>
             pic(
               "nline",
@@ -3601,6 +3616,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
           (a) =>
             pic(
               "nshare",
@@ -3650,6 +3666,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       cards: [
         [
           "k",
+          "M8 3v3M12 3v3M16 3v3M8 18v3M12 18v3M16 18v3M5 6h14v12H5zM9 10h6v4H9z",
           pic(
             "nstr",
             chips("LODS", "STOS", "MOVS") +
@@ -3666,18 +3683,21 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "e",
+          "4",
           level(4, "05h + 03h = 08h", "ADD", "ADC", "SUB", "SBB"),
           ["Level 4", "المستوى 4"],
           ["Addition, subtraction and the flags register.", "الجمع والطرح ومسجل الـflags."],
         ],
         [
           "e",
+          "5",
           level(5, "06h × 07h = 2Ah", "MUL", "DIV", "INC", "DEC"),
           ["Level 5", "المستوى 5"],
           ["Multiplication, division, increment and decrement.", "الضرب والقسمة والزيادة والنقصان."],
         ],
         [
           "a",
+          "M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1",
           (a) =>
             pic(
               "nlist",
@@ -3694,6 +3714,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ],
         [
           "a",
+          "186",
           pic("n186", "<code>INS</code><code>OUTS</code><b>80186</b>"),
           ["Intel 80186 badge", "شارة Intel 80186"],
           [
@@ -3740,11 +3761,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     cl = q(".nx");
   let cur = 0;
   const vn = (v) => "\u2066" + v + "\u2069";
-  const card = ([s, art, t, p, act], n, w) =>
+  const card = ([s, mark, art, t, p, act], n, w) =>
     "<article class='nk s-" +
     s +
     (w ? " wide" : "") +
     "'>" +
+    "<span class='nmk" +
+    (/^\d$/.test(mark) ? " lv" : "") +
+    "' aria-hidden=true>" +
+    (/^M\d/.test(mark) ? svg(mark) : mark.replace("<", "&lt;")) +
+    "</span>" +
     (typeof art == "function" ? art(n == 1) : art) +
     "<div class=nkt><small>" +
     SECS[s][n] +
