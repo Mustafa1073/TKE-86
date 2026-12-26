@@ -412,7 +412,3 @@ html:root[data-theme="light"] #pHex #ltw tbody textarea:not(:focus) {
 [data-theme="light"] :is(#astabs, .ach) i[data-k="e"] {
   color: #8c2f26 !important;
 }
-
-#nw .nwgrid > .nwk.sy {
-  grid-column: 1/-1;
-}

@@ -1,4 +1,4 @@
-const V='m86-db6283f75d';
+const V='m86-ced5726f39';
 /* V is written by "npm run build": it changes whenever a published file changes, and that is what makes browsers fetch the update. */
 /* The files of one version. They are all downloaded together and stay together, so an open page never gets a file of another version. */
 const MAIN=['./','index.html','styles.css','core.js','edu.js','asm.js','lab.js'];

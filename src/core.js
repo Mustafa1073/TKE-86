@@ -3170,165 +3170,372 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   if (window.MutationObserver) new MutationObserver(sync).observe(m, { childList: true });
   sync();
 })();
-/* Home: "What's new?" - one line per addition */
+/* Home: "What's new?" - one entry per version, newest first */
 (() => {
   const hg = document.querySelector("#home .hgp"),
     th = document.getElementById("hth");
   if (!hg || !th) return;
-  const V = "2026-12-new12",
-    K = "m86new",
-    VER = "2.7"; /* version number shown in the What's new title */
-  const ITEMS = [
+  const V = "2.7.5" /* a new value here lights the dot on the "!" button again */,
+    K = "m86new";
+  const svg = (d) => "<svg viewBox='0 0 24 24' aria-hidden=true><path d='" + d + "'/></svg>",
+    chips = (...x) => "<div class='na nchips'>" + x.map((y) => "<code>" + y + "</code>").join("") + "</div>",
+    level = (n, ...x) => "<div class='na nlevel'><b>" + n + "</b>" + chips(...x) + "</div>",
+    icon = (d) => "<div class='na nicon'>" + svg(d) + "</div>";
+  /* a version number on the kit's 7-segment display */
+  const SEG = [
+      "M3 1h10l-2 2H5z",
+      "M14 2v11l-2-1.500V4z",
+      "M14 15v11l-2-2v-7.500z",
+      "M3 27h10l-2-2H5z",
+    ].concat(["M2 15v11l2-2v-7.500z", "M2 2v11l2-1.500V4z", "M3 14l2-1.200h6l2 1.200-2 1.200H5z"]),
+    ON = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"],
+    seg = (v) => {
+      let x = 0,
+        h = "";
+      for (const c of v) {
+        if (c == ".") {
+          h += "<rect class=on x=" + x + " y=24 width=3 height=3 />";
+          x += 5;
+          continue;
+        }
+        h +=
+          "<g transform='translate(" +
+          x +
+          ")'>" +
+          SEG.map(
+            (d, i) => "<path d='" + d + "'" + (ON[c].includes("abcdefg"[i]) ? " class='on'" : "") + "/>",
+          ).join("") +
+          "</g>";
+        x += 17;
+      }
+      return (
+        "<svg class=nseg viewBox='0 0 " + (x - 1) + " 28' role=img aria-label='" + v + "'>" + h + "</svg>"
+      );
+    };
+  const SECS = {
+    k: ["Trainer Kit", "جهاز التدريب"],
+    e: ["Educational Mode", "الوضع التعليمي"],
+    a: ["Assembly Editor", "محرر Assembly"],
+    s: ["The whole site", "الموقع كله"],
+  };
+  /* the four end-of-program sounds; a tap plays the sound */
+  const sounds = (a) =>
+    "<div class='na nsnd'>" +
     [
-      ["Trainer Kit", "جهاز التدريب"],
-      [["New 8086 instructions such as LODS, STOS and MOVS", "أوامر 8086 جديدة مثل LODS وSTOS وMOVS"]],
-    ],
-    [
-      ["Educational Mode", "الوضع التعليمي"],
-      [
-        ["New Level 4!", "مستوى 4 جديد !"],
-        ["New Level 5!", "مستوى 5 جديد !"],
-      ],
-    ],
-    [
-      ["Assembly Editor", "محرر Assembly"],
-      [
+      ["ok", "Finished", "انتهى", "M5 13l4 4L19 7"],
+      ["err", "Error", "خطأ", "M7 7l10 10M17 7L7 17"],
+      ["pause", "Breakpoint", "Breakpoint", "M9 6v12M15 6v12"],
+      ["", "Stopped", "إيقاف", "M7 7h10v10H7z"],
+    ]
+      .map(
+        (x) =>
+          "<button type=button data-z='" +
+          x[0] +
+          "'>" +
+          svg(x[3]) +
+          "<span>" +
+          x[a ? 2 : 1] +
+          "</span></button>",
+      )
+      .join("") +
+    "</div>";
+  const mini = "<i class=ms></i><i class=mk></i>";
+  /* cards: [section, picture, [title en, ar], [text en, ar]]; more: section -> lines */
+  const REL = [
+    {
+      v: "2.7.5",
+      line: ["Calmer to look at, faster, and more exact", "أهدأ للعين، وأسرع، وأدق"],
+      cards: [
         [
-          "New Instructions button: a list of all instructions with the description of each one",
-          "زر الأوامر الجديد: قائمة بكل الأوامر مع وصف كل أمر",
-        ],
-        ["New sounds for the Assembly Editor buttons", "أصوات جديدة لأزرار Assembly Editor"],
-        [
-          "Intel 80186 instructions (INS, OUTS...) are now flagged in the instruction help with a collapsible purple badge",
-          "أوامر Intel 80186 (مثل INS وOUTS) صارت موضّحة في شرح الأوامر بشارة بنفسجية قابلة للطي",
-        ],
-        [
-          "4 new Intel 80186 examples in the Examples menu",
-          "4 أمثلة جديدة لأوامر Intel 80186 في قائمة الأمثلة",
-        ],
-        [
-          'Fixes: Arabic wording and right-to-left order in instruction help (e.g. "Flags"), instant language switch without overlapping the hint, status pill staying visible and correct in Arabic',
-          "تصحيح أخطاء: لغة وترتيب الشرح بالعربية (مثل «الـFlags»)، تبديل اللغة فوراً دون تداخل مع التلميح، بقاء شارة الحالة ظاهرة وصحيحة في العربية",
-        ],
-      ],
-    ],
-  ];
-  const ITEMS2 = [
-    [
-      ["System", "النظام"],
-      [
-        [
-          "Faster opening: Educational Mode, the Assembly Editor and the Lab Guide now load only when you open them (about a third faster, and more on weak phones)",
-          "فتح أسرع: الوضع التعليمي ومحرر Assembly ودليل المختبر تُحمَّل الآن عند فتحها فقط (أسرع بنحو الثلث، وأكثر في الهواتف الضعيفة)",
+          "s",
+          "<div class='na nday'><div class=dk>" + mini + "</div><div class=lt>" + mini + "</div></div>",
+          ["A new day mode", "وضع نهاري جديد"],
+          [
+            "Calm grey instead of bright white, with clearer text. On your first visit the site follows your device: day or night.",
+            "رمادي هادئ بدل الأبيض الساطع، ونصوص أوضح. وفي أول زيارة يتبع الموقع وضع جهازك: نهاري أو ليلي.",
+          ],
         ],
         [
-          "Programs run more smoothly, and once you have opened the site for the first time, it works even without internet",
-          "تشغيل البرامج صار أكثر سلاسة، وبعد فتح الموقع أول مرة يعمل حتى دون إنترنت",
+          "k",
+          sounds,
+          ["A sound for each result", "صوت لكل نتيجة"],
+          [
+            "Hear how your program ended without looking at the screen. Tap a sound to try it.",
+            "اعرف كيف انتهى برنامجك دون أن تنظر إلى الشاشة. اضغط على أي صوت لتسمعه.",
+          ],
         ],
         [
-          "Menus now open and close with a short slide and fade animation (not shown on low-end devices)",
-          "القوائم تُفتح وتُغلق الآن بحركة انزلاق وتلاشٍ قصيرة (لا تظهر في الأجهزة الضعيفة)",
-        ],
-      ],
-    ],
-    [
-      ["Trainer Kit", "جهاز التدريب"],
-      [
-        [
-          'New small "Reset" button in the Registers card: press twice to set the registers, flags, SP and IP back to their defaults (memory is kept)',
-          "زر «تهيئة» صغير جديد في بطاقة المسجلات: اضغطه مرتين لإعادة المسجلات وflags وSP وIP إلى القيم الافتراضية (الذاكرة تبقى كما هي)",
-        ],
-        [
-          "The + / − mark of every card is now at the far left in Arabic",
-          "علامة + / − في كل بطاقة صارت في أقصى اليسار في العربية",
-        ],
-      ],
-    ],
-    [
-      ["Educational Mode", "الوضع التعليمي"],
-      [
-        ["New Level 6!", "مستوى 6 جديد !"],
-        [
-          "Collapsible progress summary on top of the levels list",
-          "ملخص تقدم قابل للطي أعلى قائمة المستويات",
+          "e",
+          "<div class='na ntwo'><p><code>ADD AX,AX</code>" +
+            svg("M5 13l4 4L19 7") +
+            "</p><p><code>SHL AX,1</code>" +
+            svg("M5 13l4 4L19 7") +
+            "</p></div>",
+          ["Your own solution counts", "حلّك أنت مقبول"],
+          [
+            "Program exercises accept any program that does the required work, even if it is written in another way.",
+            "تمارين البرمجة تقبل أي برنامج يؤدي المطلوب، حتى لو كتبته بطريقة مختلفة.",
+          ],
         ],
         [
-          "The Unlock all stages button moved inside the progress summary and is smaller",
-          "زر فتح كل المراحل صار داخل ملخص التقدم وأصغر حجماً",
+          "e",
+          "<div class='na nph'><div><i class=ms></i><i class=mt></i><i class=mk></i></div></div>",
+          ["A steady lesson screen", "شاشة شرح ثابتة"],
+          [
+            "On phones the lesson screen keeps one height, so the keys no longer move while you read.",
+            "على الجوال أصبح ارتفاع شاشة الشرح ثابتاً، فلا تتحرك المفاتيح أثناء القراءة.",
+          ],
         ],
         [
-          "After a test, the questions you missed are shown with the answer and a short explanation, with a Try again button",
-          "بعد الاختبار تظهر الأسئلة التي أخطأت فيها مع الإجابة وشرح مختصر وزر حاول مجدداً",
-        ],
-      ],
-    ],
-    [
-      ["Assembly Editor", "محرر Assembly"],
-      [
-        [
-          "Faint operand hint inside the editor: after MOV it shows destination, source; after the first operand only , source is left",
-          "تلميح باهت للمعاملات داخل المحرر: بعد MOV يظهر destination, source وبعد كتابة المعامل الأول يبقى , source فقط",
+          "k",
+          "<div class='na nsave'><code>02000: B8 34 12 CC</code>" +
+            svg("M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5") +
+            "</div>",
+          ["Your work stays", "عملك لا يضيع"],
+          [
+            "The kit keeps your program, registers and ports after a page refresh. A site update waits for your tap and saves your work first.",
+            "يحتفظ الكيت ببرنامجك ومسجلاتك ومنافذك بعد تحديث الصفحة. وتحديث الموقع ينتظر ضغطتك ويحفظ عملك أولاً.",
+          ],
         ],
         [
-          "Share your program as a link from the (...) menu: your friend opens it and the code loads in the editor",
-          "شارك برنامجك برابط من قائمة النقاط الثلاث: يفتحه صديقك فيظهر الكود في المحرر",
-        ],
-        [
-          "General improvements: live error check with tap-to-fix, clearer error hints, and an instruction list with uniform buttons (4 per row)",
-          "تحسينات عامة: فحص حي للأخطاء مع تصحيح بنقرة، وتلميحات أوضح للأخطاء، وقائمة أوامر بأزرار موحّدة (4 في الصف)",
-        ],
-      ],
-    ],
-  ];
-  const ITEMS3 = [
-    [["Educational Mode", "الوضع التعليمي"], [["New Level 7!", "مستوى 7 جديد !"]]],
-    [
-      ["Assembly Editor", "محرر Assembly"],
-      [["Improved layout in landscape mode", "تحسين الواجهة في الوضع الأفقي"]],
-    ],
-    [["System", "النظام"], [["Bug fixes", "إصلاح أخطاء"]]],
-  ];
-  const ITEMS4 = [
-    [
-      ["Assembly Editor", "محرر Assembly"],
-      [
-        [
-          "A new interface",
-          "واجهة بتصميم جديد",
-          "Assembly Editor redesigned for tablets and computers, with new improvements for phones too",
-          "تم إعادة تصميم Assembly Editor للأجهزة اللوحية والحواسيب، وللهواتف أيضاً تحسينات جديدة",
-        ],
-        [
-          "Stack view",
-          "عرض الـStack",
-          "See how data is pushed and where it is stored",
-          "شاهد كيف تُدفع البيانات وأين تُخزَّن داخله",
-        ],
-        ["Back and Undo", "زرّا «رجوع» و«تراجع»", "Two new buttons", "زرّان جديدان في المحرر"],
-      ],
-    ],
-    [
-      ["Educational Mode", "الوضع التعليمي"],
-      [
-        [
-          "New Level 8!",
-          "مستوى 8 جديد !",
-          "Jumps: JMP, JZ, JNZ, JC and JNC",
-          "أوامر القفز: JMP وJZ وJNZ وJC وJNC",
+          "s",
+          (a) =>
+            "<div class='na nfast'><p><span>" +
+            (a ? "قبل" : "Before") +
+            "</span><i style='--w:100%'></i><b>1.7s</b></p><p class=now><span>" +
+            (a ? "الآن" : "Now") +
+            "</span><i style='--w:53%'></i><b>0.9s</b></p></div>",
+          ["A faster site", "موقع أسرع"],
+          [
+            "Opening a section takes about half the time, and typing in the editor and stepping through a program are lighter.",
+            "الدخول إلى أي قسم يأخذ نحو نصف الوقت، والكتابة في المحرر والتنفيذ خطوة بخطوة أخفّ من قبل.",
+          ],
         ],
       ],
-    ],
-    [
-      ["System", "النظام"],
-      [
+      more: {
+        k: [
+          [
+            "Shift and rotate instructions set OF like the real 8086, and a count of 0 leaves the flags alone",
+            "أوامر الإزاحة والتدوير تضبط OF مثل 8086 الحقيقي، والعدد 0 لا يغيّر الـflags",
+          ],
+          [
+            "Import checks the whole file before it changes the memory",
+            "الاستيراد يفحص الملف كاملاً قبل أن يغيّر الذاكرة",
+          ],
+          [
+            "Enter presses the selected button, and typing on the home page no longer reaches the kit",
+            "زر Enter يضغط الزر المحدد، والكتابة في الصفحة الرئيسية لم تعد تصل إلى الكيت",
+          ],
+          [
+            "Larger key captions on phones and clearer flag names",
+            "كتابة أكبر على المفاتيح في الجوال وأسماء flags أوضح",
+          ],
+          [
+            "A memory full of prefix bytes no longer freezes the page",
+            "امتلاء الذاكرة ببايتات prefix لم يعد يجمّد الصفحة",
+          ],
+        ],
+        e: [
+          [
+            "Corrected Arabic in the lessons, with one word for each term",
+            "تصحيح لغة الدروس العربية وتوحيد المصطلحات",
+          ],
+          [
+            "HLT is F4, and CC (INT 3) can be written in its place to end a program",
+            "كود الأمر HLT هو F4، ويمكن كتابة CC (الأمر INT 3) مكانه لإنهاء البرنامج",
+          ],
+          ["A new step about hex numbers in the editor", "خطوة جديدة عن كتابة أرقام Hex في المحرر"],
+          [
+            "Larger flags board, and all key rows fit on small laptops",
+            "لوحة flags أكبر، وكل صفوف المفاتيح تظهر على اللابتوب الصغير",
+          ],
+          [
+            "Level 8 no longer replaces the code you saved in the editor",
+            "المستوى 8 لم يعد يستبدل الكود الذي حفظته في المحرر",
+          ],
+        ],
+        a: [
+          [
+            "The assembler now reports wrong values, ports, addresses and names that it used to accept",
+            "المحرر ينبّهك إلى القيم والمنافذ والعناوين والأسماء الخاطئة التي كان يقبلها",
+          ],
+          ["F10 steps only inside the editor", "زر F10 ينفّذ خطوة داخل المحرر فقط"],
+        ],
+        s: [
+          [
+            "The phone's Back button returns to the home page",
+            "زر الرجوع في الجوال يعيدك إلى الصفحة الرئيسية",
+          ],
+          [
+            "The home page opens in Arabic at once if you chose Arabic",
+            "تفتح الصفحة الرئيسية بالعربية مباشرة إذا اخترت العربية",
+          ],
+          [
+            "A shared link to the site shows a picture and a description",
+            "عند مشاركة رابط الموقع تظهر صورة ووصف",
+          ],
+        ],
+      },
+    },
+    {
+      v: "2.7",
+      line: ["A new look for the Assembly Editor", "محرر Assembly بحلّة جديدة"],
+      cards: [
         [
-          "A redesigned light mode",
-          "وضع فاتح بتصميم جديد",
-          "Softer colors, clearer text and gentle depth that is easier on the eyes",
-          "ألوان أهدأ ونصوص أوضح وعمق ناعم يريح العين",
+          "a",
+          (a) =>
+            "<div class='na ngrp'>" +
+            (a ? ["شغّل", "اكتب", "تتبّع", "احفظ"] : ["Run", "Write", "Trace", "Keep"])
+              .map((x) => "<b>" + x + "</b>")
+              .join("") +
+            "</div>",
+          ["A new interface", "واجهة بتصميم جديد"],
+          [
+            "Assembly Editor redesigned for tablets and computers, with improvements for phones too.",
+            "أُعيد تصميم المحرر للأجهزة اللوحية والحواسيب، مع تحسينات للجوال أيضاً.",
+          ],
+        ],
+        [
+          "a",
+          "<div class='na nstk'><i>1234h</i><i>00FFh</i><i>B800h</i></div>",
+          ["Stack view", "عرض الـStack"],
+          ["See how data is pushed and where it is stored.", "شاهد كيف تُدفع البيانات وأين تُخزَّن."],
+        ],
+        [
+          "e",
+          level(8, "JMP", "JZ", "JNZ", "JC", "JNC"),
+          ["Level 8", "المستوى 8"],
+          ["Jump instructions and loops.", "أوامر القفز والحلقات."],
+        ],
+        [
+          "a",
+          icon("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"),
+          ["Back and Undo", "زرّا «رجوع» و«تراجع»"],
+          ["Two new buttons in the editor.", "زرّان جديدان في المحرر."],
         ],
       ],
-    ],
+      more: { s: [["A light mode with softer colors", "وضع نهاري بألوان أهدأ"]] },
+    },
+    {
+      v: "2.6",
+      line: ["Level 7 and a better landscape view", "المستوى 7 ووضع أفقي أفضل"],
+      cards: [
+        [
+          "e",
+          level(7, "AND", "OR", "XOR", "NOT", "TEST", "SHL", "ROL"),
+          ["Level 7", "المستوى 7"],
+          [
+            "Logic instructions, shifts and rotates. TEST checks bits without changing the value.",
+            "الأوامر المنطقية وأوامر الإزاحة والتدوير. والأمر TEST يفحص الـbits دون تغيير القيمة.",
+          ],
+        ],
+        [
+          "a",
+          icon("M3 6h18v12H3zM12 6v12"),
+          ["Landscape mode", "الوضع الأفقي"],
+          [
+            "Use a computer, or turn your tablet sideways, to work with the improved layout.",
+            "استخدم الحاسوب، أو أدر الجهاز اللوحي أفقياً، لتعمل بالواجهة المحسّنة.",
+          ],
+        ],
+      ],
+    },
+    {
+      v: "2.5",
+      line: ["Faster and smarter", "أسرع وأذكى"],
+      cards: [
+        [
+          "s",
+          icon("M13 2 4 14h7l-1 8 9-12h-7z"),
+          ["Faster opening", "فتح أسرع"],
+          [
+            "Each section loads only when you open it: about a third faster. After the first visit the site also works offline.",
+            "كل قسم يُحمَّل عند فتحه فقط: أسرع بنحو الثلث. وبعد أول زيارة يعمل الموقع دون إنترنت أيضاً.",
+          ],
+        ],
+        [
+          "e",
+          level(6, "PUSH", "POP", "XCHG", "LEA"),
+          ["Level 6", "المستوى 6"],
+          [
+            "Using the stack, exchanging values and loading addresses.",
+            "التعامل مع الـStack وتبديل القيم وتحميل العناوين.",
+          ],
+        ],
+        [
+          "a",
+          chips("MOV destination, source"),
+          ["Operand hint", "تلميح المعاملات"],
+          [
+            "A faint hint shows which operand is still missing while you type.",
+            "تلميح باهت يبيّن المعامل الناقص أثناء الكتابة.",
+          ],
+        ],
+        [
+          "a",
+          icon("M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"),
+          ["Share your code", "شارك برنامجك"],
+          ["Send a link that opens your program in the editor.", "أرسل رابطاً يفتح برنامجك جاهزاً في المحرر."],
+        ],
+      ],
+      more: {
+        k: [
+          [
+            "A Reset button in the Registers card; the memory is kept",
+            "زر «تهيئة» في بطاقة المسجلات، والذاكرة تبقى كما هي",
+          ],
+        ],
+        e: [
+          ["A progress summary above the levels", "ملخص لتقدمك أعلى قائمة المستويات"],
+          [
+            "After a test you see the questions you missed, with the answer and a short explanation",
+            "بعد الاختبار تظهر الأسئلة التي أخطأت فيها مع الإجابة وشرح مختصر",
+          ],
+        ],
+        a: [["Live error check with tap-to-fix", "فحص حي للأخطاء مع تصحيح بنقرة"]],
+      },
+    },
+    {
+      v: "2.4",
+      line: ["New instructions and levels", "أوامر ومستويات جديدة"],
+      cards: [
+        [
+          "k",
+          chips("LODS", "STOS", "MOVS"),
+          ["8086 instructions", "أوامر 8086"],
+          [
+            "String instructions that load, store and copy data in the memory.",
+            "أوامر السلاسل التي تحمّل البيانات وتخزّنها وتنسخها في الذاكرة.",
+          ],
+        ],
+        [
+          "e",
+          level(4, "ADD", "ADC", "SUB", "SBB"),
+          ["Level 4", "المستوى 4"],
+          ["Addition, subtraction and the flags register.", "الجمع والطرح ومسجل الـflags."],
+        ],
+        [
+          "e",
+          level(5, "MUL", "IMUL", "DIV", "IDIV", "INC", "DEC"),
+          ["Level 5", "المستوى 5"],
+          ["Multiplication, division, increment and decrement.", "الضرب والقسمة والزيادة والنقصان."],
+        ],
+        [
+          "a",
+          icon("M4 4h16v16H4zM12 4v16"),
+          ["Instruction list", "قائمة الأوامر"],
+          ["Read what an instruction does without leaving the editor.", "اقرأ عمل أي أمر دون مغادرة المحرر."],
+        ],
+      ],
+      more: {
+        a: [
+          [
+            "Intel 80186 instructions (INS, OUTS) carry a purple badge, with 4 new examples",
+            "أوامر Intel 80186 (مثل INS وOUTS) تحمل شارة بنفسجية، مع 4 أمثلة جديدة",
+          ],
+        ],
+      },
+    },
   ];
   const b = document.createElement("button");
   b.className = "hl";
@@ -3347,379 +3554,97 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   m.setAttribute("role", "dialog");
   m.setAttribute("aria-modal", "true");
   m.innerHTML =
-    "<div class=nwc><header class=nwh><b class=nwb dir=ltr></b><div><h2></h2><p></p></div><button type=button class=nx>×</button><div class=nwt role=tablist></div></header><div class=nwl role=tabpanel tabindex=0></div><footer class=nwf><button type=button class=nwd></button></footer></div>";
+    "<div class=nwc><header><h2></h2><button type=button class=nx>×</button></header>" +
+    "<nav role=tablist></nav><div class=nwl role=tabpanel tabindex=0></div></div>";
   document.body.appendChild(m);
   const q = (s) => m.querySelector(s),
-    ttl = q("h2"),
-    tabs = q(".nwt"),
+    tabs = q("nav"),
     ul = q(".nwl"),
-    cl = q(".nx"),
-    done = q(".nwd"),
-    big2 = q(".nwb"),
-    sub = q(".nwh p");
-  const VERS = [
-    [VER, ITEMS4],
-    ["2.6", ITEMS3],
-    ["2.5", ITEMS2],
-    ["2.4", ITEMS],
-  ];
+    cl = q(".nx");
   let cur = 0;
-  const TH = { "Assembly Editor": "as", "Educational Mode": "ed2", "Trainer Kit": "tk" };
-  const svg = (d) => "<svg viewBox='0 0 24 24' aria-hidden=true><path d='" + d + "'/></svg>",
-    vn = (v) => "\u2066" + v + "\u2069";
-  const head = (a, v, line, list) =>
-    "<div class=nwhero><p>" +
-    line +
-    "</p><div class=nwleg>" +
-    list
-      .map(
-        (g) =>
-          "<button type=button aria-pressed=false data-f=" +
-          (TH[g[0][0]] || "sy") +
-          " class=" +
-          (TH[g[0][0]] || "sy") +
-          ">" +
-          g[0][a ? 1 : 0] +
-          "</button>",
-      )
-      .join("") +
-    "</div></div>";
-  const big = (n) => "<b class=nwbig aria-hidden=true>" + n + "</b>",
-    chips = (...x) =>
-      "<div class=nwchips dir=ltr aria-hidden=true>" +
-      x.map((y) => "<code>" + y + "</code>").join("") +
-      "</div>",
-    OLD = {
-      2.6: [
-        ["Level 7 and a better landscape view", "المستوى 7 ووضع أفقي أفضل"],
-        [
-          [
-            0,
-            [0],
-            "Level 7",
-            "المستوى 7",
-            big(7) + chips("AND", "OR", "XOR", "NOT", "TEST", "SHL", "ROL"),
-            ["Logic instructions, shifts and rotates", "الأوامر المنطقية وأوامر الإزاحة والتدوير"],
-          ],
-          [
-            1,
-            [0],
-            "Landscape mode",
-            "الوضع الأفقي",
-            "<div class=nwdev aria-hidden=true><i></i><i></i></div>",
-          ],
-          [2, [0], "Stability", "استقرار أفضل", big("✓")],
-        ],
-      ],
-      2.5: [
-        ["Faster and smarter", "أسرع وأذكى"],
-        [
-          [0, [0], "Faster opening", "فتح أسرع", big("⅓")],
-          [
-            2,
-            [0],
-            "Level 6",
-            "المستوى 6",
-            big(6) + chips("PUSH", "POP", "XCHG", "LEA"),
-            [
-              "Using the stack, exchanging values and loading addresses",
-              "التعامل مع الـStack وتبديل القيم وتحميل العناوين",
-            ],
-          ],
-          [3, [0], "Operand hint", "تلميح المعاملات", chips("MOV destination, source")],
-          [3, [1], "Share your code", "شارك برنامجك", chips("#asm=…")],
-        ],
-      ],
-      2.4: [
-        ["New instructions and levels", "أوامر ومستويات جديدة"],
-        [
-          [0, [0], "8086 instructions", "أوامر 8086", chips("LODS", "STOS", "MOVS")],
-          [
-            1,
-            [0],
-            "Level 4",
-            "المستوى 4",
-            big(4) + chips("ADD", "ADC", "SUB", "SBB"),
-            ["Addition, subtraction and the flags register", "الجمع والطرح ومسجل الأعلام (FLAGS)"],
-          ],
-          [
-            1,
-            [1],
-            "Level 5",
-            "المستوى 5",
-            big(5) + chips("MUL", "IMUL", "DIV", "IDIV", "INC", "DEC"),
-            ["Multiplication, division, increment and decrement", "الضرب والقسمة والزيادة والنقصان"],
-          ],
-          [2, [0], "Instruction list", "قائمة الأوامر", chips("MOV", "ADD", "JMP")],
-          [2, [2], "Intel 80186", "Intel 80186", chips("INS", "OUTS")],
-        ],
-      ],
-    };
-  const MORE = {
-    2.6: [
-      [
-        "NOT, AND, OR and XOR work bit by bit, TEST checks bits without changing the value, and shifts and rotates move bits left or right",
-        "أوامر NOT وAND وOR وXOR تعمل على كل bit على حدة، وTEST يفحص الـbits دون تغيير القيمة، والإزاحة والتدوير يحرّكان الـbits يميناً ويساراً",
-      ],
-      [
-        "Use a computer, or turn your tablet sideways, to work in the Assembly Editor with the improved layout",
-        "استخدم الحاسوب، أو أدر الجهاز اللوحي أفقياً، لتعمل في Assembly Editor بالواجهة المحسّنة",
-      ],
-      ["General bug fixes for a steadier everyday experience", "إصلاح أخطاء عامة لتجربة استخدام أكثر ثباتاً"],
-    ],
-    2.5: [
-      [
-        "Educational Mode, the Assembly Editor and the Lab Guide load only when you open them: about a third faster, and more on weak phones. After the first visit the site also works offline",
-        "الوضع التعليمي ومحرر Assembly ودليل المختبر تُحمَّل عند فتحها فقط: أسرع بنحو الثلث، وأكثر في الهواتف الضعيفة. وبعد أول زيارة يعمل الموقع دون إنترنت أيضاً",
-      ],
-      [
-        "PUSH and POP save and restore values on the stack (last in, first out), XCHG swaps two values, and LEA loads the address of a memory location",
-        "الأمران PUSH وPOP يحفظان القيم في الـStack ويسترجعانها (آخر ما يدخل أول ما يخرج)، وXCHG يبدّل بين قيمتين، وLEA يحمّل عنوان موقع في الذاكرة",
-      ],
-      [
-        "The faint hint updates as you type, so you always see which operand is still missing",
-        "التلميح الباهت يتحدّث أثناء الكتابة، فترى دائماً أي معامل ما زال ناقصاً",
-      ],
-      [
-        "Choose sharing from the (...) menu and send the link: it carries your program, ready to open in the editor",
-        "اختر المشاركة من قائمة النقاط الثلاث وأرسل الرابط: فهو يحمل برنامجك جاهزاً للفتح في المحرر",
-      ],
-    ],
-    2.4: [
-      [
-        "String instructions: LODS loads from [SI] into AL or AX, STOS stores AL or AX at [DI], and MOVS copies from [SI] to [DI]. SI and DI then move automatically",
-        "أوامر السلاسل: LODS يحمّل من [SI] إلى AL أو AX، وSTOS يخزّن AL أو AX في [DI]، وMOVS ينسخ من [SI] إلى [DI]. ثم يتغيّر SI وDI تلقائياً",
-      ],
-      [
-        "ADC and SBB include the carry or borrow, and you can follow how the flags change after each operation",
-        "الأمران ADC وSBB يحسبان الـcarry أو الاستلاف، وتتابع كيف تتغير الأعلام بعد كل عملية",
-      ],
-      [
-        "MUL and DIV handle unsigned numbers, IMUL and IDIV handle signed numbers, and INC and DEC add or subtract 1",
-        "الأمران MUL وDIV للأعداد غير المؤشرة، وIMUL وIDIV للأعداد المؤشرة، وINC وDEC يزيدان أو ينقصان 1",
-      ],
-      [
-        "Press the Instructions button to read what an instruction does without leaving the editor",
-        "اضغط زر الأوامر لتقرأ عمل أي أمر دون مغادرة المحرر",
-      ],
-      [
-        "These are not part of the original 8086, so a purple badge in the instruction help tells them apart",
-        "هذه الأوامر ليست ضمن 8086 الأصلي، لذلك تميّزها شارة بنفسجية في شرح الأوامر",
-      ],
-    ],
-  };
-  const old = (a, v, list) => {
-      const [line, hl] = OLD[v],
-        n = a ? 1 : 0,
-        used = hl.flatMap((h) => h[1].map((k) => h[0] + "." + k));
-      return (
-        head(a, v, line[n], list) +
-        "<div class='nwgrid hls'>" +
-        hl
-          .map(
-            (h, j) =>
-              "<article class='nwk " +
-              TH2(list[h[0]]) +
-              "'>" +
-              h[4] +
-              "<h3>" +
-              h[2 + n] +
-              "</h3>" +
-              (h[5]
-                ? "<p>" + h[5][n] + "</p>"
-                : h[1].map((k) => "<p>" + list[h[0]][1][k][n] + "</p>").join("")) +
-              "<p>" +
-              MORE[v][j][n] +
-              "</p></article>",
-          )
-          .join("") +
-        "</div><div class='nwgrid rest'>" +
-        list
-          .map((g, i) => {
-            const r = g[1].filter((x, k) => !used.includes(i + "." + k));
-            return r.length
-              ? "<section class='nwk old " +
-                  TH2(g) +
-                  "'><h3>" +
-                  g[0][n] +
-                  "</h3><ul>" +
-                  r.map((x) => "<li>" + x[n] + "</li>").join("") +
-                  "</ul></section>"
-              : "";
-          })
-          .join("") +
-        "</div>"
-      );
-    },
-    TH2 = (g) => TH[g[0][0]] || "sy";
-  const desk = (a) => {
-    const G = [
-      [
-        "Run",
-        "#9d8df2",
-        [
-          ["Assemble & Run", "M13 2 4 14h7l-1 8 9-12h-7z"],
-          ["Assemble", "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"],
-          ["Stop", "M6 6h12v12H6z"],
-        ],
-      ],
-      [
-        "Write",
-        "#2fcf6b",
-        [
-          ["Clear", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"],
-          ["Undo", "M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"],
-          ["Redo", "M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"],
-          ["Examples", "M4 7h16M4 12h16M4 17h10"],
-          ["Instructions", "M4 4h16v16H4zM12 4v16"],
-        ],
-      ],
-      [
-        "Trace",
-        "#f5a524",
-        [
-          ["Back", "M18 5L8 12l10 7zM5 5v14"],
-          ["Step", "M6 5l10 7-10 7zM19 5v14"],
-          ["Continue", "M3 6l8 6-8 6zM13 6l8 6-8 6z"],
-        ],
-      ],
-      [
-        "Keep",
-        "#22b8e6",
-        [
-          ["Save", "M12 3v12M7 10l5 5 5-5M5 20h14"],
-          ["Copy", "M9 9h11v11H9zM5 15H4V4h11v1"],
-          ["Share", "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"],
-        ],
-      ],
-    ];
-    const K = [
-      "<u>ORG</u> <s>2000h</s>",
-      "<u>MOV</u> AX, <s>0</s>",
-      "<u>MOV</u> CX, <s>10</s>",
-      "<em>AGAIN:</em>",
-      "<u>ADD</u> AX, CX",
-      "<u>LOOP</u> AGAIN",
-      "<u>MOV</u> [<s>2100h</s>], AX",
-      "<u>OUT</u> <s>80h</s>, AL",
-      "<u>INT</u> <s>3</s>",
-    ];
-    const H = [
-      ["2000", "B8 00 00", 1],
-      ["2003", "B9 0A 00", 2],
-      ["2006", "03 C1", 4],
-      ["2008", "E2 FC", 5],
-      ["200A", "A3 00 21", 6],
-      ["200D", "E6 80", 7],
-      ["200F", "CC", 8],
-    ];
+  const vn = (v) => "\u2066" + v + "\u2069";
+  const page = (r, n) => {
+    const a = n == 1,
+      more = r.more || {};
     return (
-      "<div class=nwapp dir=ltr aria-hidden=true><div class=wbar><b>&lt;/&gt;</b><span>Assembly editor</span><em>Ready</em></div><div class=wtools>" +
-      G.map(
-        (g) =>
-          "<div style='--g:" +
-          g[1] +
-          "'><p>" +
-          g[2].map((k) => "<span>" + svg(k[1]) + "<i>" + k[0] + "</i></span>").join("") +
-          "</p><small>" +
-          g[0] +
-          "</small></div>",
-      ).join("") +
-      "</div><div class=wmain><div><h4>Code</h4><ol>" +
-      K.map((c) => "<li>" + c + "</li>").join("") +
-      "</ol></div><div><h4>Hex</h4><div class='wrow whd'><b>Address</b><span>Hex</span><em>ASM</em></div>" +
-      H.map(
-        (r) => "<div class=wrow><b>" + r[0] + "</b><span>" + r[1] + "</span><em>" + K[r[2]] + "</em></div>",
-      ).join("") +
-      "</div><div><h4>Output</h4><div class=wled>" +
-      "00110111"
-        .split("")
-        .map((x, i) => "<i" + (x == "1" ? " class=on" : "") + "><small>D" + (7 - i) + "</small></i>")
+      "<div class=nhero><div class=nled>" +
+      seg(r.v) +
+      "</div><div><p class=nst>" +
+      (r == REL[0] ? (a ? "أحدث إصدار" : "Latest version") : a ? "إصدار سابق" : "Earlier version") +
+      "</p><h3>" +
+      r.line[n] +
+      "</h3></div></div><div class=ngrid>" +
+      r.cards
+        .map(
+          ([s, art, t, p]) =>
+            "<article class='nk s-" +
+            s +
+            "'>" +
+            (typeof art == "function" ? art(a) : art) +
+            "<small>" +
+            SECS[s][n] +
+            "</small><h4>" +
+            t[n] +
+            "</h4><p>" +
+            p[n] +
+            "</p></article>",
+        )
         .join("") +
-      "</div><div class=wsum><b>0037h</b></div><div class=wreg>" +
-      [
-        ["AX", "0037"],
-        ["BX", "0000"],
-        ["CX", "0000"],
-        ["DX", "0000"],
-        ["SP", "3FFE"],
-        ["BP", "0000"],
-        ["SI", "0000"],
-        ["DI", "0000"],
-      ]
-        .map((r) => "<i>" + r[0] + "<b>" + r[1] + "</b></i>")
-        .join("") +
-      "</div><div class=wflags>" +
-      ["OF", "DF", "IF", "TF", "SF", "ZF", "AF", "PF", "CF"].map((x) => "<i>" + x + "<b>0</b></i>").join("") +
-      "</div></div></div></div>"
-    );
-  };
-  const hero = (a) => {
-    const E = ITEMS4[0][1],
-      L = ITEMS4[1][1][0],
-      h = (x) => "<h3>" + x[a ? 1 : 0] + "</h3><p>" + x[a ? 3 : 2] + "</p>",
-      card = (k, body) => "<article class='nwk " + k + "'>" + body + "</article>";
-    return (
-      head(a, VER, a ? "محرر Assembly بحلّة جديدة" : "A new look for the Assembly Editor", ITEMS4) +
-      "<div class=nwgrid>" +
-      card("ed", h(E[0]) + desk(a)) +
-      card(
-        "st",
-        h(E[1]) +
-          "<div class=nwstk dir=ltr aria-hidden=true><code>PUSH AX</code><i>1234h</i><i>00FFh</i><i>B800h</i></div>",
-      ) +
-      card(
-        "un",
-        h(E[2]) +
-          "<div class=nwkeys aria-hidden=true><span>" +
-          svg(a ? "M5 12h14M13 6l6 6-6 6" : "M19 12H5M11 6l-6 6 6 6") +
-          (a ? "رجوع" : "Back") +
-          "</span><span>" +
-          svg("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6") +
-          (a ? "تراجع" : "Undo") +
-          "</span></div>",
-      ) +
-      card(
-        "lv",
-        "<b class=nwbig aria-hidden=true>8</b>" + h(L) + "" + chips("JMP", "JZ", "JNZ", "JC", "JNC") + "",
-      ) +
-      card("sy", h(ITEMS4[2][1][0])) +
-      "</div>"
+      "</div>" +
+      (r.more
+        ? "<h3 class=nmh>" +
+          (a ? "وأيضاً" : "Also in this version") +
+          "</h3><div class=nmore>" +
+          Object.keys(SECS)
+            .filter((s) => more[s])
+            .map(
+              (s) =>
+                "<section class='s-" +
+                s +
+                "'><h4>" +
+                SECS[s][n] +
+                "</h4><ul>" +
+                more[s].map((x) => "<li>" + x[n] + "</li>").join("") +
+                "</ul></section>",
+            )
+            .join("") +
+          "</div>"
+        : "")
     );
   };
   const render = () => {
     const a = document.documentElement.lang == "ar",
+      n = a ? 1 : 0,
       t = a ? "ما الجديد؟" : "What's new?";
     m.dir = a ? "rtl" : "ltr";
-    ttl.textContent = t;
-    big2.textContent = VERS[cur][0];
-    sub.textContent = cur ? (a ? "إصدار سابق" : "Earlier release") : a ? "أحدث إصدار" : "Latest release";
+    q("h2").textContent = t;
     b.title = t;
     b.setAttribute("aria-label", t);
     m.setAttribute("aria-label", t);
     cl.setAttribute("aria-label", a ? "إغلاق" : "Close");
-    done.textContent = a ? "تم" : "Done";
-    tabs.innerHTML = VERS.map(
-      (v, i) =>
+    tabs.innerHTML = REL.map(
+      (r, i) =>
         "<button type=button role=tab data-i=" +
         i +
         " aria-selected=" +
         (i == cur) +
         " tabindex=" +
         (i == cur ? 0 : -1) +
-        ">" +
-        vn(v[0]) +
-        "</button>",
+        "><b>" +
+        vn(r.v) +
+        "</b><span>" +
+        r.line[n] +
+        "</span></button>",
     ).join("");
-    ul.setAttribute("aria-label", (a ? "الإصدار " : "Version ") + vn(VERS[cur][0]));
-    ul.innerHTML = cur ? old(a, VERS[cur][0], VERS[cur][1]) : hero(a);
-    ul.classList.remove("flt");
+    ul.setAttribute("aria-label", (a ? "الإصدار " : "Version ") + vn(REL[cur].v));
+    ul.innerHTML = page(REL[cur], n);
     ul.scrollTop = 0;
   };
   const pick = (i) => {
-    cur = (i + VERS.length) % VERS.length;
+    cur = (i + REL.length) % REL.length;
     render();
-    tabs.children[cur].focus();
+    tabs.children[cur].focus({ preventScroll: true });
+    tabs.scrollLeft = tabs.children[cur].offsetLeft - tabs.clientWidth / 2 + 30;
   };
   tabs.addEventListener("click", (e) => {
     const x = e.target.closest("[data-i]");
@@ -3727,35 +3652,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   });
   tabs.addEventListener("keydown", (e) => {
     const f = m.dir == "rtl" ? -1 : 1,
-      d = { ArrowRight: f, ArrowLeft: -f }[e.key];
+      d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: f, ArrowLeft: -f }[e.key];
     if (!d) return;
     e.preventDefault();
     e.stopPropagation();
     pick(cur + d);
   });
-  done.addEventListener("click", () => cl.click());
-  /* section filter: tap a chip to show only that section, tap it again to show all */ ul.addEventListener(
-    "click",
-    (e) => {
-      const x = e.target.closest("[data-f]");
-      if (!x) return;
-      const f = x.getAttribute("aria-pressed") == "true" ? "" : x.dataset.f;
-      ul.querySelectorAll("[data-f]").forEach((c) => c.setAttribute("aria-pressed", c.dataset.f == f));
-      ul.classList.toggle("flt", !!f);
-      ul.querySelectorAll(".nwk").forEach((c) => {
-        const l = c.classList,
-          k =
-            l.contains("ed2") || l.contains("lv")
-              ? "ed2"
-              : l.contains("tk")
-                ? "tk"
-                : l.contains("sy")
-                  ? "sy"
-                  : "as";
-        c.hidden = !!f && k != f;
-      });
-    },
-  );
+  ul.addEventListener("click", (e) => {
+    const x = e.target.closest("[data-z]");
+    if (x) endZ(x.dataset.z);
+  });
   const open = () => {
     cur = 0;
     render();
