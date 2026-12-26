@@ -1,8 +1,10 @@
-/* Turns the readable files in src/ into the small files the site loads (core.js, edu.js, asm.js, lab.js, styles.css).
+/* Turns the readable files in src/ into the small files the site loads (core.js, edu.js, asm.js, lab.js, styles.css)
+   and writes the version in sw.js.
      npm run build   writes them
      npm run check   only tells whether they are up to date with src/ */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { minify } from "terser";
 import { transform } from "esbuild";
@@ -25,6 +27,13 @@ const css = parts.map((f) => read(`src/styles/${f}`)).join("\n");
 const r = await transform(css, { loader: "css", minifyWhitespace: true, charset: "utf8", legalComments: "none" });
 for (const w of r.warnings) console.warn("CSS:", w.text, w.location ? `(line ${w.location.line} of the joined file)` : "");
 out["styles.css"] = note("src/styles/") + r.code;
+
+/* The version in sw.js is a fingerprint of the published files, so browsers notice every change and only real changes. */
+const sum = crypto.createHash("sha256");
+for (const f of ["index.html", "manifest.webmanifest"]) sum.update(read(f));
+for (const f of Object.keys(out)) sum.update(out[f]);
+const sw = read("sw.js");
+out["sw.js"] = sw.replace(/^const V='[^']*'/, `const V='m86-${sum.digest("hex").slice(0, 10)}'`);
 
 let old = 0;
 for (const [f, text] of Object.entries(out)) {

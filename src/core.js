@@ -265,6 +265,7 @@ function sh(o, x, n, w) {
   const m = w ? 65535 : 255,
     h = w ? 32768 : 128;
   let c;
+  if (!n) return x; /* a count of 0 changes nothing, flags included */
   for (; n > 0; n--) {
     c = F & 1;
     switch (o) {
@@ -297,6 +298,9 @@ function sh(o, x, n, w) {
         x = (x << 1) & m;
     }
   }
+  /* OF = the sign changed. To the left: top bit of the result differs from CF; to the right: its two top bits differ */
+  c = o == 1 || o == 3 || o == 5 || o == 7 ? x ^ (x << 1) : F & 1 ? x ^ h : x;
+  F = (F & ~2048) | (c & h ? 2048 : 0);
   if (o > 3) F = (F & ~196) | (x ? 0 : 64) | (x & h ? 128 : 0) | pf(x);
   return x;
 }
@@ -441,7 +445,9 @@ function cpuStep() {
   rp = 0;
   let w, a, b, t, o, x;
   q = ip;
-  for (;;) {
+  for (let n = 0; ; n++) {
+    /* a segment full of prefix bytes (F3 F3 F3 ...) would never end */
+    if (n > 15) return stop("Too many prefix bytes\nat CS:IP = " + hx(s[1], 4) + ":" + hx(q, 4), "Err ");
     op = f8();
     if (op == 38) ov = 0;
     else if (op == 46) ov = 1;
@@ -1679,15 +1685,31 @@ $("keys").onclick = (e) => {
     b.blur();
   }
 };
+/* true when the button in focus was reached with the keyboard (Tab), not with a click or a tap */
+let kbFocus = false;
+document.addEventListener("pointerdown", () => (kbFocus = false), true);
+document.addEventListener("keydown", (e) => e.key == "Tab" && (kbFocus = true), true);
+/* The computer keyboard types on the kit only while its keypad is on the screen. Tells whether this key press belongs to something else. */
+function keyElsewhere(e) {
+  const t = e.target;
+  if (/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName) || e.ctrlKey || e.metaKey || e.altKey) return true;
+  if (document.documentElement.classList.contains("hm") || !$("keys").offsetParent) return true;
+  if (openDialog()) return true;
+  /* Enter presses the focused button. After a mouse click the button also keeps the focus, but there Enter still means NEXT */
+  return (
+    (e.key == "Enter" || e.key == " ") &&
+    (t.tagName == "SUMMARY" || (kbFocus && !!t.closest && !!t.closest("button,a,[role=button],[role=tab]")))
+  );
+}
+/* the window that is open above the page (What's new, instruction list, ...), if any */
+function openDialog() {
+  return [...document.querySelectorAll("[role=dialog]")].find(
+    (d) =>
+      d.id != "home" && !d.hidden && d.getClientRects().length && getComputedStyle(d).visibility != "hidden",
+  );
+}
 document.onkeydown = (e) => {
-  if (
-    /^(TEXTAREA|INPUT)$/.test(e.target.tagName) ||
-    (e.key == "Enter" && e.target.tagName == "SUMMARY") ||
-    e.ctrlKey ||
-    e.metaKey ||
-    e.altKey
-  )
-    return;
+  if (keyElsewhere(e)) return;
   const c = e.key;
   if (/^[0-9a-f]$/i.test(c)) {
     key(parseInt(c, 16));
@@ -1745,7 +1767,10 @@ $("pwr").onclick = () => power();
     i.textContent = n + " lines · " + t.value.length + " chars" + (sv ? " · ✓ saved" : "");
     l.scrollTop = t.scrollTop;
   };
+  /* in Level 8 the editor holds the code of the lesson: never save it over the user's own program */
+  const lesson = () => !!document.documentElement.dataset.ed8;
   const sd = () => {
+    if (lesson()) return;
     try {
       localStorage.setItem(SK, t.value);
       sv = 1;
@@ -1790,6 +1815,7 @@ $("pwr").onclick = () => power();
   };
   const fl = () => {
     clearTimeout(svT);
+    if (lesson()) return;
     try {
       localStorage.setItem(SK, t.value);
     } catch (e) {}
@@ -1858,7 +1884,7 @@ const tb = g("tb"),
   mo = (o) => {
     mp.hidden = !o;
     mn.setAttribute("aria-expanded", o);
-    tmWg$h();
+    tmWg();
   };
 mn.onclick = (e) => {
   e.stopPropagation();
@@ -1966,6 +1992,7 @@ const AT = [
   ["Saved. ", "تم الحفظ. "],
   ["Key ", "المفتاح "],
   ["Unsupported opcode ", "أوبكود غير مدعوم "],
+  ["Too many prefix bytes", "بايتات بادئة (Prefix) أكثر من اللازم"],
   [" finished: ", " انتهى: "],
   [" stopped: ", " توقف: "],
   [" so far", " حتى الآن"],
@@ -1996,9 +2023,14 @@ const AT = [
   ],
   ["Loaded ", "تم تحميل "],
   [" bytes at ", " بايت عند "],
+  ["\nStart (END): ", "\nالبداية (END): "],
+  ["\nStart: ", "\nالبداية: "],
   [" bytes loaded at ", " بايت محمّلة عند "],
   ["State imported from ", "تم استيراد الحالة من "],
-  ["Import failed: not a valid\nM86-01 state file", "فشل الاستيراد: ملف حالة\nM86-01 غير صالح"],
+  [
+    "Import failed: not a valid\nM86-01 state file. Nothing was changed.",
+    "فشل الاستيراد: الملف تالف أو ليس\nملف حالة M86-01. لم يتغير شيء.",
+  ],
   ["\nNEXT write", "\nNEXT كتابة"],
   ["\nNEXT ok", "\nNEXT تم"],
   [" | PRV back", " | PRV رجوع"],
@@ -2223,7 +2255,8 @@ uiPost.push(function () {
   pr = run;
 });
 /*I30*/ const t = g("asm");
-/* export / import state */ g("tex").onclick = () => {
+/* ---- the state of the kit as text: used by Export, Import and the automatic save ---- */
+function stateGet() {
   const m = [];
   for (let i = 0; i < 262144;) {
     if (!M[i]) {
@@ -2238,12 +2271,65 @@ uiPost.push(function () {
     }
     m.push([a.toString(16), Array.from(M.subarray(a, e + 1), (x) => hx(x, 2)).join("")]);
   }
-  const o = { app: "M86-01", v: 1, r: [...r], s: [...s], ip, F, led, io: {}, bp, m, asm: t.value };
+  const o = { app: "M86-01", v: 1, r: [...r], s: [...s], ip, F, led, io: {}, bp, m };
   io.forEach((x, i) => {
     if (x) o.io[i] = x;
   });
+  return o;
+}
+/* Checks everything first and changes nothing. Returns a function that puts the state in the kit, or throws. */
+function stateRead(o) {
+  const num = (x, max, min = 0) => {
+      if (!Number.isInteger(x) || x < min || x > max) throw new Error("bad number");
+      return x;
+    },
+    regs = (x, n) => {
+      if (!Array.isArray(x) || x.length != n) throw new Error("bad registers");
+      return x.map((v) => num(v, 65535));
+    };
+  if (!o || o.app !== "M86-01" || !Array.isArray(o.m)) throw new Error("not a state file");
+  const r2 = regs(o.r, 8),
+    s2 = regs(o.s, 4),
+    ip2 = num(o.ip, 65535),
+    F2 = num(o.F, 65535),
+    led2 = num(o.led ?? 0, 255),
+    bp2 = num(o.bp ?? -1, 1048575, -1),
+    mem = new Uint8Array(262144),
+    ports = new Uint8Array(65536);
+  o.m.forEach((b) => {
+    if (!Array.isArray(b) || !/^[0-9a-f]{1,5}$/i.test(b[0]) || !/^([0-9a-f]{2})*$/i.test(b[1]))
+      throw new Error("bad memory block");
+    const a = parseInt(b[0], 16),
+      n = b[1].length / 2;
+    num(a + n, 262144);
+    for (let i = 0; i < n; i++) mem[a + i] = parseInt(b[1].substr(i * 2, 2), 16);
+  });
+  for (const k in o.io || {}) ports[num(+k, 65535)] = num(o.io[k], 255);
+  return () => {
+    run = 0;
+    goId++;
+    _fs = 1;
+    M.fill(0);
+    M.set(mem);
+    r.set(r2);
+    s.set(s2);
+    ip = ip2;
+    F = F2;
+    led = led2;
+    io.set(ports);
+    bp = bp2;
+    st = "i";
+    cmd = "";
+    buf = "";
+    ex = "";
+    vw = 0;
+  };
+}
+g("tex").onclick = () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: "application/json" }));
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify({ ...stateGet(), asm: t.value })], { type: "application/json" }),
+  );
   a.download = "m86-state.json";
   a.click();
 };
@@ -2255,39 +2341,32 @@ g("tfi").onchange = (e) => {
   f.text().then((x) => {
     try {
       const o = JSON.parse(x);
-      if (o.app !== "M86-01") throw 0;
-      run = 0;
-      _fs = 1;
-      M.fill(0);
-      o.m.forEach(([a, h]) => {
-        a = parseInt(a, 16);
-        (h.match(/../g) || []).forEach((b, i) => (M[a + i] = parseInt(b, 16)));
-      });
-      r.set(o.r);
-      s.set(o.s);
-      ip = o.ip;
-      F = o.F;
-      led = o.led;
-      io.fill(0);
-      for (const k in o.io) io[k] = o.io[k];
-      bp = o.bp ?? -1;
+      stateRead(o)();
       if (typeof o.asm == "string") {
         t.value = o.asm;
         t.dispatchEvent(new Event("input"));
       }
-      st = "i";
-      cmd = "";
-      buf = "";
-      ex = "";
-      vw = 0;
       note = "State imported from " + f.name;
-      ui();
     } catch (_) {
-      note = "Import failed: not a valid\nM86-01 state file";
-      ui();
+      halt();
+      note = "Import failed: not a valid\nM86-01 state file. Nothing was changed.";
     }
+    ui();
   });
 };
+/* Automatic save: the program, registers and ports survive a refresh, an update or closing the page. POWER clears them. */
+const stateSave = () => LS("m86kit", JSON.stringify(stateGet()));
+addEventListener("pagehide", stateSave);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stateSave();
+});
+try {
+  const o = JSON.parse(LS("m86kit") || "null");
+  if (o) {
+    stateRead(o)();
+    lf = 1;
+  }
+} catch (e) {}
 function lgFx() {
   if (lgFx.b) return;
   const nl = LG == "ar" ? "en" : "ar",
@@ -2577,7 +2656,7 @@ g("tq3").onclick = () => {
   g("tsn").click();
   tmX();
 };
-/* welcome: the menu button (or the level list, once the menu is open) glows orange until a level is chosen */ function tmWg$h() {
+/* welcome: the menu button (or the level list, once the menu is open) glows orange until a level is chosen */ function tmWg() {
   const w = !!tmW && TM && !document.documentElement.dataset.view;
   mn.classList.toggle("tkw", w && mp.hidden);
   g("tmv").classList.toggle("tkw", w && !mp.hidden);
@@ -2763,68 +2842,67 @@ tin.onclick = async () => {
         : 'Tap the Share button, then "Add to Home Screen"',
     );
 };
-/* ===== Update notice: shown when a new sw.js is installed; the user must pull the page down to refresh ===== */
-const updNote = () => {
+/* ===== Updates =====
+   A new version is downloaded in the background and waits. The open page keeps using its own version (all files of one version
+   stay together) until "Update now" is pressed: then the work is saved, the new version takes over and the page reloads once. */
+let updGo = false;
+const updNote = (w) => {
   if (!navigator.serviceWorker.controller || document.getElementById("tke-upd")) return;
   if (!document.getElementById("tke-upd-css")) {
     const c = document.createElement("style");
     c.id = "tke-upd-css";
     c.textContent =
-      "#tke-upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483646;max-width:min(92vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--bg,#070b16);color:var(--fg,#e4ecfa);border:1px solid #38bdf8;box-shadow:0 8px 28px #0007,0 0 0 1px #38bdf833;font:600 14px/1.45 system-ui,sans-serif;cursor:pointer;animation:tkeUpd .35s ease-out}#tke-upd .ar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#38bdf826;color:#38bdf8;font-size:18px;animation:tkeUpdA 1.2s ease-in-out infinite}#tke-upd small{display:block;font-weight:500;opacity:.85;font-size:12.5px}@keyframes tkeUpd{from{opacity:0;transform:translate(-50%,-14px)}}@keyframes tkeUpdA{50%{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){#tke-upd,#tke-upd .ar{animation:none}}";
+      "#tke-upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483646;max-width:min(92vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--bg,#070b16);color:var(--fg,#e4ecfa);border:1px solid #38bdf8;box-shadow:0 8px 28px #0007,0 0 0 1px #38bdf833;font:600 14px/1.45 system-ui,sans-serif;animation:tkeUpd .35s ease-out}#tke-upd .ar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#38bdf826;color:#38bdf8;font-size:18px;animation:tkeUpdA 1.2s ease-in-out infinite}#tke-upd button{flex:none;min-height:40px;padding:0 14px;border-radius:10px;border:0;font:inherit;cursor:pointer;background:#38bdf8;color:#04121f}#tke-upd button.x{background:none;color:inherit;padding:0 8px;font-size:18px}#tke-upd small{display:block;font-weight:500;opacity:.85;font-size:12.5px}@keyframes tkeUpd{from{opacity:0;transform:translate(-50%,-14px)}}@keyframes tkeUpdA{50%{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){#tke-upd,#tke-upd .ar{animation:none}}";
     document.head.appendChild(c);
   }
-  const a = (localStorage.getItem("m86l") || "en") == "ar",
-    ios =
-      (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
-        (navigator.platform == "MacIntel" && navigator.maxTouchPoints > 1)) &&
-      (navigator.standalone === true || matchMedia("(display-mode:standalone)").matches),
+  const a = LG == "ar",
     d = document.createElement("div");
   d.id = "tke-upd";
   d.setAttribute("role", "status");
   d.dir = a ? "rtl" : "ltr";
-  const R = document.documentElement,
-    msg = () =>
-      ios
-        ? a
-          ? "أغلق التطبيق تمامًا ثم افتحه من جديد للتحديث"
-          : "Fully close the app and reopen it to update"
-        : R.classList.contains("hm")
-          ? a
-            ? "اسحب الصفحة للأسفل لتحديثها"
-            : "Pull the page down to refresh and update"
-          : a
-            ? "ارجع إلى الواجهة الرئيسية ثم اسحب الصفحة للأسفل للتحديث"
-            : "Go back to the Home screen, then pull the page down to update";
   d.innerHTML =
-    "<span class=ar aria-hidden=true>" +
-    (ios ? "\u21bb" : "\u2193") +
-    "</span><span>" +
+    "<span class=ar aria-hidden=true>\u21bb</span><span>" +
     (a ? "تحديث جديد متاح" : "New update available") +
-    "<small></small></span>";
-  const sm = d.querySelector("small"),
-    up = () => {
-      sm.textContent = msg();
-    };
-  up();
-  const ob = new MutationObserver(up);
-  ob.observe(R, { attributes: true, attributeFilter: ["class"] });
-  d.onclick = () => {
-    ob.disconnect();
-    d.remove();
+    "<small>" +
+    (a ? "عملك محفوظ ولن يضيع" : "Your work is saved") +
+    "</small></span><button type=button>" +
+    (a ? "حدّث الآن" : "Update now") +
+    "</button><button type=button class=x aria-label=" +
+    (a ? "لاحقاً" : "Later") +
+    ">×</button>";
+  const [go, later] = d.querySelectorAll("button");
+  go.onclick = () => {
+    go.disabled = true;
+    updGo = true;
+    w.postMessage("activate");
   };
+  later.onclick = () => d.remove();
   document.body.appendChild(d);
 };
-if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
+  /* another version took over (here or in another tab): this page must not mix with its files */
+  let had = !!navigator.serviceWorker.controller;
+  let once = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!had && !updGo) {
+      had = true; /* first visit: the same version starts to control the page */
+      return;
+    }
+    if (once) return;
+    once = true;
+    stateSave();
+    location.reload(); /* leaving the page also saves the editor text */
+  });
   addEventListener("load", () =>
     navigator.serviceWorker
       .register("sw.js")
       .then((reg) => {
-        if (reg.waiting) updNote();
+        if (reg.waiting) updNote(reg.waiting);
         reg.addEventListener("updatefound", () => {
           const w = reg.installing;
           if (w)
             w.addEventListener("statechange", () => {
-              if (w.state === "installed") updNote();
+              if (w.state === "installed" && reg.waiting) updNote(w);
             });
         });
         const chk = () => {
@@ -2839,6 +2917,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
       })
       .catch(() => {}),
   );
+}
 (() => {
   const H = document.documentElement,
     $ = (i) => document.getElementById(i),
@@ -2920,6 +2999,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
   const hide = (ms) => {
     stop();
     H.classList.remove("hm");
+    if (!inSec()) HB.pushState({ tke: secK }, "");
     hm.classList.add("off");
     hm.classList.remove("cw");
     clearTimeout(hT);
@@ -2933,7 +3013,51 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
       if (H.dataset.view && !c.open && c.offsetParent !== null) c.open = true;
     }),
   );
+  /* The browser's Back button returns from a section to the home page. Each section is one history step above the home page. */
+  const HB = history,
+    inSec = () => !!(HB.state && HB.state.tke);
+  let secK = "kit" /* the section being opened */,
+    backN = 0; /* 1 = a step back made by the page itself: the home page is already shown */
+  addEventListener("popstate", () => {
+    if (backN) {
+      backN = 0;
+      return;
+    }
+    if (inSec()) {
+      /* Forward: open the section again */
+      const k = HB.state.tke,
+        c = hm.querySelector('.chip[data-go="' + k + '"]');
+      if (c && H.classList.contains("hm"))
+        (k == "kit" ? Promise.resolve() : tkeLoad(k)).then(() => go(k, c)).catch(() => {});
+      return;
+    }
+    if (H.classList.contains("hm")) return;
+    /* a window is open above the page: Back closes only that window */
+    const d = openDialog();
+    if (d) {
+      d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      if (openDialog() !== d) {
+        HB.pushState({ tke: H.dataset.view || (tr() ? "edu" : "kit") }, "");
+        return;
+      }
+    }
+    $("hmb").click();
+  });
+  /* after a refresh the page opens at home: leave the section step */
+  const leaveStep = () => {
+    if (!inSec()) return;
+    if (HB.length < 2) return HB.replaceState(null, "");
+    backN = 1;
+    HB.back();
+    setTimeout(() => (backN = 0), 600); /* in case the browser did not move */
+  };
+  leaveStep();
+  const goHome = () => {
+    leaveStep();
+    show();
+  };
   const go = (k, c) => {
+    secK = k;
     c.classList.add("sel");
     setTimeout(() => {
       const sw = k == "asm" ? false : (k == "edu") != tr();
@@ -3014,7 +3138,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
       st("--ry", "0deg");
     };
   });
-  $("hmb").onclick = show;
+  $("hmb").onclick = goHome;
   $("hml").onclick = () => $("tlg").click();
   $("hth").onclick = () => $("tth").click();
   H.classList.add("hm");
@@ -4926,9 +5050,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
 (() => {
   const H = document.documentElement;
   new MutationObserver(() => {
-    try {
-      tmWg();
-    } catch (e) {}
+    tmWg();
   }).observe(H, { attributes: true, attributeFilter: ["data-view"] });
 })();
 /* Reset registers: small button inside the Registers header (next to the +/- mark). Two presses (within 4 s) reset registers, flags, SP and IP to their power-on defaults; memory, ports and LEDs are kept */
@@ -5342,14 +5464,12 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0)
     });
   /* rows already in the stack glide to their new place */
   const glide = (from, dy) =>
-    [...list.querySelectorAll(".sr")]
-      .slice(from)
-      .forEach((x) =>
-        x.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
-          duration: 550,
-          easing: "cubic-bezier(.3,1.25,.5,1)",
-        }),
-      );
+    [...list.querySelectorAll(".sr")].slice(from).forEach((x) =>
+      x.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
+        duration: 550,
+        easing: "cubic-bezier(.3,1.25,.5,1)",
+      }),
+    );
   const step_ = () => {
     const q = list.querySelectorAll(".sr");
     return q.length > 1 ? q[1].offsetTop - q[0].offsetTop : q.length ? q[0].offsetHeight + 4 : 30;

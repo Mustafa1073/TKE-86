@@ -308,15 +308,19 @@
     if (i < t.length) throw "Bad value";
     return v | 0;
   };
+  /* text of a line without its comment. A ";" or "," between quotes is a character, not a comment or a separator */
+  const code = (s) => s.replace(/("[^"]*"|'[^']*')|;.*$/g, (_, q) => q || "");
+  const split = (s) => (s.match(/(?:"[^"]*"|'[^']*'|[^,])+/g) || []).map((x) => x.trim());
   const ev = (s) => {
     s = s
-      .replace(/\b(offset|short|near)\b/gi, "")
-      .replace(/0x[0-9a-f]+|[0-9][0-9a-f]*h\b|[01]+b\b|\d+|'.'|"."|\$|[a-z_.?@][\w.?@]*/gi, (t) => {
+      .replace(/('.'|".")|\b(offset|short|near)\b/gi, (_, q) => q || "")
+      .replace(/0x[0-9a-f]+\b|\d\w*|'.'|"."|\$|[a-z_.?@][\w.?@]*/gi, (t) => {
         if (t == "$") return cur;
         if (t[0] == "'" || t[0] == '"') return t.charCodeAt(1);
-        if (/^0x/i.test(t) || /^\d.*h$/i.test(t)) return parseInt(t, 16);
+        if (/^0x/i.test(t) || /^\d[0-9a-f]*h$/i.test(t)) return parseInt(t, 16);
         if (/^[01]+b$/i.test(t)) return parseInt(t, 2);
-        if (/^\d/.test(t)) return parseInt(t, 10);
+        if (/^\d+$/.test(t)) return parseInt(t, 10);
+        if (/^\d/.test(t)) throw "Bad number " + t;
         if (/^@(data|code|stack)$/i.test(t)) return 0;
         const v = L[t.toUpperCase()];
         if (v === undefined) {
@@ -329,6 +333,14 @@
     if (!/^[\d\s+\-*\/%()<>&|^~]*$/.test(s)) throw "Bad value: " + s.trim();
     return xp(s);
   };
+  /* a value that must fit in z bytes (signed or unsigned); a larger one is an error, never cut silently */
+  const fit = (v, z) => {
+    const max = z > 1 ? 65535 : 255;
+    if (v < -(max + 1) / 2 || v > max)
+      throw "Value " + v + " does not fit in " + z * 8 + " bits (" + -(max + 1) / 2 + " to " + max + ")";
+    return v;
+  };
+  const evz = (s, z) => fit(ev(s), z);
   const po = (t) => {
     let m,
       z = 0,
@@ -349,8 +361,16 @@
     if ((n = SR.indexOf(u)) >= 0) return { k: "s", n };
     if ((m = t.match(/^([^\[]*)\[(.*)\]$/))) {
       const rs = [],
-        e = m[2] + (m[1].trim() ? "+" + m[1] : ""),
-        d = ev(e.replace(/\b(bx|bp|si|di)\b/gi, (a) => (rs.push(a.toUpperCase()), "0"))),
+        e = m[2] + (m[1].trim() ? "+" + m[1] : "");
+      /* a register can only be added: [BX-SI] or [BX*2] do not exist */
+      if (
+        /(?:[^+\s]\s*|\w\s+)\b(bx|bp|si|di)\b|\b(bx|bp|si|di)\b\s*[^+\-\s]|\b([acd]x|sp|[a-d][lh])\b/i.test(e)
+      )
+        throw "Bad address: " + t;
+      const d = evz(
+          e.replace(/\b(bx|bp|si|di)\b/gi, (a) => (rs.push(a.toUpperCase()), "0")),
+          2,
+        ),
         rm = { "BP,DI": 3, "BP,SI": 2, "BX,DI": 1, "BX,SI": 0, SI: 4, DI: 5, BP: 6, BX: 7 }[rs.sort().join()];
       if (!rs.length) return { k: "m", rm: 6, md: 0, dl: 2, d, dir: 1, z, g: sg };
       if (rm === undefined) throw "Bad address: " + t;
@@ -358,7 +378,7 @@
       return { k: "m", rm, md, dl: md, d, z, g: sg };
     }
     const w = V[u];
-    if (w) return { k: "m", rm: 6, md: 0, dl: 2, d: ev(t), dir: 1, z: z || w, g: sg };
+    if (w) return { k: "m", rm: 6, md: 0, dl: 2, d: evz(t, 2), dir: 1, z: z || w, g: sg };
     return { k: "i", v: t };
   };
   const MM = (x, o) =>
@@ -380,7 +400,10 @@
   const im = (v, z) => (z > 1 ? [v & 255, (v >> 8) & 255] : [v & 255]);
   const ti = (o) => {
     if (o.k != "i") throw "Port must be a number or DX";
-    return ev(o.v) & 255;
+    const v = ev(o.v);
+    if (v < 0 || v > 255)
+      throw "Port " + H(v & 65535, 3) + "h needs DX: only ports 0 to 0FFh can be written directly";
+    return v;
   };
   const FJ = (mn, ops) => {
     if (ops.length != 1) return null;
@@ -401,8 +424,8 @@
       return [j ? 234 : 154, t & 255, (t >> 8) & 255, 0, 0];
     }
     if ((m = x.match(/^([^\[\]:]+):([^\[\]:]+)$/)) && !/^(es|cs|ss|ds)$/i.test(m[1].trim())) {
-      const sv = ev(m[1]),
-        of = ev(m[2]);
+      const sv = evz(m[1], 2),
+        of = evz(m[2], 2);
       return [j ? 234 : 154, of & 255, (of >> 8) & 255, sv & 255, (sv >> 8) & 255];
     }
     return null;
@@ -418,7 +441,8 @@
       need = (n) => {
         if (ops.length != n) throw mn + " needs " + n + " operand" + (n > 1 ? "s" : "");
       };
-    if ((mn == "RET" || mn == "RETF") && ops.length) return [mn == "RET" ? 194 : 202, ...im(ev(ops[0]), 2)];
+    if ((mn == "RET" || mn == "RETF") && ops.length)
+      return [mn == "RET" ? 194 : 202, ...im(evz(ops[0], 2), 2)];
     if (NO[mn]) {
       need(0);
       return NO[mn];
@@ -471,7 +495,7 @@
     }
     if (mn == "INT") {
       need(1);
-      const v = ev(ops[0]) & 255;
+      const v = evz(ops[0], 1) & 255;
       return v == 3 ? [204] : [205, v];
     }
     if (mn in ALU) {
@@ -481,6 +505,7 @@
         const v = ev(b.v),
           z = Z(a);
         if (!z) throw "Add BYTE PTR or WORD PTR";
+        fit(v, z);
         if (a.k == "r" && !a.n) return z == 1 ? [i * 8 + 4, v & 255] : [i * 8 + 5, ...im(v, 2)];
         return z == 1
           ? E(128, i, a, [v & 255])
@@ -494,13 +519,15 @@
     }
     if (mn == "MOV") {
       need(2);
-      if (a.k == "s") {
-        if (b.k == "i" || b.k == "s") throw "Invalid MOV to segment register";
-        return E(142, a.n, b);
+      if (a.k == "s" || b.k == "s") {
+        if (a.k == "s" && a.n == 1) throw "MOV CS is not valid";
+        if (a.k == "s" && (b.k == "i" || b.k == "s")) throw "Invalid MOV to segment register";
+        if (a.z == 1 || b.z == 1) throw "Operand sizes differ: a segment register has 16 bits";
+        return a.k == "s" ? E(142, a.n, b) : E(140, b.n, a);
       }
-      if (b.k == "s") return E(140, b.n, a);
       if (b.k == "i") {
         const v = ev(b.v);
+        if (a.z) fit(v, a.z);
         if (a.k == "r") return a.z == 1 ? [176 + a.n, v & 255] : [184 + a.n, ...im(v, 2)];
         if (!a.z) throw "Add BYTE PTR or WORD PTR";
         return E(198 + (a.z > 1), 0, a, im(v, a.z));
@@ -527,6 +554,7 @@
         const v = ev(b.v),
           z = Z(a);
         if (!z) throw "Add BYTE PTR or WORD PTR";
+        fit(v, z);
         if (a.k == "r" && !a.n) return z == 1 ? [168, v & 255] : [169, ...im(v, 2)];
         return E(246 + (z > 1), 0, a, im(v, z));
       }
@@ -606,11 +634,14 @@
   };
   const dat = (w, s) => {
     const o = [],
-      put = (v) => (w ? o.push(v & 255, (v >> 8) & 255) : o.push(v & 255));
-    (s.match(/"[^"]*"|'[^']{2,}'|[^,]+/g) || []).forEach((t) => {
-      t = t.trim();
+      put = (v) => {
+        fit(v, w ? 2 : 1);
+        w ? o.push(v & 255, (v >> 8) & 255) : o.push(v & 255);
+      };
+    split(s).forEach((t) => {
       let m;
-      if (/^["']/.test(t) && t.length > 3) [...t.slice(1, -1)].forEach((c) => put(c.charCodeAt(0)));
+      if (/^("[^"]*"|'[^']*')$/.test(t) && t.length > 3)
+        [...t.slice(1, -1)].forEach((c) => put(c.charCodeAt(0)));
       else if ((m = t.match(/^(.+?)\s+dup\s*\((.*)\)$/i))) {
         const n = ev(m[1]),
           v = m[2].trim() == "?" ? 0 : ev(m[2]);
@@ -619,16 +650,42 @@
     });
     return o;
   };
+  /* puts the lines at their addresses. base = the lowest address (ORG may also go back to a smaller one), start = the first line */
+  const image = (out, err, org) => {
+    if (!out.length) return { img: [], base: org, start: org };
+    const base = Math.min(...out.map((o) => o.a)),
+      img = [],
+      by = [];
+    out.forEach((o) => {
+      let m = o.a + o.b.length > 65536 ? "The code goes past address 0FFFFh" : "";
+      o.b.forEach((x, i) => {
+        const k = o.a - base + i;
+        if (by[k] !== undefined && !m)
+          m = "Address " + H(o.a + i, 4) + "h is already used by line " + (by[k] + 1);
+        by[k] = o.n;
+        img[k] = x & 255;
+      });
+      if (m) err.push({ n: o.n, m });
+    });
+    err.sort((a, b) => a.n - b.n);
+    return { img: Array.from(img, (x) => x || 0), base, start: out[0].a };
+  };
   const pass = (ls) => {
     const N = {},
       out = [],
       err = [],
-      img = [];
-    let base = null,
-      ent = null;
+      at = {}; /* the line that defined each name */
+    let ent = null,
+      org = null;
+    const def = (name, v, n) => {
+      const k = name.toUpperCase();
+      if (Object.hasOwn(at, k)) throw "Name " + name + " is already used in line " + (at[k] + 1);
+      at[k] = n;
+      N[k] = v;
+    };
     cur = 8192;
     ls.forEach((raw, n) => {
-      let s = raw.replace(/;.*$/, "").trim(),
+      let s = code(raw).trim(),
         m,
         b,
         pre = [];
@@ -642,18 +699,19 @@
         if (/^(\.\w+|assume\b|ends\b|endp\b|segment\b)/i.test(s) || /^\S+\s+(endp|ends|segment)\b/i.test(s))
           return;
         if ((m = s.match(/^(\S+)\s+proc\b/i))) {
-          N[m[1].toUpperCase()] = cur;
+          def(m[1], cur, n);
           return;
         }
         if ((m = s.match(/^([a-z_.?@][\w.?@]*)\s*:\s*(.*)$/i))) {
-          N[m[1].toUpperCase()] = cur;
+          def(m[1], cur, n);
           s = m[2];
         } else if ((m = s.match(/^([a-z_.?@][\w.?@]*)\s+(equ|db|dw)\b\s*(.*)$/i))) {
           if (/^equ$/i.test(m[2])) {
-            N[m[1].toUpperCase()] = ev(m[3]);
+            def(m[1], ev(m[3]), n);
+            if (ur) throw "Unknown symbol " + ur;
             s = "";
           } else {
-            N[m[1].toUpperCase()] = cur;
+            def(m[1], cur, n);
             V[m[1].toUpperCase()] = /^db$/i.test(m[2]) ? 1 : 2;
             s = m[2] + " " + m[3];
           }
@@ -677,26 +735,22 @@
           return;
         }
         if (mn == "ORG") {
-          cur = ev(rest) & 65535;
-          if (base === null) base = cur;
+          cur = evz(rest, 2) & 65535;
+          org ??= cur;
           return;
         }
-        b = pre.concat(
-          mn == "DB" || mn == "DW" ? dat(mn == "DW", rest) : enc(mn, rest ? rest.split(",") : []),
-        );
+        b = pre.concat(mn == "DB" || mn == "DW" ? dat(mn == "DW", rest) : enc(mn, rest ? split(rest) : []));
         if (ur) err.push({ n, m: "Unknown symbol " + ur });
       } catch (e) {
         err.push({ n, m: e.message || String(e) });
         b = 0;
       }
-      if (b) {
-        if (base === null) base = cur;
-        b.forEach((x, i) => (img[cur - base + i] = x & 255));
+      if (b && b.length) {
         out.push({ n, a: cur, b, t: raw.trim() });
         cur += b.length;
       }
     });
-    return { N, out, err, img: Array.from(img, (x) => x || 0), base, ent };
+    return { N, out, err, ent, ...image(out, err, org) };
   };
   const asm = (src) => {
     const ls = src.split("\n");
@@ -801,9 +855,40 @@
       "تحقق من المعاملات: افصلها بفاصلة مثل MOV AX, BX.",
     ],
     [
-      /^Bad value/,
+      /^Bad (value|number)/,
       "Numbers: 10 decimal, 0Ah or 0x0A hex, 1010b binary. Hex starting with a letter needs a leading 0 (0FFh).",
       "الأرقام: 10 عشري، 0Ah أو 0x0A سداسي، 1010b ثنائي. السداسي الذي يبدأ بحرف يحتاج 0 قبله (0FFh).",
+    ],
+    [
+      /^Value .* does not fit in 8 bits/,
+      "One byte holds at most 255 (0FFh). Larger numbers need 16 bits, e.g. MOV AX, 300.",
+      "البايت يتسع حتى 255 (0FFh). الأعداد الأكبر تحتاج 16 بت مثل MOV AX, 300.",
+    ],
+    [
+      /^Value .* does not fit in 16 bits/,
+      "The largest 16-bit number is 65535 (0FFFFh).",
+      "أكبر عدد بحجم 16 بت هو 65535 (0FFFFh).",
+    ],
+    [
+      /^Port .* needs DX/,
+      "Put the port number in DX: MOV DX, 300h then OUT DX, AL",
+      "ضع رقم المنفذ في DX: اكتب MOV DX, 300h ثم OUT DX, AL",
+    ],
+    [
+      /^Name .* is already used/,
+      "Every label or variable needs its own name. Rename one of the two.",
+      "لكل label أو متغير اسم خاص به. غيّر أحد الاسمين.",
+    ],
+    [
+      /^Address .* is already used/,
+      "Two parts of the code share the same address. Change the ORG address.",
+      "جزءان من الكود لهما العنوان نفسه. غيّر العنوان في ORG.",
+    ],
+    [/^The code goes past/, "Start from a smaller address with ORG.", "ابدأ من عنوان أصغر باستخدام ORG."],
+    [
+      /^MOV CS/,
+      "CS changes only with a jump: JMP FAR, CALL FAR, RETF or IRET.",
+      "لا يتغير CS إلا بقفزة: JMP FAR أو CALL FAR أو RETF أو IRET.",
     ],
     [
       /^Bad address/,
@@ -873,16 +958,30 @@
           w == mm[1]
             ? near(
                 w,
-                Object.keys(L).filter((k) => !/^\d/.test(k)),
+                Object.keys(L).filter(
+                  (k) =>
+                    !/^\d/.test(k) && !(/^[a-f]([0-9a-f]|[0-9a-f]*\d[0-9a-f]*)$/i.test(w) && k.length < 4),
+                ),
               )
             : "";
       if (sg) {
         t = ar ? "هل تقصد " + sg + "؟ اضغط للتصحيح." : "Did you mean " + sg + "? Tap to fix.";
         f = [w, sg];
+      } else if (/^[a-f][0-9a-f]{0,3}$/i.test(w)) {
+        /* the lessons and the kit write numbers in hex without h */
+        t = ar
+          ? "إن قصدت الرقم فاكتبه 0" + w + "h. اضغط للتصحيح."
+          : "For the number write 0" + w + "h. Tap to fix.";
+        f = [w, "0" + w + "h"];
       } else
         t = ar
           ? "عرّفه أولاً: label (NAME:) أو متغير (NAME DB 0)."
           : "Define it first: a label (NAME:) or a variable (NAME DB 0).";
+    } else if ((mm = m.match(/^Bad number (\d[0-9a-f]*)$/i))) {
+      t = ar
+        ? "أرقام Hex تنتهي بحرف h: اكتب " + mm[1] + "h. اضغط للتصحيح."
+        : "Hex numbers end with h: write " + mm[1] + "h. Tap to fix.";
+      f = [mm[1], mm[1] + "h"];
     } else {
       const h = HT.find((r) => r[0].test(m));
       if (h) t = ar ? h[2] : h[1];
@@ -903,7 +1002,7 @@
     );
   };
   const esc = (s) => s.replace(/[&<>]/g, (c) => "&#" + c.charCodeAt(0) + ";");
-  window.m86asm = { asm, errHtml };
+  window.m86asm = { asm, errHtml, code };
   const doAsm = (fl) => {
     const o = g("alst"),
       r = asm(g("asm").value);
@@ -919,18 +1018,19 @@
     g("ha").value = H(r.base, 4);
     g("hx").value = r.img.map((x) => H(x, 2)).join(" ");
     ld();
-    const se = r.ent != null && r.ent !== r.base;
+    const start = r.ent ?? r.start,
+      se = start !== r.base;
     if (se) {
-      ip = r.ent;
+      ip = start;
       note =
         "Loaded " +
         r.img.length +
         " bytes at " +
         H(r.base, 4) +
-        "\nStart (END): " +
-        H(r.ent, 4) +
+        (r.ent != null ? "\nStart (END): " : "\nStart: ") +
+        H(start, 4) +
         "\nTo run: TTY, GO, " +
-        H(r.ent, 4) +
+        H(start, 4) +
         ", TTY";
       ui();
     }
@@ -954,7 +1054,7 @@
       " bytes loaded at " +
       H(r.base, 4) +
       "h" +
-      (se ? " · start " + H(r.ent, 4) + "h" : "") +
+      (se ? " · start " + H(start, 4) + "h" : "") +
       "</span>";
     if (fl) {
       led = 0;
@@ -1671,7 +1771,7 @@ new MutationObserver(exRel).observe(document.documentElement, {
   ];
   const JM = {};
   J.forEach((j) => j[0].split(" ").forEach((n) => (JM[n] = j)));
-  const norm = (s) => s.replace(/;.*$/, "").trim().replace(/\s+/g, " ");
+  const norm = (s) => window.m86asm.code(s).trim().replace(/\s+/g, " ");
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
   /* ---- state ---- */ let x186c = 0,
     wr = 0,
@@ -2244,7 +2344,8 @@ new MutationObserver(exRel).observe(document.documentElement, {
     }
   };
   document.addEventListener("keydown", (e) => {
-    if (e.key == "F10" && !e.ctrlKey) {
+    const inEditor = !H.classList.contains("hm") && (H.dataset.view == "asm" || H.dataset.ed8);
+    if (e.key == "F10" && !e.ctrlKey && inEditor && !openDialog()) {
       e.preventDefault();
       e.shiftKey ? bq.click() : bs.click();
     }
@@ -3152,8 +3253,8 @@ new MutationObserver(exRel).observe(document.documentElement, {
     rows = [];
     src.split("\n").forEach((raw, n) => {
       if (!ob[n] && !eb[n]) return;
-      const c = raw.indexOf(";"),
-        code = c < 0 ? raw : raw.slice(0, c),
+      const code = A.code(raw),
+        c = code.length < raw.length ? code.length : -1,
         m = code.match(/^(\s*(?:[A-Za-z_.?@][\w.?@]*\s*:)?\s*)([\s\S]*)$/);
       rows.push({ n, cnt: 1, pre: m[1], sa: m[2].trim(), post: c < 0 ? "" : raw.slice(c).trim() });
     });
@@ -3247,8 +3348,7 @@ new MutationObserver(exRel).observe(document.documentElement, {
     SUF = ["0", "AX", "AL", ",0", ",AX", ",AL", ",CL", ",1", "],0", "],AX", "]"];
   /* true when the line is only unfinished (could still become valid), false when it is really wrong */
   function incL(raw, m) {
-    const ln = raw
-      .replace(/;.*$/, "")
+    const ln = A.code(raw)
       .replace(/^\s*[A-Za-z_.?@][\w.?@]*\s*:/, "")
       .trim()
       .toUpperCase();

@@ -223,7 +223,7 @@ const TG = {
 function tmG() {
   g("tmw").classList.remove("fin");
   tmW = TV ? 0 : 1;
-  tmWg$h();
+  tmWg();
   tmSay(TG[LG == "ar" ? "ar" : "en"]);
 }
 /* TKE Bot text renderer: one sentence per line, step badges, label chips, code chips, separate hint block */ const BR =
@@ -541,9 +541,9 @@ const LV = {
           "B A NEXT",
         ],
         [
-          "Step 6: type ⟦CC|HLT⟧, then NEXT. The program is stored.",
-          "6) اكتب ⟦CC|HLT⟧ ثم NEXT فيُحفظ البرنامج.",
-          "F 4 NEXT",
+          "Step 6: type ⟦CC|INT 3⟧, then NEXT. This byte ends the program. The usual end is the HLT instruction (F4), but on the kit we can write CC (INT 3) in its place.",
+          "6) اكتب ⟦CC|INT 3⟧ ثم NEXT. هذا البايت ينهي البرنامج. الأمر المعتاد للإنهاء هو HLT وكوده F4، لكن يمكننا على الكيت أن نكتب CC (الأمر INT 3) بدلاً منه.",
+          "C C NEXT",
         ],
         ["Step 7: press TTY, then GO, and type 400.", "7) اضغط TTY ثم GO ثم اكتب 400.", "TTY GO 0 4"],
         ["Step 8: press TTY to run. AX now holds AABB.", "8) اضغط TTY للتنفيذ فيصبح AX = AABB.", "TTY r:AX"],
@@ -560,8 +560,8 @@ const LV = {
         ],
         ["Step 1: press EB, type 600, then NEXT.", "1) اضغط EB واكتب 600 ثم NEXT.", "EB 6 0 0 NEXT"],
         [
-          "Step 2: type ⟦B0, NEXT, 45, NEXT|MOV AL,45⟧, then ⟦CC, NEXT|HLT⟧. The program is stored.",
-          "2) اكتب ⟦B0 ثم NEXT ثم 45 ثم NEXT|MOV AL,45⟧ ثم ⟦CC ثم NEXT|HLT⟧ فيُحفظ البرنامج.",
+          "Step 2: type ⟦B0, NEXT, 45, NEXT|MOV AL,45⟧, then ⟦CC, NEXT|INT 3⟧. The program is stored.",
+          "2) اكتب ⟦B0 ثم NEXT ثم 45 ثم NEXT|MOV AL,45⟧ ثم ⟦CC ثم NEXT|INT 3⟧ فيُحفظ البرنامج.",
           "B 0 NEXT 4 5 NEXT C C NEXT",
         ],
         ["Step 3: press TTY, GO, then type 600.", "3) اضغط TTY ثم GO ثم اكتب 600.", "TTY GO 6 0 0"],
@@ -587,8 +587,8 @@ const LV = {
           "EB 5 0 0 NEXT B 4 NEXT",
         ],
         [
-          "Step 2: type ⟦6C, NEXT, then CC, NEXT|the value 6C, then HLT⟧. The program is stored.",
-          "2) اكتب ⟦6C ثم NEXT ثم CC ثم NEXT|القيمة 6C ثم HLT⟧ فيُحفظ البرنامج.",
+          "Step 2: type ⟦6C, NEXT, then CC, NEXT|the value 6C, then INT 3⟧. The program is stored.",
+          "2) اكتب ⟦6C ثم NEXT ثم CC ثم NEXT|القيمة 6C ثم INT 3⟧ فيُحفظ البرنامج.",
           "6 C NEXT C C NEXT",
         ],
         [
@@ -728,9 +728,9 @@ const LV = {
           "RESET EB 7 0",
         ],
         [
-          "Step 4: NEXT, then ⟦8B 0E 00 05|MOV CX,[0500]⟧, ⟦8B C1|MOV AX,CX⟧, ⟦CC|HLT⟧, each followed by NEXT.",
-          "4) NEXT ثم ⟦8B 0E 00 05|MOV CX,[0500]⟧ ثم ⟦8B C1|MOV AX,CX⟧ ثم ⟦CC|HLT⟧ مع NEXT بعد كل بايت.",
-          "NEXT 8 B 0 E 5 C 1 F 4",
+          "Step 4: NEXT, then ⟦8B 0E 00 05|MOV CX,[0500]⟧, ⟦8B C1|MOV AX,CX⟧, ⟦CC|INT 3⟧, each followed by NEXT.",
+          "4) NEXT ثم ⟦8B 0E 00 05|MOV CX,[0500]⟧ ثم ⟦8B C1|MOV AX,CX⟧ ثم ⟦CC|INT 3⟧ مع NEXT بعد كل بايت.",
+          "NEXT 8 B 0 E 5 C 1 C",
         ],
         [
           "Step 5: press TTY, GO, type 700, then TTY.",
@@ -765,8 +765,8 @@ const LV = {
           "",
         ],
         [
-          "Step 4: enter ⟦8B C2|MOV AX,DX⟧ then ⟦CC|HLT⟧, each byte then NEXT.",
-          "4) أدخل ⟦8B C2|MOV AX,DX⟧ ثم ⟦CC|HLT⟧ مع NEXT بعد كل بايت.",
+          "Step 4: enter ⟦8B C2|MOV AX,DX⟧ then ⟦CC|INT 3⟧, each byte then NEXT.",
+          "4) أدخل ⟦8B C2|MOV AX,DX⟧ ثم ⟦CC|INT 3⟧ مع NEXT بعد كل بايت.",
           "",
         ],
         [
@@ -787,8 +787,8 @@ const LV = {
           "r:BX",
         ],
         [
-          "Step 2: enter ⟦89 1E 50 06|MOV [0650],BX⟧ then ⟦CC|HLT⟧, each byte then NEXT.",
-          "2) أدخل ⟦89 1E 50 06|MOV [0650],BX⟧ ثم ⟦CC|HLT⟧ مع NEXT بعد كل بايت.",
+          "Step 2: enter ⟦89 1E 50 06|MOV [0650],BX⟧ then ⟦CC|INT 3⟧, each byte then NEXT.",
+          "2) أدخل ⟦89 1E 50 06|MOV [0650],BX⟧ ثم ⟦CC|INT 3⟧ مع NEXT بعد كل بايت.",
           "r:BX",
         ],
         ["Step 3: run with TTY, GO, 400, TTY.", "3) نفّذ بـ TTY ثم GO ثم 400 ثم TTY.", "r:BX"],
@@ -1117,8 +1117,8 @@ const LV = {
           "RESET EB 6 0 0 NEXT",
         ],
         [
-          "Step 7: type ⟦8B, NEXT, EC, NEXT|MOV BP,SP⟧, then ⟦CC, NEXT|HLT⟧.",
-          "7) اكتب ⟦8B ثم NEXT ثم EC ثم NEXT|MOV BP,SP⟧ ثم ⟦CC ثم NEXT|HLT⟧.",
+          "Step 7: type ⟦8B, NEXT, EC, NEXT|MOV BP,SP⟧, then ⟦CC, NEXT|INT 3⟧.",
+          "7) اكتب ⟦8B ثم NEXT ثم EC ثم NEXT|MOV BP,SP⟧ ثم ⟦CC ثم NEXT|INT 3⟧.",
           "8 B NEXT E C NEXT C C NEXT",
         ],
         [
@@ -1321,7 +1321,7 @@ const LV = {
           "EB t:REG h:AX h:BX",
           "D=1, W=1 gives 8B. MOD=11, REG=AX (000), R/M=BX (011): 11 000 011 = C3. Code: 8B C3.",
           "D=1 وW=1 تعطي 8B. وMOD=11 وREG=AX (000) وR/M=BX (011): 11 000 011 = C3. الكود: 8B C3.",
-          "M0600=8BC3",
+          "P0600=8BC3",
         ],
         [
           "Next: MOV BL,CH. Store its code at 0600.",
@@ -1329,7 +1329,7 @@ const LV = {
           "EB t:REG h:BL h:CH",
           "D=1, W=0 gives 8A. MOD=11, REG=BL (011), R/M=CH (101): 11 011 101 = DD. Code: 8A DD.",
           "D=1 وW=0 تعطي 8A. وMOD=11 وREG=BL (011) وR/M=CH (101): 11 011 101 = DD. الكود: 8A DD.",
-          "M0600=8ADD",
+          "P0600=8ADD",
         ],
         [
           "Next: MOV AH,[0500H]. Store its code at 0600.",
@@ -1337,7 +1337,7 @@ const LV = {
           "EB t:REG h:AH g:mod:00:* g:rm:110:0 g:rm:110:1",
           "D=1, W=0 gives 8A. MOD=00, REG=AH (100), R/M=110 (direct address): 00 100 110 = 26. Address 0500, low byte first: 00 05. Code: 8A 26 00 05.",
           "D=1 وW=0 تعطي 8A. وMOD=00 وREG=AH (100) وR/M=110 (عنوان مباشر): 00 100 110 = 26. العنوان 0500 بالبايت الأدنى أولاً: 00 05. الكود: 8A 26 00 05.",
-          "M0600=8A260005",
+          "P0600=8A260005",
         ],
         [
           "Next: MOV [0450H],BL. Store its code at 0600.",
@@ -1345,7 +1345,7 @@ const LV = {
           "EB t:REG h:BL g:mod:00:* g:rm:110:0 g:rm:110:1",
           "D=0, W=0 gives 88. MOD=00, REG=BL (011), R/M=110 (direct address): 00 011 110 = 1E. Address 0450: 50 04. Code: 88 1E 50 04.",
           "D=0 وW=0 تعطي 88. وMOD=00 وREG=BL (011) وR/M=110 (عنوان مباشر): 00 011 110 = 1E. العنوان 0450: 50 04. الكود: 88 1E 50 04.",
-          "M0600=881E5004",
+          "P0600=881E5004",
         ],
         [
           "Next: MOV [BX+SI],CX. Store its code at 0600.",
@@ -1353,7 +1353,7 @@ const LV = {
           "EB t:REG h:CX g:mod:00:* g:rm:000:0 g:rm:000:1",
           "D=0, W=1 gives 89. MOD=00, REG=CX (001), R/M=BX+SI (000): 00 001 000 = 08. Code: 89 08.",
           "D=0 وW=1 تعطي 89. وMOD=00 وREG=CX (001) وR/M=BX+SI (000): 00 001 000 = 08. الكود: 89 08.",
-          "M0600=8908",
+          "P0600=8908",
         ],
         [
           "Next: MOV DL,[BP+SI+1234H]. Store its code at 0600.",
@@ -1361,7 +1361,7 @@ const LV = {
           "EB t:REG h:DL g:mod:10:* g:rm:010:0 g:rm:010:1",
           "D=1, W=0 gives 8A. MOD=10 (16-bit displacement), REG=DL (010), R/M=BP+SI (010): 10 010 010 = 92. Displacement 1234: 34 12. Code: 8A 92 34 12.",
           "D=1 وW=0 تعطي 8A. وMOD=10 (إزاحة 16 بت) وREG=DL (010) وR/M=BP+SI (010): 10 010 010 = 92. الإزاحة 1234: 34 12. الكود: 8A 92 34 12.",
-          "M0600=8A923412",
+          "P0600=8A923412",
         ],
         [
           "Next: MOV [DI+56H],AL. Store its code at 0600.",
@@ -1369,7 +1369,7 @@ const LV = {
           "EB t:REG h:AL g:mod:01:* g:rm:101:0 g:rm:101:1",
           "D=0, W=0 gives 88. MOD=01 (56H fits in 8 bits), REG=AL (000), R/M=DI (101): 01 000 101 = 45. Code: 88 45 56.",
           "D=0 وW=0 تعطي 88. وMOD=01 (القيمة 56H تتسع في 8 بت) وREG=AL (000) وR/M=DI (101): 01 000 101 = 45. الكود: 88 45 56.",
-          "M0600=884556",
+          "P0600=884556",
         ],
         [
           "Next: MOV SI,FC67H. Store its code at 0600.",
@@ -1377,7 +1377,7 @@ const LV = {
           "EB t:REG h:SI",
           "This is an immediate MOV into a register: B8 + register code. SI is 110, so B8+6 = BE. The value FC67 goes low byte first. Code: BE 67 FC.",
           "هذا أمر MOV بقيمة فورية إلى مسجل: B8 + رمز المسجل. رمز SI هو 110 فيكون B8+6 = BE. والقيمة FC67 بالبايت الأدنى أولاً. الكود: BE 67 FC.",
-          "M0600=BE67FC",
+          "P0600=BE67FC",
         ],
         [
           "Next: MOV SP,[0800H]. Store its code at 0600.",
@@ -1385,7 +1385,7 @@ const LV = {
           "EB t:REG h:SP g:mod:00:* g:rm:110:0 g:rm:110:1",
           "D=1, W=1 gives 8B. MOD=00, REG=SP (100), R/M=110 (direct address): 00 100 110 = 26. Address 0800: 00 08. Code: 8B 26 00 08.",
           "D=1 وW=1 تعطي 8B. وMOD=00 وREG=SP (100) وR/M=110 (عنوان مباشر): 00 100 110 = 26. العنوان 0800: 00 08. الكود: 8B 26 00 08.",
-          "M0600=8B260008",
+          "P0600=8B260008",
         ],
         [
           "Last one: MOV [BX],CL. Store its code at 0600.",
@@ -1393,7 +1393,7 @@ const LV = {
           "EB t:REG h:CL g:mod:00:* g:rm:111:0 g:rm:111:1",
           "D=0, W=0 gives 88. MOD=00, REG=CL (001), R/M=BX (111): 00 001 111 = 0F. Code: 88 0F.",
           "D=0 وW=0 تعطي 88. وMOD=00 وREG=CL (001) وR/M=BX (111): 00 001 111 = 0F. الكود: 88 0F.",
-          "M0600=880F",
+          "P0600=880F",
         ],
       ],
     },
@@ -1413,9 +1413,9 @@ const LV = {
           "Now write the program at 0800:\nMOV BL,[0700]\nMOV AL,BL\nHLT\nEnter its machine code.",
           "اكتب الآن البرنامج عند 0800:\nMOV BL,[0700]\nMOV AL,BL\nHLT\nأدخل الكود الآلي له.",
           "EB t:REG h:BL g:mod:00:* g:rm:110:0 g:rm:110:1",
-          "MOV BL,[0700] = 8A 1E 00 07. MOV AL,BL = 8A C3. HLT = CC. So type 8A 1E 00 07 8A C3 CC.",
-          "MOV BL,[0700] = 8A 1E 00 07. وMOV AL,BL = 8A C3. وHLT = CC. إذن اكتب 8A 1E 00 07 8A C3 CC.",
-          "M0800=8A1E00078AC3CC",
+          "MOV BL,[0700] = 8A 1E 00 07. MOV AL,BL = 8A C3. HLT = F4, or CC in its place. So type 8A 1E 00 07 8A C3 CC.",
+          "MOV BL,[0700] = 8A 1E 00 07. وMOV AL,BL = 8A C3. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب 8A 1E 00 07 8A C3 CC.",
+          "P0800=8A1E00078AC3CC",
         ],
         [
           "Run it: TTY, GO, 800, then TTY. Both AL and BL should become 6E.",
@@ -1455,9 +1455,9 @@ const LV = {
           "Enter the program at 0500 as machine code (RESET, EB, 500, NEXT, then every byte with NEXT). It writes its result at 0800, over the Exercise 3 program.",
           "أدخل البرنامج عند 0500 ككود آلي (RESET ثم EB ثم 500 ثم NEXT ثم كل بايت مع NEXT). ويكتب نتيجته عند 0800 فوق برنامج التمرين 3.",
           "EB t:REG",
-          "8A 2E 00 06 = MOV CH,[0600]. 8A 1E 00 07 = MOV BL,[0700]. 8A C5 = MOV AL,CH. 8A E3 = MOV AH,BL. 89 06 00 08 = MOV [0800],AX. CC = HLT.",
-          "8A 2E 00 06 = MOV CH,[0600]. و8A 1E 00 07 = MOV BL,[0700]. و8A C5 = MOV AL,CH. و8A E3 = MOV AH,BL. و89 06 00 08 = MOV [0800],AX. وCC = HLT.",
-          "M0500=8A2E00068A1E00078AC58AE389060008CC",
+          "8A 2E 00 06 = MOV CH,[0600]. 8A 1E 00 07 = MOV BL,[0700]. 8A C5 = MOV AL,CH. 8A E3 = MOV AH,BL. 89 06 00 08 = MOV [0800],AX. CC = INT 3, which ends the program in place of HLT (F4).",
+          "8A 2E 00 06 = MOV CH,[0600]. و8A 1E 00 07 = MOV BL,[0700]. و8A C5 = MOV AL,CH. و8A E3 = MOV AH,BL. و89 06 00 08 = MOV [0800],AX. وCC = INT 3 وهو ينهي البرنامج بدلاً من HLT (F4).",
+          "P0500=8A2E00068A1E00078AC58AE389060008CC",
         ],
         [
           "Run it: TTY, GO, 500, TTY. AX becomes 9C25 and 0800-0801 hold 25 9C.",
@@ -1643,9 +1643,9 @@ const LV = {
       M(
         "What does the byte CC do at the end of the programs?",
         "ماذا يفعل البايت CC في نهاية البرامج؟",
-        ["HLT", "MOV AH", "GO"],
-        "CC is HLT: it stops the program.",
-        "البايت CC هو HLT: يوقف البرنامج.",
+        ["It ends the program", "It loads AH", "It starts the program"],
+        "CC is the instruction INT 3: it ends the program and returns to the monitor. HLT (F4) also stops it.",
+        "البايت CC هو الأمر INT 3: ينهي البرنامج ويعيدك إلى برنامج المراقب. والأمر HLT (كوده F4) يوقفه أيضاً.",
       ),
       T(
         "If AX = DFA1, then AL = DF and AH = A1.",
@@ -1731,7 +1731,7 @@ const LV = {
         "اكتب الأمر MOV BX,CX ككود آلي عند العنوان 0A00.",
         "8B D9: after 8B comes MOD=11, REG=011 (BX), R/M=001 (CX), which is D9.",
         "8B D9: بعد 8B يأتي MOD=11 وREG=011 (BX) وR/M=001 (CX) أي D9.",
-        "M0A00=8BD9",
+        "P0A00=8BD9",
       ),
       T("The code 89 D8 is MOV AX,BX.", "الكود 89 D8 هو MOV AX,BX.", true),
       M(
@@ -1753,7 +1753,7 @@ const LV = {
         "اكتب الأمر MOV AX,DX ككود آلي عند العنوان 0B00.",
         "8B C2: MOD=11, REG=000 (AX), R/M=010 (DX), which is C2.",
         "8B C2: MOD=11 وREG=000 (AX) وR/M=010 (DX) أي C2.",
-        "M0B00=8BC2",
+        "P0B00=8BC2",
       ),
       M(
         "The byte 01 011 110 is which hex value?",
@@ -1922,7 +1922,7 @@ function tmEnd() {
   tmW = 0;
   HLT = [];
   tmAp();
-  tmWg$h();
+  tmWg();
   g("tmw").classList.remove("ls", "hx", "cv", "fin", "xd", "qz", "qn", "qm", "big", "bs", "xo");
   g("tkn").classList.remove("tkg");
 }
@@ -2507,14 +2507,7 @@ g("keys").addEventListener("click", (e) => {
   if (b) tmKp(b.dataset.k);
 });
 document.addEventListener("keydown", (e) => {
-  if (
-    /^(TEXTAREA|INPUT)$/.test(e.target.tagName) ||
-    e.ctrlKey ||
-    e.metaKey ||
-    e.altKey ||
-    document.documentElement.dataset.view
-  )
-    return;
+  if (keyElsewhere(e)) return;
   const c = e.key;
   tmKp(
     /^[0-9a-f]$/i.test(c)
@@ -2572,7 +2565,7 @@ function tmVw() {
 }
 function tmP(it, lv) {
   tmW = 0;
-  tmWg$h();
+  tmWg();
   const lv2 = lv == null ? TV : lv;
   PL = { it, i: tmXr(it, lv2), ok: 0, lk: 0, dd: {}, lv: lv2 };
   g("tmw").classList.add("ls");
@@ -2711,16 +2704,9 @@ function tmUlSet(p) {
 }
 /* exercise check: after a key press, look at the kit for the requested result.
    Spec = conditions joined by "&": "AX=DFA1" (16-bit register), "AL=6E" (8-bit register),
-   "M0600=8BC3" (RAM bytes starting at that address, in memory order) */ const R8 = [
-  "AL",
-  "CL",
-  "DL",
-  "BL",
-  "AH",
-  "CH",
-  "DH",
-  "BH",
-];
+   "M0600=8BC3" (RAM bytes starting at that address, in memory order),
+   "P0600=8BC3" (program: a correct solution. Any other code that does the same work is accepted too) */ const R8 =
+  ["AL", "CL", "DL", "BL", "AH", "CH", "DH", "BH"];
 function tmPk(x) {
   if (!x) return 0;
   const o = [];
@@ -2729,9 +2715,15 @@ function tmPk(x) {
     if (!m) return 0;
     const n = m[1].toUpperCase(),
       h = m[2].toUpperCase();
-    if (/^M[0-9A-F]+$/.test(n)) {
+    if (/^[MP][0-9A-F]+$/.test(n)) {
       if (h.length % 2) return 0;
-      o.push({ n, a: parseInt(n.slice(1), 16), v: h.match(/../g).map((b) => parseInt(b, 16)), h });
+      o.push({
+        n,
+        p: n[0] == "P",
+        a: parseInt(n.slice(1), 16),
+        v: h.match(/../g).map((b) => parseInt(b, 16)),
+        h,
+      });
     } else if (n == "V") o.push({ n: "V", r: parseInt(h, 16), h });
     else if (RN.indexOf(n) >= 0 || R8.indexOf(n) >= 0) o.push({ n, v: parseInt(h, 16), h });
     else if (FLM[n] && /^[01]$/.test(h)) o.push({ n, fm: FLM[n], v: +h, h });
@@ -2742,9 +2734,148 @@ function tmPk(x) {
 function tmOk(c) {
   if (c.fm) return (rget(13) & c.fm ? 1 : 0) === c.v;
   if (c.n == "V") return st == "regv" && ri === c.r;
+  if (c.p) return tmProg(c);
   if (Array.isArray(c.v)) return c.v.every((b, i) => M[c.a + i] === b);
   const k = RN.indexOf(c.n);
   return k >= 0 ? rget(k) === c.v : gb(R8.indexOf(c.n)) === c.v;
+}
+/* ---- program check: the student's code and the model solution both run on the same made-up data, and must leave the same registers
+   and memory. So MOV AL,[0600] is right as 8A 06 00 06 and as A0 00 06, and HLT is right as F4 and as CC.
+   The real registers and memory are put back afterwards. */
+/* the instruction that was just executed, without its operands: every form of MOV gives the same name */
+function tmOpName() {
+  const o = op;
+  if (o < 64 && (o & 7) < 6) return "alu" + (o >> 3);
+  if (o >= 128 && o < 132) return "alu" + rg;
+  if ((o >= 136 && o < 140) || (o >= 160 && o < 164) || (o >= 176 && o < 192) || o == 198 || o == 199)
+    return "mov";
+  if (o >= 64 && o < 72) return "inc";
+  if (o >= 72 && o < 80) return "dec";
+  if (o >= 80 && o < 88) return "push";
+  if ((o >= 88 && o < 96) || o == 143) return "pop";
+  if (o == 254 || o == 255) return ["inc", "dec", "call", "call", "jmp", "jmp", "push"][rg];
+  if (o == 132 || o == 133 || o == 168 || o == 169) return "test";
+  if (o == 134 || o == 135 || (o > 144 && o < 152)) return "xchg";
+  if (o == 246 || o == 247) return rg ? "f6" + rg : "test";
+  if (o >= 208 && o < 212) return "shift" + rg;
+  return o;
+}
+/* the constant written in the instruction that was just executed ("" if none), so that a mistyped constant or jump is noticed even when
+   the result happens to be the same */
+function tmConst() {
+  const o = op,
+    k = o & 7;
+  if (o >= 112 && o < 128) return "#" + M[(q + 1) & 65535];
+  if (o == 131) return "#" + (((M[(ip - 1) & 65535] << 24) >> 24) & 65535);
+  if (!(
+    (o < 64 && (k == 4 || k == 5)) ||
+    (o >= 128 && o < 131) ||
+    (o >= 176 && o < 192) ||
+    o == 198 ||
+    o == 199 ||
+    o == 168 ||
+    o == 169 ||
+    ((o == 246 || o == 247) && rg < 2)
+  ))
+    return "";
+  return "#" + ((o >= 176 && o < 192 ? o & 8 : o & 1) ? rw((ip - 2) & 65535) : M[(ip - 1) & 65535]);
+}
+/* runs the code at address a on data made from the number seed. n = instructions to run; 0 = until the program ends (CC or HLT) */
+function tmRun(a, code, seed, n) {
+  let z = seed;
+  const rnd = () => {
+      z = (z + 0x6d2b79f5) | 0;
+      let t = Math.imul(z ^ (z >>> 15), 1 | z);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return (t ^ (t >>> 14)) >>> 0;
+    },
+    /* every second try has many zeros, so that divisions fit */
+    byte = () => (seed & 1 || rnd() & 256 ? rnd() & 255 : 0);
+  for (let i = 1024; i < 65536; i++) M[i] = byte();
+  M.fill(0, 0, 1024);
+  for (let i = 0; i < 8; i++) r[i] = byte() | (byte() << 8);
+  /* pointers stay far from the program */
+  [3, 5, 6, 7].forEach((i) => (r[i] = 0x2000 + (r[i] & 0xfff)));
+  r[4] = 0x3f00;
+  s.fill(0);
+  F = 2 | (rnd() & 0x8d5);
+  ip = a;
+  run = 0;
+  code.forEach((x, i) => (M[a + i] = x));
+  const names = new Set();
+  let end = a,
+    last = "",
+    done = false;
+  for (let i = 0; i < (n || 300) && !done; i++) {
+    ex = "";
+    cpuStep();
+    done = op == 204 || op == 244;
+    if (ex && !done) return null; /* stopped by an error */
+    if (!done) names.add((last = tmOpName())).add(tmConst());
+    if (ip > end && ip <= a + code.length) end = ip;
+  }
+  if (!n && !done) return null;
+  return { r: r.slice(), F, last, m: M.slice(0, 65536), names, end };
+}
+function tmProg(c) {
+  if (c.v.every((b, i) => M[c.a + i] === b)) {
+    c.len = c.v.length;
+    return true;
+  }
+  /* a few bytes more than the model, for a longer solution */
+  const code = M.slice(c.a, c.a + c.v.length + 16),
+    model = code.slice(),
+    key = code.join();
+  if (c.key === key) return c.same;
+  c.key = key;
+  c.same = false;
+  model.set(c.v);
+  const keep = {
+      m: M.slice(0, 262144),
+      r: r.slice(),
+      s: s.slice(),
+      io: io.slice(),
+      v: [ip, F, led, run, ex, st, cmd, buf, note, pq, vw],
+    },
+    bf = self.bitFlow,
+    on = bf && bf.on;
+  if (bf) bf.on = 0;
+  try {
+    /* a piece of a program (no CC at the end) is compared after the same number of instructions */
+    let n = 0;
+    if (c.v[c.v.length - 1] != 204) {
+      M.set(c.v, c.a);
+      s.fill(0);
+      ip = c.a;
+      while (ip < c.a + c.v.length && n < 50) {
+        cpuStep();
+        n++;
+      }
+    }
+    let ok = 0;
+    for (let seed = 1; seed <= 60 && ok < 4; seed++) {
+      const A0 = tmRun(c.a, model, seed, n);
+      if (!A0) continue; /* this data does not suit the program (for example a division overflow) */
+      const B0 = tmRun(c.a, code, seed, n);
+      if (!B0 || B0.r.some((x, i) => x !== A0.r[i])) return false;
+      /* flags: only when they are the result, as after TEST or CMP, or for a single instruction */
+      if ((n || A0.last == "test" || A0.last == "alu7") && B0.F !== A0.F) return false;
+      if ([...A0.names].some((x) => !B0.names.has(x)))
+        return false; /* same kinds of instructions and same constants */
+      const end = Math.max(A0.end, B0.end);
+      for (let i = 0; i < 65536; i++) if (A0.m[i] !== B0.m[i] && (i < c.a || i >= end)) return false;
+      c.len = B0.end - c.a;
+      ok++;
+    }
+    return (c.same = ok > 0);
+  } finally {
+    M.set(keep.m);
+    r.set(keep.r);
+    s.set(keep.s);
+    io.set(keep.io);
+    [ip, F, led, run, ex, st, cmd, buf, note, pq, vw] = keep.v;
+    if (bf) bf.on = on;
+  }
 }
 function tmGc(p) {
   if (!p || PL !== p || !p.ck || p.sd || !p.kp || !p.ck.every(tmOk)) return;
@@ -2766,11 +2897,19 @@ function tmGc(p) {
         .filter((c) => c.n != "V")
         .map((c) =>
           Array.isArray(c.v)
-            ? (a ? "الذاكرة " : "RAM ") + hx(c.a, 4) + ": " + c.h.match(/../g).join(" ")
+            ? (a ? "الذاكرة " : "RAM ") +
+              hx(c.a, 4) +
+              ": " +
+              Array.from(M.subarray(c.a, c.a + (c.p ? c.len : c.v.length)), (x) => hx(x, 2)).join(" ")
             : c.n + " = " + c.h,
         )
         .join(", ") +
-      ".",
+      "." +
+      (p.ck.some((c) => c.p && c.v.some((b, i) => M[c.a + i] !== b))
+        ? a
+          ? " كودك مختلف عن الحل النموذجي، لكنه يؤدي العمل نفسه."
+          : " Your code differs from the model solution but does the same work."
+        : ""),
     () => tmChk(p),
   );
 }
@@ -3252,7 +3391,7 @@ function tmRt() {
   mo(false);
   TV = lv;
   tmW = 0;
-  tmWg$h();
+  tmWg();
   PL = {
     it: Object.assign({}, it, { q: R.mis.slice() }),
     src: it,
@@ -3679,7 +3818,7 @@ g("tmv").onclick = (e) => {
     return;
   }
   tmW = 0;
-  tmWg$h();
+  tmWg();
   if (b.classList.contains("cel")) {
     if (TO > 8) celebrate();
     return;
@@ -4025,8 +4164,8 @@ g("tmv").addEventListener("click", (e) => {
           "B 0 NEXT 2 A NEXT 0 4 NEXT E 6 NEXT",
         ),
         S(
-          "Step 3: type ⟦CC, NEXT|HLT⟧. The program is stored.",
-          "3) اكتب ⟦CC ثم NEXT|HLT⟧ فيُحفظ البرنامج.",
+          "Step 3: type ⟦CC, NEXT|INT 3⟧. The program is stored.",
+          "3) اكتب ⟦CC ثم NEXT|INT 3⟧ فيُحفظ البرنامج.",
           "C C NEXT",
         ),
         S(
@@ -4045,8 +4184,8 @@ g("tmv").addEventListener("click", (e) => {
           "TTY f:CF f:AF f:ZF f:SF f:OF f:PF",
         ),
         S(
-          "Step 7: now add 59. Press RESET, EB, 604, NEXT. Type ⟦04, NEXT, 59, NEXT|ADD AL,59⟧ over the old HLT, then ⟦CC, NEXT|HLT⟧.",
-          "7) الآن نضيف 59. اضغط RESET ثم EB ثم 604 ثم NEXT. اكتب ⟦04 ثم NEXT ثم 59 ثم NEXT|ADD AL,59⟧ فوق HLT القديم، ثم ⟦CC ثم NEXT|HLT⟧.",
+          "Step 7: now add 59. Press RESET, EB, 604, NEXT. Type ⟦04, NEXT, 59, NEXT|ADD AL,59⟧ over the old CC, then ⟦CC, NEXT|INT 3⟧.",
+          "7) الآن نضيف 59. اضغط RESET ثم EB ثم 604 ثم NEXT. اكتب ⟦04 ثم NEXT ثم 59 ثم NEXT|ADD AL,59⟧ فوق CC القديم، ثم ⟦CC ثم NEXT|INT 3⟧.",
           "RESET EB 6 0 4 NEXT 0 4 NEXT 5 9 NEXT C C NEXT",
         ),
         S(
@@ -4086,8 +4225,8 @@ g("tmv").addEventListener("click", (e) => {
           "B B NEXT 0 1 NEXT 0 0 NEXT",
         ),
         S(
-          "Step 3: type ⟦F8, NEXT|CLC⟧, then ⟦13, NEXT, C3, NEXT|ADC AX,BX⟧, then ⟦CC, NEXT|HLT⟧.",
-          "3) اكتب ⟦F8 ثم NEXT|CLC⟧ ثم ⟦13 ثم NEXT ثم C3 ثم NEXT|ADC AX,BX⟧ ثم ⟦CC ثم NEXT|HLT⟧.",
+          "Step 3: type ⟦F8, NEXT|CLC⟧, then ⟦13, NEXT, C3, NEXT|ADC AX,BX⟧, then ⟦CC, NEXT|INT 3⟧.",
+          "3) اكتب ⟦F8 ثم NEXT|CLC⟧ ثم ⟦13 ثم NEXT ثم C3 ثم NEXT|ADC AX,BX⟧ ثم ⟦CC ثم NEXT|INT 3⟧.",
           "F 8 NEXT 1 3 NEXT C 3 NEXT C C NEXT",
         ),
         S(
@@ -4132,8 +4271,8 @@ g("tmv").addEventListener("click", (e) => {
           "B 9 NEXT 0 1 NEXT 0 0 NEXT B A NEXT 0 0 NEXT 0 0 NEXT",
         ),
         S(
-          "Step 3: type ⟦2B, NEXT, C1, NEXT|SUB AX,CX⟧, then ⟦1B, NEXT, DA, NEXT|SBB BX,DX⟧, then ⟦CC, NEXT|HLT⟧.",
-          "3) اكتب ⟦2B ثم NEXT ثم C1 ثم NEXT|SUB AX,CX⟧ ثم ⟦1B ثم NEXT ثم DA ثم NEXT|SBB BX,DX⟧ ثم ⟦CC ثم NEXT|HLT⟧.",
+          "Step 3: type ⟦2B, NEXT, C1, NEXT|SUB AX,CX⟧, then ⟦1B, NEXT, DA, NEXT|SBB BX,DX⟧, then ⟦CC, NEXT|INT 3⟧.",
+          "3) اكتب ⟦2B ثم NEXT ثم C1 ثم NEXT|SUB AX,CX⟧ ثم ⟦1B ثم NEXT ثم DA ثم NEXT|SBB BX,DX⟧ ثم ⟦CC ثم NEXT|INT 3⟧.",
           "2 B NEXT C 1 NEXT 1 B NEXT D A NEXT C C NEXT",
         ),
         S(
@@ -4169,8 +4308,8 @@ g("tmv").addEventListener("click", (e) => {
       s: [
         S("Goal: add 7F and 01 and watch OF.", "الهدف: جمع 7F وَ01 ومراقبة OF.", "r:AX"),
         S(
-          "Step 1: press RESET, EB, 600, NEXT. Type ⟦B0, NEXT, 7F, NEXT|MOV AL,7F⟧, ⟦04, NEXT, 01, NEXT|ADD AL,01⟧ and ⟦CC, NEXT|HLT⟧.",
-          "1) اضغط RESET ثم EB ثم 600 ثم NEXT. اكتب ⟦B0 ثم NEXT ثم 7F ثم NEXT|MOV AL,7F⟧ ثم ⟦04 ثم NEXT ثم 01 ثم NEXT|ADD AL,01⟧ ثم ⟦CC ثم NEXT|HLT⟧.",
+          "Step 1: press RESET, EB, 600, NEXT. Type ⟦B0, NEXT, 7F, NEXT|MOV AL,7F⟧, ⟦04, NEXT, 01, NEXT|ADD AL,01⟧ and ⟦CC, NEXT|INT 3⟧.",
+          "1) اضغط RESET ثم EB ثم 600 ثم NEXT. اكتب ⟦B0 ثم NEXT ثم 7F ثم NEXT|MOV AL,7F⟧ ثم ⟦04 ثم NEXT ثم 01 ثم NEXT|ADD AL,01⟧ ثم ⟦CC ثم NEXT|INT 3⟧.",
           "RESET EB 6 0 0 NEXT B 0 NEXT 7 F NEXT 0 4 NEXT 0 1 NEXT C C NEXT",
         ),
         S(
@@ -4206,9 +4345,9 @@ g("tmv").addEventListener("click", (e) => {
           "Now enter the program at 0700 to add the three numbers and save AL at 0500:\nMOV AL,[0600]\nADD AL,[0601]\nADD AL,[0602]\nMOV [0500],AL\nHLT",
           "أدخل الآن البرنامج عند 0700 لجمع الأعداد الثلاثة وحفظ AL عند 0500:\nMOV AL,[0600]\nADD AL,[0601]\nADD AL,[0602]\nMOV [0500],AL\nHLT",
           "EB t:REG",
-          "MOV AL,[0600] = 8A 06 00 06. ADD AL,[0601] = 02 06 01 06. ADD AL,[0602] = 02 06 02 06. MOV [0500],AL = 88 06 00 05. HLT = CC.",
-          "MOV AL,[0600] = 8A 06 00 06. وADD AL,[0601] = 02 06 01 06. وADD AL,[0602] = 02 06 02 06. وMOV [0500],AL = 88 06 00 05. وHLT = CC.",
-          "M0700=" + P1,
+          "MOV AL,[0600] = 8A 06 00 06. ADD AL,[0601] = 02 06 01 06. ADD AL,[0602] = 02 06 02 06. MOV [0500],AL = 88 06 00 05. HLT = F4, or CC in its place.",
+          "MOV AL,[0600] = 8A 06 00 06. وADD AL,[0601] = 02 06 01 06. وADD AL,[0602] = 02 06 02 06. وMOV [0500],AL = 88 06 00 05. وHLT = F4، ويمكن كتابة CC بدلاً منه.",
+          "P0700=" + P1,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. The sum is 169, but AL holds only 8 bits.",
@@ -4231,9 +4370,9 @@ g("tmv").addEventListener("click", (e) => {
           "Now compute Num1 - (Num2 + Num3). Enter at 0700:\nMOV AL,[0601]\nADD AL,[0602]\nMOV BL,AL\nMOV AL,[0600]\nSUB AL,BL\nMOV [0500],AL\nHLT",
           "احسب الآن Num1 - (Num2 + Num3). أدخل عند 0700:\nMOV AL,[0601]\nADD AL,[0602]\nMOV BL,AL\nMOV AL,[0600]\nSUB AL,BL\nMOV [0500],AL\nHLT",
           "EB t:REG",
-          "MOV AL,[0601] = 8A 06 01 06. ADD AL,[0602] = 02 06 02 06. MOV BL,AL = 8A D8. MOV AL,[0600] = 8A 06 00 06. SUB AL,BL = 28 D8. MOV [0500],AL = 88 06 00 05. HLT = CC.",
-          "MOV AL,[0601] = 8A 06 01 06. وADD AL,[0602] = 02 06 02 06. وMOV BL,AL = 8A D8. وMOV AL,[0600] = 8A 06 00 06. وSUB AL,BL = 28 D8. وMOV [0500],AL = 88 06 00 05. وHLT = CC.",
-          "M0700=" + P1b,
+          "MOV AL,[0601] = 8A 06 01 06. ADD AL,[0602] = 02 06 02 06. MOV BL,AL = 8A D8. MOV AL,[0600] = 8A 06 00 06. SUB AL,BL = 28 D8. MOV [0500],AL = 88 06 00 05. HLT = F4, or CC in its place.",
+          "MOV AL,[0601] = 8A 06 01 06. وADD AL,[0602] = 02 06 02 06. وMOV BL,AL = 8A D8. وMOV AL,[0600] = 8A 06 00 06. وSUB AL,BL = 28 D8. وMOV [0500],AL = 88 06 00 05. وHLT = F4، ويمكن كتابة CC بدلاً منه.",
+          "P0700=" + P1b,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. E6 + 59 = 3F in 8 bits, then 2A - 3F = EB.",
@@ -4280,15 +4419,15 @@ g("tmv").addEventListener("click", (e) => {
           "EB t:REG",
           "MOV AX,[0600] = 8B 06 00 06. ADD AX,[0604] = 03 06 04 06. MOV BX,[0602] = 8B 1E 02 06. ADC BX,[0606] = 13 1E 06 06.",
           "MOV AX,[0600] = 8B 06 00 06. وADD AX,[0604] = 03 06 04 06. وMOV BX,[0602] = 8B 1E 02 06. وADC BX,[0606] = 13 1E 06 06.",
-          "M0700=" + P2a,
+          "P0700=" + P2a,
         ),
         X(
           "Keep typing the second half right after it (the address is already 0710):\nSUB AX,[0608]\nSBB BX,[060A]\nMOV [0500],AX\nMOV [0502],BX\nHLT",
           "تابع كتابة النصف الثاني مباشرة بعده (العنوان صار 0710 تلقائياً):\nSUB AX,[0608]\nSBB BX,[060A]\nMOV [0500],AX\nMOV [0502],BX\nHLT",
           "EB t:REG",
-          "SUB AX,[0608] = 2B 06 08 06. SBB BX,[060A] = 1B 1E 0A 06. MOV [0500],AX = 89 06 00 05. MOV [0502],BX = 89 1E 02 05. HLT = CC.",
-          "SUB AX,[0608] = 2B 06 08 06. وSBB BX,[060A] = 1B 1E 0A 06. وMOV [0500],AX = 89 06 00 05. وMOV [0502],BX = 89 1E 02 05. وHLT = CC.",
-          "M0700=" + P2a + P2b,
+          "SUB AX,[0608] = 2B 06 08 06. SBB BX,[060A] = 1B 1E 0A 06. MOV [0500],AX = 89 06 00 05. MOV [0502],BX = 89 1E 02 05. HLT = F4, or CC in its place.",
+          "SUB AX,[0608] = 2B 06 08 06. وSBB BX,[060A] = 1B 1E 0A 06. وMOV [0500],AX = 89 06 00 05. وMOV [0502],BX = 89 1E 02 05. وHLT = F4، ويمكن كتابة CC بدلاً منه.",
+          "P0700=" + P2a + P2b,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. The result 2233B033 is stored at 0500-0503, low byte first.",
@@ -4341,9 +4480,9 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0800:\nADD BX,[0700]\nHLT",
           "أدخل البرنامج عند 0800:\nADD BX,[0700]\nHLT",
           "EB t:REG",
-          "ADD BX,[0700] = 03 1E 00 07. D=1, W=1, MOD=00, REG=BX (011), R/M=110 (direct address). HLT = CC.",
-          "ADD BX,[0700] = 03 1E 00 07. فيكون D=1 وW=1 وMOD=00 وREG=BX (011) وR/M=110 (عنوان مباشر). وHLT = CC.",
-          "M0800=031E0007CC",
+          "ADD BX,[0700] = 03 1E 00 07. D=1, W=1, MOD=00, REG=BX (011), R/M=110 (direct address). HLT = F4, or CC in its place.",
+          "ADD BX,[0700] = 03 1E 00 07. فيكون D=1 وW=1 وMOD=00 وREG=BX (011) وR/M=110 (عنوان مباشر). وHLT = F4، ويمكن كتابة CC بدلاً منه.",
+          "P0800=031E0007CC",
         ),
         X(
           "Run it: TTY, GO, 800, TTY. Then press ER, 1 to see the result in BX.",
@@ -4380,9 +4519,9 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0700 to subtract 61 from it:\nMOV AL,[0600]\nSUB AL,61\nHLT",
           "أدخل البرنامج عند 0700 لطرح 61 منها:\nMOV AL,[0600]\nSUB AL,61\nHLT",
           "EB t:REG",
-          "MOV AL,[0600] = 8A 06 00 06. SUB AL,61 = 2C 61. HLT = CC.",
-          "MOV AL,[0600] = 8A 06 00 06. وSUB AL,61 = 2C 61. وHLT = CC.",
-          "M0700=8A0600062C61CC",
+          "MOV AL,[0600] = 8A 06 00 06. SUB AL,61 = 2C 61. HLT = F4, or CC in its place.",
+          "MOV AL,[0600] = 8A 06 00 06. وSUB AL,61 = 2C 61. وHLT = F4، ويمكن كتابة CC بدلاً منه.",
+          "P0700=8A0600062C61CC",
         ),
         X(
           "Run it: TTY, GO, 700, TTY. 0F - 61 is negative, so AL = AE.",
@@ -4419,9 +4558,9 @@ g("tmv").addEventListener("click", (e) => {
           "Task: add the signed numbers E46F and 811A. Enter at 0600:\nMOV AX,E46F\nADD AX,811A\nHLT",
           "المهمة: اجمع العددين ذوي الإشارة E46F وَ811A. أدخل عند 0600:\nMOV AX,E46F\nADD AX,811A\nHLT",
           "EB",
-          "MOV AX,E46F = B8 6F E4. ADD AX,811A = 05 1A 81. HLT = CC.",
-          "MOV AX,E46F = B8 6F E4. وADD AX,811A = 05 1A 81. وHLT = CC.",
-          "M0600=B86FE4051A81CC",
+          "MOV AX,E46F = B8 6F E4. ADD AX,811A = 05 1A 81. HLT = F4, or CC in its place.",
+          "MOV AX,E46F = B8 6F E4. وADD AX,811A = 05 1A 81. وHLT = F4، ويمكن كتابة CC بدلاً منه.",
+          "P0600=B86FE4051A81CC",
         ),
         X(
           "Run it: TTY, GO, 600, TTY. AX = 6589.",
@@ -4469,7 +4608,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "ADD with D=1, W=1 is 03. MOD=11, REG=000 (AX), R/M=001 (CX): 11 000 001 = C1. Code: 03 C1.",
           "الأمر ADD مع D=1 وW=1 هو 03. وMOD=11 وREG=000 (AX) وR/M=001 (CX): 11 000 001 = C1. الكود: 03 C1.",
-          "M0B00=03C1",
+          "P0B00=03C1",
           null,
           "t:ALG",
         ],
@@ -4496,7 +4635,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "B0 7F, 04 01, CC. Then TTY, GO, A00, TTY.",
           "B0 7F ثم 04 01 ثم CC. بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "AL=80&M0A00=B07F0401CC&OF=1&SF=1&CF=0",
+          "AL=80&P0A00=B07F0401CC&OF=1&SF=1&CF=0",
           null,
           "t:REG",
         ],
@@ -4515,7 +4654,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "B0 25, B3 1C, 02 C3, CC. 02 is ADD with D=1, W=0, and C3 = 11 000 011 (AL, BL). Then TTY, GO, A00, TTY.",
           "B0 25 ثم B3 1C ثم 02 C3 ثم CC. الأوبكود 02 هو ADD مع D=1 وW=0، وC3 = 11 000 011 (AL وBL). بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "AL=41&BL=1C&M0A00=B025B31C02C3CC",
+          "AL=41&BL=1C&P0A00=B025B31C02C3CC",
           null,
           "t:ALG",
         ],
@@ -4583,6 +4722,7 @@ g("tmv").addEventListener("click", (e) => {
         },
       );
       if (!b.length) return;
+      if (/HLT = F4/.test(h)) b.push("CC");
       const r = b.join(" ");
       t[3] = h.replace(/\s*$/, "") + " So type " + r + ".";
       if (t[4])
@@ -4889,8 +5029,8 @@ g("tmv").addEventListener("click", (e) => {
           "F 6 NEXT 2 6 NEXT 0 0 NEXT 0 7 NEXT t:GRP g:grp:100:1",
         ),
         S(
-          "Step 5: type " + ge(["CC"], "HLT") + ". The program is stored.",
-          "5) اكتب " + ga(["CC"], "HLT") + " فيُحفظ البرنامج.",
+          "Step 5: type " + ge(["CC"], "INT 3") + ". The program is stored.",
+          "5) اكتب " + ga(["CC"], "INT 3") + " فيُحفظ البرنامج.",
           "C C NEXT",
         ),
         S(
@@ -4943,12 +5083,12 @@ g("tmv").addEventListener("click", (e) => {
           "Step 3: type " +
             ge(["F6", "F1"], "DIV CL") +
             ", then " +
-            ge(["CC"], "HLT") +
+            ge(["CC"], "INT 3") +
             ". F6 is the 8-bit group and F1 selects DIV with CL.",
           "3) اكتب " +
             ga(["F6", "F1"], "DIV CL") +
             " ثم " +
-            ga(["CC"], "HLT") +
+            ga(["CC"], "INT 3") +
             ". البايت F6 هو مجموعة 8 بت والبايت F1 يختار DIV مع CL.",
           "F 6 NEXT F 1 NEXT C C NEXT t:GRP g:grp:110:1",
         ),
@@ -4998,13 +5138,13 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0700:\nMOV AX,[0500]\nMOV DX,[0502]\nIDIV WORD PTR [0600]\nMOV [0604],AX\nMOV [0606],DX\nHLT",
           "أدخل البرنامج عند 0700:\nMOV AX,[0500]\nMOV DX,[0502]\nIDIV WORD PTR [0600]\nMOV [0604],AX\nMOV [0606],DX\nHLT",
           "EB t:GRP g:grp:111:1",
-          "MOV AX,[0500] = 8B 06 00 05. MOV DX,[0502] = 8B 16 02 05. IDIV WORD PTR [0600] = F7 3E 00 06. MOV [0604],AX = 89 06 04 06. MOV [0606],DX = 89 16 06 06. HLT = CC. So type " +
+          "MOV AX,[0500] = 8B 06 00 05. MOV DX,[0502] = 8B 16 02 05. IDIV WORD PTR [0600] = F7 3E 00 06. MOV [0604],AX = 89 06 04 06. MOV [0606],DX = 89 16 06 06. HLT = F4, or CC in its place. So type " +
             sp(E1) +
             ".",
-          "MOV AX,[0500] = 8B 06 00 05. وMOV DX,[0502] = 8B 16 02 05. وIDIV WORD PTR [0600] = F7 3E 00 06. وMOV [0604],AX = 89 06 04 06. وMOV [0606],DX = 89 16 06 06. وHLT = CC. إذن اكتب \u2066" +
+          "MOV AX,[0500] = 8B 06 00 05. وMOV DX,[0502] = 8B 16 02 05. وIDIV WORD PTR [0600] = F7 3E 00 06. وMOV [0604],AX = 89 06 04 06. وMOV [0606],DX = 89 16 06 06. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب \u2066" +
             sp(E1) +
             "\u2069.",
-          "M0700=" + E1,
+          "P0700=" + E1,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. The quotient is -22 (FFEA) and the remainder is 20 (0014).",
@@ -5049,13 +5189,13 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0700:\nMOV AX,[0800]\nMOV DX,[0802]\nDIV WORD PTR [0640]\nMOV [0504],AX\nMOV [0506],DX\nHLT",
           "أدخل البرنامج عند 0700:\nMOV AX,[0800]\nMOV DX,[0802]\nDIV WORD PTR [0640]\nMOV [0504],AX\nMOV [0506],DX\nHLT",
           "EB t:GRP g:grp:110:1",
-          "MOV AX,[0800] = 8B 06 00 08. MOV DX,[0802] = 8B 16 02 08. DIV WORD PTR [0640] = F7 36 40 06. MOV [0504],AX = 89 06 04 05. MOV [0506],DX = 89 16 06 05. HLT = CC. So type " +
+          "MOV AX,[0800] = 8B 06 00 08. MOV DX,[0802] = 8B 16 02 08. DIV WORD PTR [0640] = F7 36 40 06. MOV [0504],AX = 89 06 04 05. MOV [0506],DX = 89 16 06 05. HLT = F4, or CC in its place. So type " +
             sp(E2) +
             ".",
-          "MOV AX,[0800] = 8B 06 00 08. وMOV DX,[0802] = 8B 16 02 08. وDIV WORD PTR [0640] = F7 36 40 06. وMOV [0504],AX = 89 06 04 05. وMOV [0506],DX = 89 16 06 05. وHLT = CC. إذن اكتب \u2066" +
+          "MOV AX,[0800] = 8B 06 00 08. وMOV DX,[0802] = 8B 16 02 08. وDIV WORD PTR [0640] = F7 36 40 06. وMOV [0504],AX = 89 06 04 05. وMOV [0506],DX = 89 16 06 05. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب \u2066" +
             sp(E2) +
             "\u2069.",
-          "M0700=" + E2,
+          "P0700=" + E2,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. The quotient is 197 (00C5) and the remainder is 113 (0071).",
@@ -5100,13 +5240,13 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0700. IMUL multiplies AX, so BX is copied to AX first:\nMOV AX,BX\nIMUL WORD PTR [0400]\nMOV [0600],AX\nMOV [0602],DX\nHLT",
           "أدخل البرنامج عند 0700. الأمر IMUL يضرب AX لذلك ننسخ BX إلى AX أولاً:\nMOV AX,BX\nIMUL WORD PTR [0400]\nMOV [0600],AX\nMOV [0602],DX\nHLT",
           "EB t:GRP g:grp:101:1",
-          "MOV AX,BX = 8B C3. IMUL WORD PTR [0400] = F7 2E 00 04. MOV [0600],AX = 89 06 00 06. MOV [0602],DX = 89 16 02 06. HLT = CC. So type " +
+          "MOV AX,BX = 8B C3. IMUL WORD PTR [0400] = F7 2E 00 04. MOV [0600],AX = 89 06 00 06. MOV [0602],DX = 89 16 02 06. HLT = F4, or CC in its place. So type " +
             sp(E3) +
             ".",
-          "MOV AX,BX = 8B C3. وIMUL WORD PTR [0400] = F7 2E 00 04. وMOV [0600],AX = 89 06 00 06. وMOV [0602],DX = 89 16 02 06. وHLT = CC. إذن اكتب \u2066" +
+          "MOV AX,BX = 8B C3. وIMUL WORD PTR [0400] = F7 2E 00 04. وMOV [0600],AX = 89 06 00 06. وMOV [0602],DX = 89 16 02 06. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب \u2066" +
             sp(E3) +
             "\u2069.",
-          "M0700=" + E3,
+          "P0700=" + E3,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. 85 × -37 = -3145, which is FFFF F3B7 in DX:AX. CF and OF stay 0.",
@@ -5150,7 +5290,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "B8 11 00, B1 03, F6 F1, CC. Then TTY, GO, A00, TTY.",
           "B8 11 00 ثم B1 03 ثم F6 F1 ثم CC. بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "AX=0205&M0A00=B81100B103F6F1CC",
+          "AX=0205&P0A00=B81100B103F6F1CC",
         ],
         [
           "After an 8-bit DIV, the quotient is in AH and the remainder is in AL.",
@@ -5173,7 +5313,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "B0 0F, B3 10, F6 E3, CC. Then TTY, GO, A00, TTY.",
           "B0 0F ثم B3 10 ثم F6 E3 ثم CC. بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "AX=00F0&M0A00=B00FB310F6E3CC&CF=0&OF=0",
+          "AX=00F0&P0A00=B00FB310F6E3CC&CF=0&OF=0",
         ],
         [
           "Use MUL for the signed number -37.",
@@ -5530,8 +5670,8 @@ g("tmv").addEventListener("click", (e) => {
           "5 B NEXT t:REG",
         ),
         S(
-          "Step 4: type " + ge(["CC"], "HLT") + ". The program is stored.",
-          "4) اكتب " + ga(["CC"], "HLT") + " فيُحفظ البرنامج.",
+          "Step 4: type " + ge(["CC"], "INT 3") + ". The program is stored.",
+          "4) اكتب " + ga(["CC"], "INT 3") + " فيُحفظ البرنامج.",
           "C C NEXT",
         ),
         S(
@@ -5590,7 +5730,7 @@ g("tmv").addEventListener("click", (e) => {
           "3) اكتب " + ga(["93"], "XCHG AX,BX") + ". الكود 93 هو 90 مضافاً إليه رمز BX (3).",
           "9 3 NEXT t:REG",
         ),
-        S("Step 4: type " + ge(["CC"], "HLT") + ".", "4) اكتب " + ga(["CC"], "HLT") + ".", "C C NEXT"),
+        S("Step 4: type " + ge(["CC"], "INT 3") + ".", "4) اكتب " + ga(["CC"], "INT 3") + ".", "C C NEXT"),
         S(
           "Step 5: press TTY, GO, type 600, then TTY to run it.",
           "5) اضغط TTY ثم GO واكتب 600 ثم TTY لتشغيله.",
@@ -5636,7 +5776,7 @@ g("tmv").addEventListener("click", (e) => {
             ".",
           "RESET EB 6 0 0 NEXT 8 D NEXT 1 6 NEXT 0 0 NEXT 2 6 NEXT t:REG",
         ),
-        S("Step 2: type " + ge(["CC"], "HLT") + ".", "2) اكتب " + ga(["CC"], "HLT") + ".", "C C NEXT"),
+        S("Step 2: type " + ge(["CC"], "INT 3") + ".", "2) اكتب " + ga(["CC"], "INT 3") + ".", "C C NEXT"),
         S(
           "Step 3: press TTY, GO, type 600, then TTY to run it.",
           "3) اضغط TTY ثم GO واكتب 600 ثم TTY لتشغيله.",
@@ -5683,13 +5823,13 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0800:\nPUSH [0500]\nPUSH [0700]\nPOP [0500]\nPOP [0700]\nHLT",
           "أدخل البرنامج عند 0800:\nPUSH [0500]\nPUSH [0700]\nPOP [0500]\nPOP [0700]\nHLT",
           "EB t:RM",
-          "PUSH [0500] = FF 36 00 05. PUSH [0700] = FF 36 00 07. POP [0500] = 8F 06 00 05. POP [0700] = 8F 06 00 07. HLT = CC. So type " +
+          "PUSH [0500] = FF 36 00 05. PUSH [0700] = FF 36 00 07. POP [0500] = 8F 06 00 05. POP [0700] = 8F 06 00 07. HLT = F4, or CC in its place. So type " +
             sp(E1) +
             ".",
-          "PUSH [0500] = FF 36 00 05. وPUSH [0700] = FF 36 00 07. وPOP [0500] = 8F 06 00 05. وPOP [0700] = 8F 06 00 07. وHLT = CC. إذن اكتب ⁦" +
+          "PUSH [0500] = FF 36 00 05. وPUSH [0700] = FF 36 00 07. وPOP [0500] = 8F 06 00 05. وPOP [0700] = 8F 06 00 07. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب ⁦" +
             sp(E1) +
             "⁩.",
-          "M0800=" + E1,
+          "P0800=" + E1,
         ),
         X(
           "Run it: TTY, GO, 800, TTY. The words are exchanged: 500-501 holds ABCD and 700-701 holds 1234.",
@@ -5718,13 +5858,13 @@ g("tmv").addEventListener("click", (e) => {
           "Question: Write a small program that stores the data AA46H and 4B3DH into the stack memory of address 700H-703H, then add the first number and the second number. Store the result in the stack memory of address 704H-705H.\nHint: use LEA to load the effective address instead of MOV.\nTask: enter the program at 0600:\nLEA SP,[0704]\nMOV AX,AA46\nPUSH AX\nMOV AX,4B3D\nPUSH AX\nPOP AX\nPOP BX\nADD AX,BX\nMOV [0704],AX\nHLT",
           "السؤال: اكتب برنامجاً صغيراً يخزّن البيانات AA46H و4B3DH في ذاكرة المكدس عند العناوين 700H-703H، ثم اجمع العدد الأول مع العدد الثاني. خزّن النتيجة في ذاكرة المكدس عند العنوان 704H-705H.\nتلميح: استعمل LEA لتحميل العنوان الفعّال بدلاً من MOV.\nالمهمة: أدخل البرنامج عند 0600:\nLEA SP,[0704]\nMOV AX,AA46\nPUSH AX\nMOV AX,4B3D\nPUSH AX\nPOP AX\nPOP BX\nADD AX,BX\nMOV [0704],AX\nHLT",
           "EB t:RM",
-          "LEA SP,[0704] = 8D 26 04 07. MOV AX,AA46 = B8 46 AA. PUSH AX = 50. MOV AX,4B3D = B8 3D 4B. PUSH AX = 50. POP AX = 58. POP BX = 5B. ADD AX,BX = 03 C3. MOV [0704],AX = A3 04 07. HLT = CC. So type " +
+          "LEA SP,[0704] = 8D 26 04 07. MOV AX,AA46 = B8 46 AA. PUSH AX = 50. MOV AX,4B3D = B8 3D 4B. PUSH AX = 50. POP AX = 58. POP BX = 5B. ADD AX,BX = 03 C3. MOV [0704],AX = A3 04 07. HLT = F4, or CC in its place. So type " +
             sp(E2) +
             ".",
-          "LEA SP,[0704] = 8D 26 04 07. وMOV AX,AA46 = B8 46 AA. وPUSH AX = 50. وMOV AX,4B3D = B8 3D 4B. وPUSH AX = 50. وPOP AX = 58. وPOP BX = 5B. وADD AX,BX = 03 C3. وMOV [0704],AX = A3 04 07. وHLT = CC. إذن اكتب ⁦" +
+          "LEA SP,[0704] = 8D 26 04 07. وMOV AX,AA46 = B8 46 AA. وPUSH AX = 50. وMOV AX,4B3D = B8 3D 4B. وPUSH AX = 50. وPOP AX = 58. وPOP BX = 5B. وADD AX,BX = 03 C3. وMOV [0704],AX = A3 04 07. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب ⁦" +
             sp(E2) +
             "⁩.",
-          "M0600=" + E2,
+          "P0600=" + E2,
         ),
         X(
           "Run it: TTY, GO, 600, TTY. AX = F583 (the sum), BX = AA46, SP = 0704. The stack bytes at 700-703 are 3D 4B 46 AA and the result 83 F5 is at 704-705.",
@@ -5774,13 +5914,13 @@ g("tmv").addEventListener("click", (e) => {
           "Enter the program at 0700. Three POP instructions bring the six bytes into AX, BX and CX, then the bytes are written back in reverse order:\nLEA SP,[0500]\nPOP AX\nPOP BX\nPOP CX\nMOV [0600],CH\nMOV [0601],CL\nMOV [0602],BH\nMOV [0603],BL\nMOV [0604],AH\nMOV [0605],AL\nHLT",
           "أدخل البرنامج عند 0700. ثلاثة أوامر POP تجلب البايتات الستة إلى AX وBX وCX ثم تُكتب البايتات من جديد بترتيب معكوس:\nLEA SP,[0500]\nPOP AX\nPOP BX\nPOP CX\nMOV [0600],CH\nMOV [0601],CL\nMOV [0602],BH\nMOV [0603],BL\nMOV [0604],AH\nMOV [0605],AL\nHLT",
           "EB",
-          "LEA SP,[0500] = 8D 26 00 05. POP AX = 58. POP BX = 5B. POP CX = 59. MOV [0600],CH = 88 2E 00 06. MOV [0601],CL = 88 0E 01 06. MOV [0602],BH = 88 3E 02 06. MOV [0603],BL = 88 1E 03 06. MOV [0604],AH = 88 26 04 06. MOV [0605],AL = 88 06 05 06. HLT = CC. So type " +
+          "LEA SP,[0500] = 8D 26 00 05. POP AX = 58. POP BX = 5B. POP CX = 59. MOV [0600],CH = 88 2E 00 06. MOV [0601],CL = 88 0E 01 06. MOV [0602],BH = 88 3E 02 06. MOV [0603],BL = 88 1E 03 06. MOV [0604],AH = 88 26 04 06. MOV [0605],AL = 88 06 05 06. HLT = F4, or CC in its place. So type " +
             sp(E3) +
             ".",
-          "LEA SP,[0500] = 8D 26 00 05. وPOP AX = 58. وPOP BX = 5B. وPOP CX = 59. وMOV [0600],CH = 88 2E 00 06. وMOV [0601],CL = 88 0E 01 06. وMOV [0602],BH = 88 3E 02 06. وMOV [0603],BL = 88 1E 03 06. وMOV [0604],AH = 88 26 04 06. وMOV [0605],AL = 88 06 05 06. وHLT = CC. إذن اكتب ⁦" +
+          "LEA SP,[0500] = 8D 26 00 05. وPOP AX = 58. وPOP BX = 5B. وPOP CX = 59. وMOV [0600],CH = 88 2E 00 06. وMOV [0601],CL = 88 0E 01 06. وMOV [0602],BH = 88 3E 02 06. وMOV [0603],BL = 88 1E 03 06. وMOV [0604],AH = 88 26 04 06. وMOV [0605],AL = 88 06 05 06. وHLT = F4، ويمكن كتابة CC بدلاً منه. إذن اكتب ⁦" +
             sp(E3) +
             "⁩.",
-          "M0700=" + E3,
+          "P0700=" + E3,
         ),
         X(
           "Run it: TTY, GO, 700, TTY. The bytes at 600-605 are now 66 55 44 33 22 11.",
@@ -5820,7 +5960,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "B8 B3 6A, 50, 5B, CC. Then TTY, GO, A00, TTY.",
           "B8 B3 6A ثم 50 ثم 5B ثم CC. بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "BX=6AB3&M0A00=B8B36A505BCC",
+          "BX=6AB3&P0A00=B8B36A505BCC",
         ],
         [
           "PUSH and POP change the flags.",
@@ -5851,7 +5991,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "B8 11 11, BB 22 22, 93, CC. Then TTY, GO, A00, TTY.",
           "B8 11 11 ثم BB 22 22 ثم 93 ثم CC. بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "AX=2222&BX=1111&M0A00=B81111BB222293CC",
+          "AX=2222&BX=1111&P0A00=B81111BB222293CC",
         ],
         [
           "LEA DX,[2600] loads the content of memory location 2600 into DX.",
@@ -5866,7 +6006,7 @@ g("tmv").addEventListener("click", (e) => {
           null,
           "8D 36 00 07, CC. 8D is LEA and 36 = 00 110 110 (SI, direct address). Then TTY, GO, A00, TTY.",
           "8D 36 00 07 ثم CC. الكود 8D هو LEA والبايت 36 = 00 110 110 (SI وعنوان مباشر). بعدها TTY ثم GO ثم A00 ثم TTY.",
-          "SI=0700&M0A00=8D360007CC",
+          "SI=0700&P0A00=8D360007CC",
         ],
         [
           "Which instruction is the machine code 5B?",
@@ -6933,7 +7073,7 @@ tmS();
               "EB",
               "Bytes: " + hex,
               "البايتات: " + hex,
-              "M0600=" + b,
+              "P0600=" + b,
             ),
             x(
               "Run it: TTY, GO, 600, TTY. Expected: " + res.replace(/&/g, ", "),
@@ -7253,7 +7393,7 @@ tmS();
           null,
           "B8 34 12, 25 0F FF, CC.",
           "B8 34 12 ثم 25 0F FF ثم CC.",
-          "AX=1204&M0A00=B83412250FFFCC",
+          "AX=1204&P0A00=B83412250FFFCC",
         ],
         [
           "Write at 0A00 and run: MOV AL,00 then one OR instruction that sets bits 0 and 7, then HLT.",
@@ -7261,7 +7401,7 @@ tmS();
           null,
           "B0 00, 0C 81, CC.",
           "B0 00 ثم 0C 81 ثم CC.",
-          "AL=81&M0A00=B0000C81CC",
+          "AL=81&P0A00=B0000C81CC",
         ],
       ].map((r) => {
         r[1] = w(r[1]);
@@ -7354,6 +7494,28 @@ tmS();
   const CODE4 = "MOV AL,4\nMOV BL,0\nL1:\nADD BL,5\nDEC AL\nJZ DONE\nJMP L1\nDONE:\nMOV AL,BL\nHLT";
   const LOOP = "MOV AL,4\nMOV BL,0\nL1:\nADD BL,5\nDEC AL\nJNZ L1\nMOV AL,BL\nHLT";
   LV[8] = [
+    C("Numbers in the editor", "الأرقام في المحرر", [
+      S(
+        "On the kit every number is hex, so the lab sheet writes 1234 or F6 without any mark. In this editor a plain number is decimal: 10 means ten.",
+        "على الكيت كل الأرقام بنظام Hex، لذلك تكتب ورقة المختبر 1234 أو F6 دون أي علامة. أما في هذا المحرر فالرقم العادي عشري: 10 تعني عشرة.",
+        "MOV AL,10\nMOV BL,10h\nHLT",
+      ),
+      Ln(
+        1,
+        "Line 1: MOV AL,10 is decimal ten. The byte is 0A.",
+        "السطر 1: الأمر MOV AL,10 يعني عشرة بالعشري. البايت هو 0A.",
+      ),
+      Ln(
+        2,
+        "Line 2: MOV BL,10h is hex 10, which is sixteen. For a hex number add h at the end.",
+        "السطر 2: الأمر MOV BL,10h يعني 10 بنظام Hex أي ستة عشر. لكتابة رقم Hex أضف h في نهايته.",
+      ),
+      S(
+        "If the hex number starts with a letter, put 0 before it, or the editor takes it for a name. So F6 is written 0F6h and 1234 is written 1234h.",
+        "إذا بدأ رقم Hex بحرف فضع 0 قبله، وإلا ظنه المحرر اسماً. فتُكتب F6 هكذا: 0F6h، وتُكتب 1234 هكذا: 1234h.",
+        "MOV AL,0F6h\nMOV BX,1234h\nHLT",
+      ),
+    ]),
     C("JMP and labels", "الأمر JMP والـLabels", [
       S(
         "Goal: make the program skip one instruction every time, without testing anything. For this we use JMP, an unconditional jump: it always jumps, whatever the flags are. We will follow this program line by line.",
@@ -7576,10 +7738,10 @@ tmS();
         "MOV AL,4\n",
       ),
       st(
-        "Change the first line to MOV AL,F6 (a negative number) and run again. Expected AL = FB.",
-        "غيّر السطر الأول إلى MOV AL,F6 (عدد سالب) وشغّل من جديد. المتوقع AL = FB.",
-        "F6 + 5 = FB.",
-        "F6 + 5 = FB.",
+        "Change the first line to MOV AL,0F6h (F6 in hex, a negative number) and run again. Expected AL = FB.",
+        "غيّر السطر الأول إلى MOV AL,0F6h (أي F6 بنظام Hex، وهو عدد سالب) وشغّل من جديد. المتوقع AL = FB.",
+        "0F6h is F6 in hex: h marks a hex number, and the 0 is needed because it starts with a letter. F6 + 5 = FB.",
+        "0F6h هو F6 بنظام Hex: الحرف h علامة Hex، والصفر لازم لأن الرقم يبدأ بحرف. F6 + 5 = FB.",
         "AL=FB",
       ),
     ]),
@@ -7666,6 +7828,21 @@ tmS();
       }),
     },
   ];
+  /* "Numbers in the editor" was added at the start of the level: move the saved progress one place down */
+  if (!LS("m86m8")) {
+    [
+      [DN, "m86d"],
+      [XP, "m86x"],
+    ].forEach(([o, name]) => {
+      for (let i = LV[8].length - 2; i >= 0; i--) {
+        if (!("8." + i in o)) continue;
+        o["8." + (i + 1)] = o["8." + i];
+        delete o["8." + i];
+      }
+      LS(name, JSON.stringify(o));
+    });
+    LS("m86m8", "1");
+  }
   /* ---- the Assembly editor replaces the keypad while a Level 8 item is open ---- */
   const g = (i) => document.getElementById(i),
     H = document.documentElement,
