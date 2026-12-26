@@ -2017,8 +2017,8 @@ const SV = (p) => '<svg class=ic viewBox="0 0 24 24" aria-hidden=true>' + p + "<
     '%">' +
     v +
     "%</span></span>";
-/* plays short notes: [from Hz, to Hz, start, length, wave, loudness] */
-const tones = (list) => {
+/* plays short notes: [from Hz, to Hz, start, length, wave, loudness]; up = seconds until a note is at full loudness */
+const tones = (list, up = 0.006) => {
   if (!sn) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -2031,7 +2031,7 @@ const tones = (list) => {
       o.frequency.setValueAtTime(a, t + s);
       if (a != b) o.frequency.exponentialRampToValueAtTime(b, t + s + d);
       v.gain.setValueAtTime(1e-4, t + s);
-      v.gain.linearRampToValueAtTime(vl, t + s + 0.006);
+      v.gain.linearRampToValueAtTime(vl, t + s + up);
       v.gain.exponentialRampToValueAtTime(1e-4, t + s + d);
       o.connect(v);
       v.connect(ac.destination);
@@ -2826,26 +2826,27 @@ function lgZ(l) {
 }
 /* change of section: a quarter of a second, a different ending for each section */
 function tmZ(up, k) {
+  const run = (q, at, gap, len, ty, vl) => q.map((f, i) => [f, f, at + i * gap, len, ty, vl]);
   tones(
     k == "asm"
       ? [
-          [440, 880, 0, 0.13, "triangle", 0.05],
-          [1175, 1175, 0.1, 0.15, "sine", 0.06],
+          [90, 520, 0, 0.4, "sawtooth", 0.03],
+          [240, 1500, 0, 0.4, "sine", 0.045],
+          ...run([440, 660, 880], 0.4, 0.07, 0.16, "triangle", 0.07),
+          [1320, 1320, 0.61, 0.45, "triangle", 0.07],
         ]
       : k == "lab"
         ? [
-            [392, 587, 0, 0.13, "sine", 0.06],
-            [784, 784, 0.1, 0.15, "sine", 0.06],
+            [350, 780, 0, 0.45, "sine", 0.06],
+            [1200, 400, 0.14, 0.1, "triangle", 0.03],
+            [1200, 400, 0.3, 0.1, "triangle", 0.03],
+            ...run([523, 784, 1047], 0.48, 0.14, 0.4, "sine", 0.065),
           ]
-        : up
-          ? [
-              [330, 660, 0, 0.13, "triangle", 0.05],
-              [988, 988, 0.1, 0.15, "sine", 0.06],
-            ]
-          : [
-              [660, 330, 0, 0.13, "triangle", 0.05],
-              [523, 523, 0.1, 0.15, "sine", 0.06],
-            ],
+        : [
+            up ? [200, 900, 0, 0.55, "triangle", 0.06] : [900, 200, 0, 0.55, "triangle", 0.06],
+            ...run(up ? [659, 880, 1319] : [1319, 880, 523], 0.5, 0.12, 0.32, "sine", 0.07),
+          ],
+    0.03,
   );
 }
 /* soft click: menu button, levels button, and the levels list */ function tmK() {
@@ -3414,16 +3415,6 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           ],
         ],
         [
-          "e",
-          "M7 2h10v20H7zM11 18.500h2",
-          pic("nph", "<div><i class=ms></i><i class=mt></i><i class=mk></i></div>"),
-          ["A steady lesson screen", "شاشة شرح ثابتة"],
-          [
-            "On phones the lesson screen keeps one height, so the keys no longer move while you read.",
-            "على الجوال أصبح ارتفاع شاشة الشرح ثابتاً، فلا تتحرك المفاتيح أثناء القراءة.",
-          ],
-        ],
-        [
           "k",
           "M4 4h13l3 3v13H4zM8 4v5h7V4M8 20v-6h8v6",
           pic("nsave", "<code>02000: B8 34 12 CC</code>" + svg("M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5")),
@@ -3497,6 +3488,10 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
             "المحرر ينبّهك إلى القيم والمنافذ والعناوين والأسماء الخاطئة التي كان يقبلها",
           ],
           ["F10 steps only inside the editor", "زر F10 ينفّذ خطوة داخل المحرر فقط"],
+          [
+            "A clearer Stack view: values pile up on each other and SP moves with them",
+            "عرض أوضح للـStack: القيم تتراكم فوق بعضها ومؤشر SP يتحرك معها",
+          ],
         ],
         s: [
           [
@@ -5496,7 +5491,10 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     badge = bar.querySelector("b");
   const lbl = () => (again.textContent = "↻ " + (H.lang == "ar" ? "إعادة" : "Replay"));
   lbl();
-  new MutationObserver(lbl).observe(H, { attributes: true, attributeFilter: ["lang"] });
+  new MutationObserver(() => {
+    lbl();
+    if (now && !playing) draw(now);
+  }).observe(H, { attributes: true, attributeFilter: ["lang"] });
   let view = "m",
     auto = true,
     old = null,
@@ -5620,24 +5618,28 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const draw = (c) => {
     head.textContent = "SS:SP = " + hx(c.ss, 4) + ":" + hx(c.sp, 4);
     badge.textContent = c.std && c.it.length ? c.it.length : "";
+    const a = LG == "ar",
+      row = (k, i, o, v, n) =>
+        "<div class='" +
+        k +
+        "'><i>" +
+        (i ? "SP ▶" : "") +
+        "</i><span>" +
+        hx(o, 4) +
+        "</span><b>" +
+        v +
+        "</b><em>" +
+        n +
+        "</em></div>",
+      next = c.std && c.sp > BASE - 128;
     list.innerHTML =
-      (c.it.length
-        ? c.it
-            .map(
-              (x, i) =>
-                "<div class=sr><i>" +
-                (i ? "" : "SP ▶") +
-                "</i><span>" +
-                hx(x.o, 4) +
-                "</span><b>" +
-                x.v +
-                "</b><em>" +
-                x.l +
-                "</em></div>",
-            )
-            .join("")
-        : "<p>" + (LG == "ar" ? "المكدّس فارغ — جرّب PUSH AX" : "Stack is empty — try PUSH AX") + "</p>") +
-      (c.std ? "<u>bottom " + hx(BASE, 4) + "</u>" : "");
+      (c.std && !c.it.length
+        ? "<p dir=auto>" + (a ? "المكدس فارغ، جرّب PUSH AX" : "The stack is empty, try PUSH AX") + "</p>"
+        : "") +
+      /* the free place where the next PUSH will write */
+      (next ? row("sn", 0, c.sp - 2, "", a ? "التالي" : "next") : "") +
+      c.it.map((x, i) => row("sr", !i, x.o, x.v, x.l)).join("") +
+      (c.std ? row("sb", !c.it.length, BASE, "", a ? "القاع" : "bottom") : "");
   };
   /* ---- animation player ---- */
   const DUR = 1600,
@@ -5658,7 +5660,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const fly = (val, tag, from, to, delay) =>
     new Promise((ok) => {
       const L = lite(),
-        dur = L ? 1100 : DUR,
+        dur = (L ? 1100 : DUR) / (last.length > 3 ? 2 : 1) /* a long run of PUSH / POP plays faster */,
         all = [];
       for (let g = L ? 0 : 2; g >= 0; g--) {
         const t = document.createElement("div");
@@ -5702,33 +5704,51 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         };
       }
     });
-  /* rows already in the stack glide to their new place */
-  const glide = (from, dy) =>
-    [...list.querySelectorAll(".sr")].slice(from).forEach((x) =>
-      x.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
-        duration: 550,
-        easing: "cubic-bezier(.3,1.25,.5,1)",
-      }),
-    );
-  const step_ = () => {
-    const q = list.querySelectorAll(".sr");
-    return q.length > 1 ? q[1].offsetTop - q[0].offsetTop : q.length ? q[0].offsetHeight + 4 : 30;
+  /* draws a new picture of the stack: the rows and the SP mark glide from their old place to the new one */
+  const places = () => {
+    const at = new Map();
+    list.querySelectorAll(".sr, .sn, .sb").forEach((x) => at.set(x.children[1].textContent, x.offsetTop));
+    const i = [...list.querySelectorAll("i")].find((x) => x.textContent);
+    return { at, sp: i ? i.parentNode.offsetTop : null };
+  };
+  const slide = (x, dy) =>
+    dy &&
+    x.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
+      duration: 550,
+      easing: "cubic-bezier(.3,1.25,.5,1)",
+    });
+  const move = (c) => {
+    const was = places();
+    draw(c);
+    const is = places();
+    list.querySelectorAll(".sr, .sn, .sb").forEach((x) => {
+      const k = x.children[1].textContent;
+      if (was.at.has(k)) slide(x, was.at.get(k) - is.at.get(k));
+    });
+    const i = [...list.querySelectorAll("i")].find((x) => x.textContent);
+    if (i && was.sp != null) {
+      const k = i.parentNode.children[1].textContent;
+      /* the row itself may move too: only the rest is left for the mark */
+      slide(i, was.sp - (was.at.has(k) ? was.at.get(k) : is.sp));
+    }
   };
   const stop = () => {
     tok++;
     playing = false;
     document.querySelectorAll(".stkfly").forEach((t) => t.getAnimations().forEach((a) => a.cancel()));
     cap.textContent = "";
+    document.querySelectorAll("#regs .stkwait").forEach((x) => x.classList.remove("stkwait"));
   };
   const one = async (e, id) => {
+    draw(e.before);
+    box.scrollTop = 0;
     const rows = (c) => {
-      draw(c);
+      move(c);
       return [...list.querySelectorAll(".sr")].slice(0, e.k);
     };
     if (e.push) {
       const R = rows(e.after);
       R.forEach((x) => x.classList.add("wait"));
-      glide(e.k, -e.k * step_());
       await Promise.all(
         R.slice()
           .reverse()
@@ -5750,13 +5770,16 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           }),
       );
     } else {
-      const R = rows(e.before);
+      const R = rows(e.before),
+        to = R.map((x, i) => regEl(e.dst[i] || e.before.it[i].l));
+      /* the register shows its new value when the value arrives */
+      if (e == last[last.length - 1]) to.forEach((x) => x && x.classList.add("stkwait"));
       await wait(250);
       if (id != tok) return;
       await Promise.all(
         R.map((row, i) => {
           const x = e.before.it[i],
-            dst = regEl(e.dst[i] || x.l),
+            dst = to[i],
             from = row.querySelector("b").getBoundingClientRect();
           setTimeout(() => row.classList.add("out"), i * STAG + 300);
           return fly(
@@ -5767,18 +5790,14 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
             i * STAG,
           ).then(() => {
             if (id == tok && dst) {
-              dst.classList.remove("stkhit");
+              dst.classList.remove("stkhit", "stkwait");
               void dst.offsetWidth;
               dst.classList.add("stkhit");
             }
           });
         }),
       );
-      if (id == tok) {
-        const h = step_();
-        draw(e.after);
-        glide(0, e.k * h);
-      }
+      if (id == tok) move(e.after);
     }
   };
   const play = async () => {
@@ -5790,13 +5809,24 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
     playing = true;
     for (let i = 0; i < list_.length; i++) {
       const e = list_[i];
-      cap.textContent = (e.push ? "PUSH " : "POP ") + (i + 1) + "/" + list_.length;
+      const nm = e.push
+        ? e.after.it
+            .slice(0, e.k)
+            .map((x) => x.l)
+            .reverse()
+        : e.dst;
+      cap.textContent =
+        (list_.length > 1 ? i + 1 + "/" + list_.length + " " : "") +
+        (e.push ? "PUSH " : "POP ") +
+        (nm.length < 4 ? nm.join(", ") : "") +
+        " · SP" +
+        (e.push ? "−" : "+") +
+        ((e.push ? e.before.sp - e.after.sp : e.after.sp - e.before.sp) & 65535);
       await one(e, id);
       if (id != tok) return;
-      await wait(350);
+      await wait(last.length > 3 ? 120 : 350);
       if (id != tok) return;
     }
-    cap.textContent = "";
     playing = false;
     draw(now);
   };

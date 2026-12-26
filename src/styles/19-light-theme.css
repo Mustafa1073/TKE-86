@@ -44,8 +44,7 @@ html:root[data-theme="light"] .kit {
   border-color: #8593aa;
 }
 html:root[data-theme="light"] #home .chip {
-  background:
-    radial-gradient(240px circle at var(--mx) var(--my), #d0dcea, transparent 65%), var(--cd);
+  background: radial-gradient(240px circle at var(--mx) var(--my), #d0dcea, transparent 65%), var(--cd);
 }
 html:root[data-theme="light"] #home .chip.sel {
   box-shadow:
@@ -157,7 +156,8 @@ html:root[data-theme="light"] input:focus {
 html:root[data-theme="light"] #stat {
   color: var(--fg);
   border: 1px solid var(--bd-ui);
-  background: radial-gradient(circle at 16px 19px, #1d5fa8 0 4px, #1d5fa833 5px 7px, transparent 8px), #eef1f5;
+  background:
+    radial-gradient(circle at 16px 19px, #1d5fa8 0 4px, #1d5fa833 5px 7px, transparent 8px), #eef1f5;
   box-shadow: var(--in);
 }
 html:root[data-theme="light"] #stat::first-line {
@@ -353,10 +353,10 @@ html:root:root[data-theme="light"][data-view="lab"]:not(.hm) .lgx-hx .a {
   color: var(--am) !important;
   border-color: var(--am) !important;
 }
-[data-theme="light"] :is(.stkbar b, #stk .sc, #stk .sr i) {
+[data-theme="light"] :is(.stkbar b, #stk .sc, #stk i) {
   color: var(--am);
 }
-[data-theme="light"] #stk :is(.sh, .sr span, .sr em, p, u) {
+[data-theme="light"] #stk :is(.sh, span, em, p) {
   opacity: 0.85;
 }
 [data-theme="light"] #bfv .bfl {

@@ -27,10 +27,23 @@
   display: none !important;
 }
 #stk {
+  display: flex;
+  flex-direction: column;
   font: 13px/1.4 var(--mono);
   height: 220px;
+  box-sizing: border-box;
   overflow: auto;
-  padding: 2px 10px;
+  padding: 2px 10px 10px;
+}
+/* the stack stands on its bottom line: a new value lands on top and the others stay where they are */
+#stk .sl {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
 }
 #stk[hidden] {
   display: none;
@@ -43,13 +56,19 @@
   margin-bottom: 6px;
 }
 #stk .sh {
+  white-space: nowrap;
   opacity: 0.7;
 }
 #stk .sc {
   color: #ff8a2a;
   font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 #stk .sa {
+  flex: none;
   margin-inline-start: auto;
   font: 700 11px/1 var(--mono);
   padding: 6px 10px;
@@ -63,57 +82,83 @@
   opacity: 0.35;
   cursor: default;
 }
-#stk .sr {
+#stk :is(.sr, .sn, .sb) {
   display: grid;
-  grid-template-columns: 40px 56px 62px 1fr;
+  grid-template-columns: 40px 44px minmax(0, 1fr) 62px;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-  padding: 3px 6px;
-  border: 1px solid #5aa0ff44;
-  border-radius: 8px;
+  gap: 8px;
+  height: 28px;
+  margin-bottom: 3px;
+}
+#stk .sr {
   transition:
     opacity 0.7s,
     transform 0.7s;
 }
-#stk .sr i {
+#stk i {
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   color: #ff8a2a;
   font-weight: 700;
+  white-space: nowrap;
 }
-#stk .sr span {
-  opacity: 0.65;
+#stk :is(.sr, .sn, .sb) span {
+  opacity: 0.7;
 }
-#stk .sr b {
+#stk :is(.sr, .sn) b {
+  position: relative;
+  box-sizing: border-box;
+  height: 28px;
+  border: 1.5px solid #5aa0ff80;
+  border-radius: 8px;
+  background: #5aa0ff1f;
+  font: 800 14px/25px var(--mono);
   text-align: center;
 }
-#stk .sr em {
+/* the top of the stack: the value the next POP takes */
+#stk .sn + .sr b,
+#stk .sr:first-child b {
+  border-color: #ff8a2a;
+  background: #ff8a2a26;
+}
+#stk .sn b {
+  border-style: dashed;
+  background: none;
+  opacity: 0.55;
+}
+#stk em {
   font-style: normal;
-  font-size: 11px;
-  opacity: 0.75;
+  font-size: 12px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+#stk .sb {
+  height: 22px;
+  margin: 2px 0 0;
+}
+#stk .sb b {
+  height: 3px;
+  border-radius: 3px;
+  background: #5aa0ff80;
 }
 #stk .sr.wait b {
-  opacity: 0;
+  color: transparent;
+  border-style: dashed;
+  background: none;
 }
-#stk .sr.out {
+#stk .sr.out b,
+#stk .sr.out em {
   opacity: 0;
-  transform: translateX(24px) scale(0.96);
+  transition: opacity 0.5s;
 }
 #stk p {
-  margin: 14px 0;
+  margin: auto 0;
   text-align: center;
-  opacity: 0.6;
-  font-size: 12px;
+  opacity: 0.75;
+  font-size: 13px;
 }
-#stk u {
-  display: block;
-  text-decoration: none;
-  text-align: center;
-  font-size: 10px;
-  opacity: 0.5;
-  border-top: 2px solid #5aa0ff66;
-  padding-top: 3px;
+#regs > div.stkwait > :last-child {
+  opacity: 0.15;
 }
 .stkfly {
   position: absolute;
@@ -152,10 +197,7 @@
   box-shadow: none;
   border-color: transparent;
 }
-#stk .sr {
-  position: relative;
-}
-#stk .sr::after {
+#stk .sr b::after {
   content: "";
   position: absolute;
   inset: -1px;
@@ -165,7 +207,7 @@
   opacity: 0;
   pointer-events: none;
 }
-#stk .sr.land::after {
+#stk .sr.land b::after {
   animation: stkfade 1s ease-out;
 }
 #stk .sr.land b {

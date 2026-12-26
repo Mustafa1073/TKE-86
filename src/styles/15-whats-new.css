@@ -556,35 +556,6 @@
 #nw .ntwo svg {
   color: var(--ns);
 }
-/* lesson screen on a phone */
-#nw .nph {
-  align-items: flex-start;
-  padding-top: 6px;
-  -webkit-mask: linear-gradient(#000 62%, transparent);
-  mask: linear-gradient(#000 62%, transparent);
-}
-#nw .nph > div {
-  --mk: #3a7ced;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 136px;
-  padding: 10px 0 20px;
-  border: 2px solid var(--bd-ui);
-  border-radius: 14px;
-  background: var(--bg);
-}
-#nw .nph .ms {
-  height: 12px;
-  background: #04101d;
-}
-#nw .nph .mt {
-  width: 112px;
-  height: 42px;
-  border: 2px solid var(--k);
-  border-radius: 5px;
-  background: repeating-linear-gradient(var(--k) 0 2px, transparent 2px 9px) center/88px 29px no-repeat;
-}
 #nw .nsave {
   gap: 14px;
 }
