@@ -4,12 +4,7 @@
   inset: 0;
   z-index: 2000;
   overflow: auto;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font-family: var(--ui);
 }
 #home.off {
   opacity: 0;
@@ -71,20 +66,14 @@
   border: 1px solid #e3b45a88;
   border-radius: 20px;
   padding: 6px 14px;
-  font:
-    600 13px system-ui,
-    sans-serif;
+  font: 600 13px var(--ui);
 }
 #home .tk {
   direction: ltr;
   overflow: hidden;
   white-space: nowrap;
   margin-top: 14px;
-  font:
-    600 12px ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
+  font: 600 12px var(--mono);
   opacity: 0.7;
 }
 #home .tk span {
@@ -103,6 +92,9 @@
   letter-spacing: -0.015em;
   max-width: 17em;
   margin: 26px 0 12px;
+}
+.ar #home .hh {
+  line-height: 1.35;
 }
 #home .hp {
   font-size: clamp(15px, 2.4vw, 18px);
@@ -548,10 +540,7 @@ html[data-view][data-mode="training"] #tmv {
 } /*! ===== "By Mustafa Aqeel": local angular font stack + cut-corner (polygon) plate ===== */
 .tb .by,
 #home .hf {
-  font-family:
-    "Bahnschrift", "Agency FB", "Eurostile", "Bank Gothic", "DIN Alternate", "DIN Condensed",
-    "Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Segoe UI",
-    system-ui, sans-serif;
+  font-family: var(--head);
   font-stretch: semi-condensed;
 }
 .tb .by {
@@ -573,12 +562,12 @@ html[data-view][data-mode="training"] #tmv {
 }
 .tb .by .bl {
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.08em;
   opacity: 1;
 }
 .tb .by .bn {
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
 }
 #home .hf {
   text-transform: uppercase;

@@ -58,7 +58,7 @@ html:root:root:root[data-view="asm"][data-theme="light"] .card.asm > summary::be
   padding: 16px;
   box-sizing: border-box;
   background: #0c0802eb;
-  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--ui);
 }
 #celo.go {
   display: flex;
@@ -104,9 +104,7 @@ html:root:root:root[data-view="asm"][data-theme="light"] .card.asm > summary::be
   direction: ltr;
 }
 #celo .celi text {
-  font:
-    800 12px system-ui,
-    sans-serif;
+  font: 800 12px var(--ui);
   text-anchor: middle;
   fill: #a8825c;
 }
@@ -188,11 +186,7 @@ html:root:root:root[data-view="asm"][data-theme="light"] .card.asm > summary::be
   border: 1px solid #fdba74;
   background: linear-gradient(#fdba74, #f97316);
   color: #2a1500;
-  font:
-    800 15px system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 15px var(--ui);
   cursor: pointer;
 }
 #celo .celb:focus-visible {
@@ -319,9 +313,9 @@ html[data-mode="training"] #tmw #tmt code.w {
   box-decoration-break: clone;
 }
 
-/* Assembly editor, desktop: the menu opens under its button (left side) */
+/* Assembly editor, desktop, Arabic: the button is on the left, so the menu opens there too */
 @media (min-width: 1000px) and (orientation: landscape) {
-  html:root[data-view="asm"] #tmp {
+  html:root.ar[data-view="asm"] #tmp {
     right: auto;
     left: 0;
   }

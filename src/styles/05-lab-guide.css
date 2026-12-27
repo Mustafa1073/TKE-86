@@ -4,12 +4,7 @@
   padding: 0 14px 16px;
   display: grid;
   gap: 12px;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font-family: var(--ui);
 }
 .lgx-top {
   display: flex;
@@ -22,9 +17,7 @@
   margin: 0;
   padding: 10px 12px;
   border-radius: 12px;
-  font:
-    14px system-ui,
-    sans-serif;
+  font: 14px var(--ui);
   background: var(--cd2);
   color: var(--fg);
   border: 1px solid var(--bd-ui);
@@ -68,9 +61,7 @@
   border: 1px solid var(--bd-ui);
   background: var(--cd2);
   color: var(--fg);
-  font:
-    600 12.5px system-ui,
-    sans-serif;
+  font: 600 12.5px var(--ui);
   cursor: pointer;
 }
 .lgx-tags button.on {
@@ -190,12 +181,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  font:
-    800 clamp(26px, 9vw, 38px)/1 ui-monospace,
-    "SF Mono",
-    Menlo,
-    Consolas,
-    monospace;
+  font: 800 clamp(26px, 9vw, 38px)/1 var(--mono);
   color: #35d5ff;
   text-shadow:
     0 0 6px #35d5ffaa,
@@ -223,17 +209,11 @@
   border-radius: 10px;
   background: #0d2236;
   color: #d8f1ff;
-  font:
-    500 15px/1.55 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 500 15px/1.55 var(--ui);
   min-height: 3.4em;
 }
 .lgx-kl {
-  font:
-    700 12px system-ui,
-    sans-serif;
+  font: 700 12px var(--ui);
   color: var(--fg2);
   display: flex;
   gap: 8px;
@@ -365,9 +345,7 @@ span.kc small {
   border: 1px solid var(--bd-ui);
   background: var(--cd);
   color: var(--fg);
-  font:
-    700 13px system-ui,
-    sans-serif;
+  font: 700 13px var(--ui);
   cursor: pointer;
 }
 .lgx-ctl button.on {
@@ -486,9 +464,7 @@ span.kc small {
   border: 0;
   background: none;
   color: inherit;
-  font:
-    600 14px system-ui,
-    sans-serif;
+  font: 600 14px var(--ui);
   text-align: start;
   cursor: pointer;
 }
@@ -522,9 +498,7 @@ span.kc small {
   background: none;
   border: 0;
   color: var(--fg2);
-  font:
-    600 12px system-ui,
-    sans-serif;
+  font: 600 12px var(--ui);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -667,9 +641,7 @@ html[data-theme="light"] #home .chip::after {
   border: 1px solid var(--bd-ui);
   background: var(--cd);
   color: var(--fg);
-  font:
-    600 clamp(8.5px, 3.3cqw, 12px)/1.2 system-ui,
-    sans-serif;
+  font: 600 clamp(8.5px, 3.3cqw, 12px)/1.2 var(--ui);
   white-space: nowrap;
 }
 .lgx-ab span.p {
@@ -793,7 +765,7 @@ html[data-theme="light"] #home .chip::after {
   font-size: clamp(13px, 10cqw, 38px);
 }
 .lgx-lbl {
-  font-size: clamp(7.5px, 3cqw, 10px);
+  font-size: clamp(9.5px, 3cqw, 11px);
   letter-spacing: 0.06em;
 }
 .lgx-pad {
@@ -807,7 +779,7 @@ html[data-theme="light"] #home .chip::after {
 }
 .lgx-pad .kc.fn {
   font-size: clamp(6px, 3.6cqw, 11px);
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 .lgx-pad .kc small {
   font-size: clamp(5px, 2.6cqw, 9px);
@@ -872,9 +844,7 @@ html[data-theme="light"] #home .chip::after {
 }
 #qb .ah {
   align-self: center;
-  font:
-    12px system-ui,
-    sans-serif;
+  font: 12px var(--ui);
   color: var(--fg2);
   font-style: normal;
   opacity: 0.85;
@@ -1048,9 +1018,7 @@ html.lite[data-theme="light"] .card.asm #led i::after {
 }
 .mxb p {
   margin: 0;
-  font:
-    12px/1.5 system-ui,
-    sans-serif;
+  font: 12px/1.5 var(--ui);
   color: var(--fg2);
   text-align: center;
 }
@@ -1147,9 +1115,7 @@ html:root:root:root[data-theme="light"] .kit::before {
   font: 700 clamp(8px, 3.1cqw, 12px)/1.2 var(--mono);
 }
 .lgx-qs i {
-  font:
-    clamp(8px, 3cqw, 12px) system-ui,
-    sans-serif;
+  font: clamp(8px, 3cqw, 12px) var(--ui);
   font-style: normal;
   color: var(--fg2);
 }
@@ -1217,9 +1183,7 @@ html:root:root:root[data-theme="light"] .kit::before {
 .lgx-mx p {
   margin: 0;
   padding: 0 10px 10px;
-  font:
-    clamp(8px, 3cqw, 12px)/1.5 system-ui,
-    sans-serif;
+  font: clamp(8px, 3cqw, 12px)/1.5 var(--ui);
   color: var(--fg2);
   text-align: center;
 }
@@ -1230,9 +1194,7 @@ html:root:root:root[data-theme="light"] .kit::before {
   gap: 6px;
 }
 .lgx-hh b {
-  font:
-    700 clamp(10px, 4cqw, 15px) system-ui,
-    sans-serif;
+  font: 700 clamp(10px, 4cqw, 15px) var(--ui);
 }
 .lgx-pill {
   padding: 3px 9px;
@@ -1260,9 +1222,7 @@ html:root:root:root[data-theme="light"] .kit::before {
   padding: 5px 2px;
   border-radius: 9px;
   border: 1px solid transparent;
-  font:
-    600 clamp(8.5px, 3.3cqw, 12px)/1.2 system-ui,
-    sans-serif;
+  font: 600 clamp(8.5px, 3.3cqw, 12px)/1.2 var(--ui);
   color: var(--fg2);
   white-space: nowrap;
 }
@@ -1481,11 +1441,7 @@ html[data-theme="light"] #home .chip[data-go="asm"] .ic {
 #tbtn {
   display: none;
   flex: none;
-  font:
-    700 11px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 11px/1 var(--ui);
   padding: 5px 9px;
   border-radius: 99px;
   border: 1px solid #5aa0ff;
@@ -1946,7 +1902,7 @@ html[lang="ar"] #tbtn::after {
   display: flex;
   align-items: center;
   gap: 6px;
-  font: 800 16px var(--mono, monospace);
+  font: 800 16px var(--mono);
   color: #94a3b8;
   border-top: 2px solid #94a3b8;
   padding-top: 2px;

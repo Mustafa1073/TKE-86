@@ -81,11 +81,7 @@ html.lite #bo .tkch button.no {
   border: 1px solid #fb923c;
   background: #fb923c22;
   color: inherit;
-  font:
-    600 12px/1.4 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 600 12px/1.4 var(--ui);
 }
 #tbtip.on {
   display: block;
@@ -179,11 +175,7 @@ html[lang="ar"] #tbl .lge {
 #tbl .tbal {
   margin: 0;
   padding-inline-start: 22px;
-  font:
-    600 12.5px/1.6 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 600 12.5px/1.6 var(--ui);
   text-align: start;
 }
 #tbl .tbal li {

@@ -43,7 +43,6 @@
 }
 
 :root {
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -62,11 +61,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--fg);
-  font:
-    14px/1.5 system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
+  font: 14px/1.5 var(--ui);
 }
 main {
   margin: auto;
@@ -90,11 +85,7 @@ h1 {
 }
 h1 .mk {
   white-space: nowrap;
-  font:
-    800 clamp(20px, 6.6vw, 27px)/1.05 "Sora",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 800 clamp(20px, 6.6vw, 27px)/1.05 var(--head);
   letter-spacing: 0.02em;
 }
 h1 .hz {
@@ -160,9 +151,7 @@ h1 .cp {
 }
 .keys button {
   height: 54px;
-  font:
-    700 11px/1.15 system-ui,
-    sans-serif;
+  font: 700 11px/1.15 var(--ui);
   cursor: pointer;
   touch-action: manipulation;
   transition:
@@ -195,7 +184,7 @@ h1 .cp {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  font: 600 13px system-ui;
+  font: 600 13px var(--ui);
 }
 .card > b::before {
   content: "";
@@ -240,7 +229,7 @@ input {
   margin: 4px 0;
 }
 .t {
-  font: 600 12px system-ui;
+  font: 600 12px var(--ui);
   padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
@@ -359,11 +348,7 @@ input {
 .by {
   margin: 12px 2px 0;
   text-align: right;
-  font:
-    600 10.5px/1.2 "Sora",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 600 10.5px/1.2 var(--head);
   letter-spacing: 0.03em;
 }
 .gd {
@@ -375,7 +360,7 @@ input {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 600 13px system-ui;
+  font: 600 13px var(--ui);
   padding: 12px 14px;
 }
 .gd summary::-webkit-details-marker {
@@ -713,7 +698,7 @@ input:focus {
   padding: 2px 6px 6px;
 }
 #tfw i {
-  font: 700 12px system-ui;
+  font: 700 12px var(--ui);
 }
 #tfw b {
   font-size: 20px;
@@ -890,21 +875,13 @@ main > :not(.kit):not(.tb) {
   stroke-dashoffset: 1;
 }
 .tmo-t {
-  font:
-    800 clamp(28px, 8vw, 46px)/1.1 "Sora",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 800 clamp(28px, 8vw, 46px)/1.1 var(--head);
   letter-spacing: 0.02em;
   color: #fff;
   text-shadow: 0 0 26px var(--b);
 }
 .tmo-s {
-  font:
-    600 clamp(13px, 3.6vw, 16px)/1.4 system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
+  font: 600 clamp(13px, 3.6vw, 16px)/1.4 var(--ui);
   font-style: normal;
 }
 .tmo-p {
@@ -1244,7 +1221,7 @@ html[data-mode="training"]:not([data-view]) #tin {
   overflow-wrap: anywhere;
 }
 .ar #tmt {
-  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--ui);
   text-align: right;
 }
 .bob {
@@ -1382,9 +1359,7 @@ html[data-mode="training"]:not([data-view]) #tin {
   border: 1.5px solid #fb923c;
   border-radius: 10px;
   color: inherit;
-  font:
-    700 13px system-ui,
-    sans-serif;
+  font: 700 13px var(--ui);
   padding: 5px 14px;
   cursor: pointer;
   opacity: 1;
@@ -1429,9 +1404,7 @@ html[data-mode="training"]:not([data-view]) #tin {
   border: 1px solid var(--bc);
   background: var(--hb);
   color: var(--tx);
-  font:
-    700 16px/1 system-ui,
-    sans-serif;
+  font: 700 16px/1 var(--ui);
   cursor: pointer;
 }
 .tmk button:disabled {
@@ -1561,11 +1534,7 @@ html[data-mode="training"]:not([data-view]) #tin {
   border: 1px solid #fb923c;
   border-radius: 12px;
   background: #fb923c22;
-  font:
-    600 13px/1.5 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 600 13px/1.5 var(--ui);
 }
 #tmv .ua p {
   margin: 0;
@@ -1582,11 +1551,7 @@ html[data-mode="training"]:not([data-view]) #tin {
   border: 1px solid #fb923c;
   background: transparent;
   color: inherit;
-  font:
-    700 13px system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 13px var(--ui);
   cursor: pointer;
 }
 #tmv .ua .uay {
@@ -1661,11 +1626,7 @@ html #tmw.ls.qz:not(.qn) .tmk #tks {
   border: 1px solid #94a3b8;
   background: #0b1d44;
   color: #cbd5e1;
-  font:
-    700 12px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 12px/1 var(--ui);
   cursor: pointer;
 }
 [data-theme="light"] html #tmw.ls.qz:not(.qn) .tmk #tks,
@@ -1679,11 +1640,7 @@ html[data-theme="light"] #tmw.ls.qz:not(.qn) .tmk #tks {
   min-width: 0;
   width: auto !important;
   padding: 0 10px;
-  font:
-    700 12px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif !important;
+  font: 700 12px/1 var(--ui) !important;
   white-space: nowrap;
   border-color: #fb923c !important;
   color: #fb923c !important;
@@ -1712,11 +1669,7 @@ html[data-theme="light"] #tmw.ls.qz:not(.qn) .tmk #tks {
   width: auto !important;
   padding: 0 1px;
   overflow: hidden;
-  font:
-    700 10.5px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif !important;
+  font: 700 10.5px/1 var(--ui) !important;
   white-space: nowrap;
   border-color: #88b0fd !important;
   color: #88b0fd !important;
@@ -1765,11 +1718,7 @@ html[data-theme="light"] #tmw.ls.qz:not(.qn) .tmk #tks {
   border: 1px solid #fdba74;
   background: linear-gradient(#fdba74, #f97316);
   color: #2a1500;
-  font:
-    700 13px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 13px/1 var(--ui);
   cursor: pointer;
   animation: tkG 0.9s ease-in-out infinite alternate;
 }
@@ -1884,11 +1833,7 @@ html #tmw.qz.qn .tmk #tkq {
   border: 1px solid #fdba74;
   background: linear-gradient(#fdba74, #f97316);
   color: #2a1500;
-  font:
-    700 13px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 13px/1 var(--ui);
   cursor: pointer;
   animation: tkG 0.9s ease-in-out infinite alternate;
 }
@@ -1958,11 +1903,7 @@ html #tmw.qz .tmk #tkp {
   border: 1.5px solid var(--ac);
   background: var(--hb);
   color: var(--ac);
-  font:
-    700 12.5px/1.2 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 12.5px/1.2 var(--ui);
   cursor: pointer;
 }
 #tkln button .ic {
@@ -2004,23 +1945,15 @@ html #tmw.qz .tmk #tkp {
   display: flex;
   align-items: baseline;
   gap: 1px;
-  font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--head);
   line-height: 1;
 }
 .fzS i {
-  font:
-    700 12px/1 "Sora",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 700 12px/1 var(--head);
   opacity: 0.8;
 }
 .fzS b {
-  font:
-    800 19px/1 "Sora",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 800 19px/1 var(--head);
 }
 .fzP {
   position: relative;
@@ -2051,7 +1984,7 @@ html #tmw.qz .tmk #tkp {
   translate: -50% 0;
   isolation: isolate;
   white-space: nowrap;
-  font: 800 9.5px/1 var(--mono);
+  font: 800 10.5px/1 var(--mono);
   letter-spacing: 0.1em;
   padding: 5px 12px;
   margin: 0;
@@ -2114,7 +2047,7 @@ html #tmw.qz .tmk #tkp {
   min-width: 0;
 }
 .tb .by .bl {
-  font-size: 0.72em;
+  font-size: 0.84em;
   text-transform: uppercase;
 }
 .tb .by .bn {
@@ -2159,7 +2092,7 @@ html #tmw.qz .tmk #tkp {
   gap: 18px;
   opacity: 0;
   will-change: transform, opacity;
-  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--ui);
 }
 #lgo .pl {
   position: relative;
@@ -2178,11 +2111,7 @@ html #tmw.qz .tmk #tkp {
   width: 72px;
   display: grid;
   place-items: center;
-  font:
-    800 32px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 32px/1 var(--ui);
   font-style: normal;
   color: var(--pc);
   opacity: 0.5;
@@ -2208,11 +2137,7 @@ html #tmw.qz .tmk #tkp {
 }
 #lgo .kb span {
   grid-area: 1/1;
-  font:
-    800 32px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 32px/1 var(--ui);
   will-change: transform, opacity;
 }
 #lgo .pl u {
@@ -2234,11 +2159,7 @@ html #tmw.qz .tmk #tkp {
   height: 1em;
   margin: -0.5em 0 0 -0.5em;
   text-align: center;
-  font:
-    800 22px/1 system-ui,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 22px/1 var(--ui);
   color: var(--ac);
   opacity: 0;
   will-change: transform, opacity;
@@ -2356,12 +2277,7 @@ html[data-mode="training"] #tmw #tmt {
   scrollbar-width: none;
   padding-block: 2px 8px;
   padding-inline-end: 4px;
-  font:
-    500 13.5px/1.6 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 500 13.5px/1.6 var(--ui);
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -2435,9 +2351,7 @@ html.ar[data-mode="training"] #tmw #tmt {
   background: none;
   box-shadow: none;
   color: var(--ac);
-  font:
-    800 15px/1.5 system-ui,
-    sans-serif;
+  font: 800 15px/1.5 var(--ui);
 }
 #tmt .tlb {
   display: inline-block;
@@ -2454,7 +2368,7 @@ html.ar[data-mode="training"] #tmw #tmt {
   vertical-align: 1px;
 }
 html.ar #tmt .tlb {
-  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--ui);
   font-size: 11.5px;
   letter-spacing: 0;
 }
@@ -2529,12 +2443,7 @@ html[data-mode="training"] .tmk button {
   border: 1.5px solid var(--kc, #4f9dff);
   background: #0a1d40;
   color: var(--kc, #4f9dff);
-  font:
-    800 10.5px/1.25 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 10.5px/1.25 var(--ui);
   box-shadow: 0 2px 6px #0006;
 }
 .tkk[data-k="c"] {

@@ -2946,7 +2946,7 @@ const updNote = (w) => {
     const c = document.createElement("style");
     c.id = "tke-upd-css";
     c.textContent =
-      "#tke-upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483646;max-width:min(92vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--bg,#070b16);color:var(--fg,#e4ecfa);border:1px solid #38bdf8;box-shadow:0 8px 28px #0007,0 0 0 1px #38bdf833;font:600 14px/1.45 system-ui,sans-serif;animation:tkeUpd .35s ease-out}#tke-upd .ar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#38bdf826;color:#38bdf8;font-size:18px;animation:tkeUpdA 1.2s ease-in-out infinite}#tke-upd button{flex:none;min-height:40px;padding:0 14px;border-radius:10px;border:0;font:inherit;cursor:pointer;background:#38bdf8;color:#04121f}#tke-upd button.x{background:none;color:inherit;padding:0 8px;font-size:18px}#tke-upd small{display:block;font-weight:500;opacity:.85;font-size:12.5px}@keyframes tkeUpd{from{opacity:0;transform:translate(-50%,-14px)}}@keyframes tkeUpdA{50%{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){#tke-upd,#tke-upd .ar{animation:none}}";
+      "#tke-upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483646;max-width:min(92vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--bg,#070b16);color:var(--fg,#e4ecfa);border:1px solid #38bdf8;box-shadow:0 8px 28px #0007,0 0 0 1px #38bdf833;font:600 14px/1.45 var(--ui);animation:tkeUpd .35s ease-out}#tke-upd .ar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#38bdf826;color:#38bdf8;font-size:18px;animation:tkeUpdA 1.2s ease-in-out infinite}#tke-upd button{flex:none;min-height:40px;padding:0 14px;border-radius:10px;border:0;font:inherit;cursor:pointer;background:#38bdf8;color:#04121f}#tke-upd button.x{background:none;color:inherit;padding:0 8px;font-size:18px}#tke-upd small{display:block;font-weight:500;opacity:.85;font-size:12.5px}@keyframes tkeUpd{from{opacity:0;transform:translate(-50%,-14px)}}@keyframes tkeUpdA{50%{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){#tke-upd,#tke-upd .ar{animation:none}}";
     document.head.appendChild(c);
   }
   const a = LG == "ar",
@@ -3498,6 +3498,10 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
           ],
         ],
         s: [
+          [
+            "New fonts: Cairo for the text and a code font with a clear zero, the same on every device",
+            "خطوط جديدة: Cairo للنصوص، وخط للكود يميّز الصفر من حرف O، بالشكل نفسه على كل الأجهزة",
+          ],
           [
             "Smoother movement everywhere: windows, cards, the day / night switch and the result of a run",
             "حركة أنعم في كل مكان: النوافذ والبطاقات والتبديل بين النهاري والليلي ونتيجة التشغيل",
@@ -5689,8 +5693,8 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
       (c.std ? row("sb", !c.it.length, BASE, "", a ? "القاع" : "bottom") : "");
   };
   /* ---- animation player ---- */
-  const DUR = 1600,
-    STAG = 550;
+  const DUR = 2500,
+    STAG = 850;
   let tok = 0,
     now = null;
   const regEl = (n) => {
@@ -5707,7 +5711,8 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const fly = (val, tag, from, to, delay) =>
     new Promise((ok) => {
       const L = lite(),
-        dur = (L ? 1100 : DUR) / (last.length > 3 ? 2 : 1) /* a long run of PUSH / POP plays faster */,
+        dur =
+          (L ? 1800 : DUR) / (last.length > 6 ? 2 : last.length > 3 ? 1.5 : 1) /* a long run plays faster */,
         all = [];
       for (let g = L ? 0 : 2; g >= 0; g--) {
         const t = document.createElement("div");
@@ -5740,7 +5745,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         }
         const an = t.animate(K, {
           duration: dur,
-          delay: delay + g * 70,
+          delay: delay + g * 90,
           easing: "cubic-bezier(.5,0,.25,1)",
           fill: "both",
         });
@@ -5761,7 +5766,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
   const slide = (x, dy) =>
     dy &&
     x.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
-      duration: 550,
+      duration: 850,
       easing: "cubic-bezier(.3,1.25,.5,1)",
     });
   const move = (c) => {
@@ -5821,14 +5826,14 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         to = R.map((x, i) => regEl(e.dst[i] || e.before.it[i].l));
       /* the register shows its new value when the value arrives */
       if (e == last[last.length - 1]) to.forEach((x) => x && x.classList.add("stkwait"));
-      await wait(250);
+      await wait(450);
       if (id != tok) return;
       await Promise.all(
         R.map((row, i) => {
           const x = e.before.it[i],
             dst = to[i],
             from = row.querySelector("b").getBoundingClientRect();
-          setTimeout(() => row.classList.add("out"), i * STAG + 300);
+          setTimeout(() => row.classList.add("out"), i * STAG + 450);
           return fly(
             x.v,
             e.dst[i] || x.l || "POP",
@@ -5871,7 +5876,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") == 0) {
         ((e.push ? e.before.sp - e.after.sp : e.after.sp - e.before.sp) & 65535);
       await one(e, id);
       if (id != tok) return;
-      await wait(last.length > 3 ? 120 : 350);
+      await wait(last.length > 3 ? 250 : 650);
       if (id != tok) return;
     }
     playing = false;

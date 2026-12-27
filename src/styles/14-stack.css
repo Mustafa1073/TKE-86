@@ -149,7 +149,7 @@
 #stk .sr.out b,
 #stk .sr.out em {
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity 0.8s;
 }
 #stk p {
   margin: auto 0;
@@ -175,11 +175,7 @@
   box-sizing: border-box;
   padding: 5px 10px 7px;
   border-radius: 10px;
-  font:
-    800 16px/1 ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
+  font: 800 16px/1 var(--mono);
   color: #2a1200;
   background: linear-gradient(160deg, #ffc078, #ff7a1a 55%, #f25c00);
   border: 1px solid #ffd9ad;
@@ -208,10 +204,10 @@
   pointer-events: none;
 }
 #stk .sr.land b::after {
-  animation: stkfade 1s ease-out;
+  animation: stkfade 1.5s ease-out;
 }
 #stk .sr.land b {
-  animation: stkpop 0.45s ease-out;
+  animation: stkpop 0.7s ease-out;
 }
 #regs > div.stkhit {
   position: relative;
@@ -225,7 +221,7 @@
   background: #ff7a1a44;
   opacity: 0;
   pointer-events: none;
-  animation: stkfade 1.1s ease-out;
+  animation: stkfade 1.6s ease-out;
 }
 @keyframes stkfade {
   0% {

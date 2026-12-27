@@ -23,12 +23,7 @@ html:root .card.asm.lay9 .pn9 {
   border: 0;
   background: none;
   color: var(--fg2);
-  font:
-    800 11px/1.3 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 11px/1.3 var(--ui);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -94,12 +89,7 @@ html:root:root:root:root .card.asm.lay9 .pn9 :is(.t, #xib) {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font:
-    700 12px/1 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 12px/1 var(--ui);
   white-space: nowrap;
   overflow: hidden;
   box-shadow: none;
@@ -262,9 +252,7 @@ html:root:root:root:root:root:root[data-view="asm"] .card.asm #asst {
   border: 1px solid #3d4670;
   box-shadow: none;
   color: #e6e9f5;
-  font:
-    500 12px system-ui,
-    sans-serif;
+  font: 500 12px var(--ui);
 }
 html:root:root:root:root:root:root[data-view="asm"] .card.asm > .dc {
   padding-inline: 10px;
@@ -383,9 +371,7 @@ html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] :is(#ast
     gap: 8px;
     align-items: center;
     margin: 0 2px 6px;
-    font:
-      700 12px system-ui,
-      sans-serif;
+    font: 700 12px var(--ui);
     color: #98a2bd;
   }
   html:root:root:root:root:root:root #ide h4 b {
@@ -408,9 +394,7 @@ html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] :is(#ast
     border-radius: 8px;
     background: #202a4a;
     color: #e6e9f5;
-    font:
-      600 13px system-ui,
-      sans-serif;
+    font: 600 13px var(--ui);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -509,9 +493,7 @@ html:root:root:root:root:root:root[data-theme="light"][data-view="asm"] :is(#ast
   border-radius: 8px;
   background: #202a4acc;
   color: #e6e9f5;
-  font:
-    700 17px system-ui,
-    sans-serif;
+  font: 700 17px var(--ui);
   cursor: pointer;
 }
 #ur button:disabled {
@@ -635,9 +617,7 @@ html:root:root:root:root:root:root #ide [data-p="asr"] svg {
     background: none;
     box-shadow: none;
     color: #e6e9f5;
-    font:
-      600 11px system-ui,
-      sans-serif;
+    font: 600 11px var(--ui);
     cursor: pointer;
   }
   #dock i {
@@ -718,9 +698,7 @@ html:root:root:root:root:root:root #ide [data-p="asr"] svg {
     background: linear-gradient(#2e3a66, #212a49);
     box-shadow: 0 4px 0 #0a1022;
     color: #e6e9f5;
-    font:
-      600 14px system-ui,
-      sans-serif;
+    font: 600 14px var(--ui);
     text-align: center;
     cursor: pointer;
   }
@@ -794,9 +772,7 @@ html:root:root:root #exl9 button {
   background: none;
   box-shadow: none;
   color: #e6e9f5;
-  font:
-    600 13px system-ui,
-    sans-serif;
+  font: 600 13px var(--ui);
   text-align: start;
   cursor: pointer;
 }
@@ -994,9 +970,7 @@ html:root:root:root:root:root .card.asm > .dc > aside details[open] > :not(summa
     order: 2;
     margin: 5px 0 0;
     text-align: center;
-    font:
-      700 11px system-ui,
-      sans-serif;
+    font: 700 11px var(--ui);
     color: #9d8df2;
   }
   html:root:root:root:root:root:root:root #ide h4 b {
@@ -1030,9 +1004,7 @@ html:root:root:root:root:root .card.asm > .dc > aside details[open] > :not(summa
     background: none;
     box-shadow: none;
     color: var(--fg);
-    font:
-      700 11px/1.15 system-ui,
-      sans-serif;
+    font: 700 11px/1.15 var(--ui);
     white-space: normal;
     text-align: center;
   }
@@ -1126,9 +1098,7 @@ html:root:root:root:root:root:root:root #ide section > div > :is(button, select)
 }
 @media (hover: hover) {
   html:root:root:root:root:root:root:root #ide [data-p]::after {
-    font:
-      400 9.5px system-ui,
-      sans-serif;
+    font: 400 9.5px var(--ui);
     opacity: 0.65;
     line-height: 11px;
     min-height: 11px;
@@ -1188,9 +1158,7 @@ html:root:root:root:root:root:root:root:root #ide button.arm svg {
 html:root:root:root:root:root:root:root:root #ide section > div > button.arm::after {
   content: attr(data-confirm);
   opacity: 1;
-  font:
-    700 9.5px system-ui,
-    sans-serif;
+  font: 700 9.5px var(--ui);
 }
 html:root:root:root:root:root:root:root:root .card.asm #asx.arm::after {
   content: " — " attr(data-confirm);
