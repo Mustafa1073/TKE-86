@@ -223,12 +223,7 @@ html:root:root:root:root:root:root .card.asm[data-tab="all"] > .dc > .ach .achb 
   border: 1px solid var(--bd-ui, var(--bd));
   background: transparent;
   color: var(--fg2);
-  font:
-    700 10.5px/1 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 10.5px/1 var(--ui);
   letter-spacing: 0.02em;
   text-transform: none;
   white-space: nowrap;

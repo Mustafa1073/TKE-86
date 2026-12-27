@@ -11,12 +11,7 @@
   place-items: center;
   padding: 20px;
   background: #000b;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font-family: var(--ui);
 }
 [data-theme="light"] #nw {
   --nk: #18528f;
@@ -274,10 +269,7 @@
   direction: ltr;
   color: var(--k);
   opacity: 0.15;
-  font:
-    800 112px/1 "Sora",
-    system-ui,
-    sans-serif;
+  font: 800 112px/1 var(--head);
   letter-spacing: -0.04em;
 }
 #nw[dir="rtl"] .nmk {

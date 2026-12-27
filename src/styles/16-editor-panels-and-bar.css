@@ -309,9 +309,7 @@ html[lang="ar"] #tb#tb.merged {
   border-radius: 12px;
   background: #8b6cf0;
   color: #fff;
-  font:
-    700 17px/1 ui-monospace,
-    monospace;
+  font: 700 17px/1 var(--mono);
   font-style: normal;
   direction: ltr;
 }

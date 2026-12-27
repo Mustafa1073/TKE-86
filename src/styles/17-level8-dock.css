@@ -33,9 +33,7 @@ html:root:root:root #ed8bar button {
   background: none;
   box-shadow: none;
   color: #e6e9f5;
-  font:
-    600 11px system-ui,
-    sans-serif;
+  font: 600 11px var(--ui);
   cursor: pointer;
 }
 #ed8bar i {

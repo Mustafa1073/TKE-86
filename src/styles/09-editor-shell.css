@@ -31,12 +31,7 @@ html[data-view="asm"] .card.asm > summary {
   gap: 12px;
   border-bottom: 1px solid var(--bd);
   border-radius: 22px 22px 0 0;
-  font:
-    800 15.5px/1.2 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 800 15.5px/1.2 var(--ui);
   letter-spacing: 0.01em;
   color: var(--fg);
 }
@@ -236,12 +231,7 @@ html[data-theme="light"] #asst[data-st="err"] {
   border-radius: 10px;
   background: transparent;
   color: var(--fg2);
-  font:
-    700 12px/1 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 12px/1 var(--ui);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -460,12 +450,7 @@ html[data-theme="light"] .lt tr.bad textarea {
 }
 .lt tr.le td {
   padding: 0 10px 8px;
-  font:
-    12px/1.55 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 12px/1.55 var(--ui);
   white-space: pre-wrap;
   unicode-bidi: plaintext;
 }
@@ -590,12 +575,7 @@ html[data-theme="light"] #astabs i[data-k="w"] {
 #ltm {
   margin-inline-start: auto;
   min-width: 0;
-  font:
-    700 11.5px/1.3 system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font: 700 11.5px/1.3 var(--ui);
   color: #ff7468;
   unicode-bidi: plaintext;
 }

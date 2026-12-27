@@ -1,4 +1,4 @@
-const V='m86-6cfed7840a';
+const V='m86-f60b1a32e1';
 /* V is written by "npm run build": it changes whenever a published file changes, and that is what makes browsers fetch the update. */
 /* The files of one version. They are all downloaded together and stay together, so an open page never gets a file of another version. */
 const MAIN=['./','index.html','styles.css','core.js','edu.js','asm.js','lab.js'];
@@ -6,7 +6,7 @@ const MAIN=['./','index.html','styles.css','core.js','edu.js','asm.js','lab.js']
    is installed (online), so they are not downloaded for every visitor. */
 const EXTRA=['manifest.webmanifest','splash/splash-title.svg','splash/icon-512.webp',
 'icons/favicon.ico','icons/favicon-16.png','icons/favicon-32.png','icons/icon-192.png','icons/apple-touch-icon.png',
-'https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=swap'];
+'fonts/cairo-arabic.woff2','fonts/cairo-latin.woff2','fonts/jetbrains-mono.woff2','fonts/orbitron.woff2'];
 
 const put=(c,u)=>fetch(new Request(u,{cache:'reload',mode:u.startsWith('http')?'no-cors':'same-origin'})).then(r=>{
   if(r.ok||r.type==='opaque')return c.put(u,r);

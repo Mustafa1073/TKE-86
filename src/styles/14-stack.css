@@ -175,11 +175,7 @@
   box-sizing: border-box;
   padding: 5px 10px 7px;
   border-radius: 10px;
-  font:
-    800 16px/1 ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
+  font: 800 16px/1 var(--mono);
   color: #2a1200;
   background: linear-gradient(160deg, #ffc078, #ff7a1a 55%, #f25c00);
   border: 1px solid #ffd9ad;
